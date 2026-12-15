@@ -82,7 +82,7 @@ npm run dev
 
 ## License
 
-Each template is under its upstream's license, named with it above, and its LICENSE keeps the upstream author's notice followed by the notice for the bestax port. This repository's own LICENSE covers the rest, and NOTICE credits the projects these build on.
+Each template is under the license named with it above. A ported template's is its upstream's, and its LICENSE keeps the upstream author's notice followed by the notice for the bestax port. This repository's own LICENSE covers the rest, and NOTICE credits the projects these build on.
 
 ## Where this comes from
 

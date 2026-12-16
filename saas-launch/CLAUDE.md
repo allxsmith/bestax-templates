@@ -40,6 +40,7 @@ npm run dev
 - `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
 - `src/scenes/stargazer/`: A sleek telescope on an engineered tripod on a hilltop, its glowing lens aimed at a rising constellation of linked stars, by a ringed planet and a comet.
 - `public/`: its images, each drawn for it, and how in `image-provenance.json`.
+- `design/`: the SVG sources its PNG images are rendered from. Change a source, then render its PNG again at the width and height its root `<svg>` declares, times the `exportOf.scale` its PNG's entry in `image-provenance.json` gives.
 
 ## Working with bestax
 

@@ -70,6 +70,14 @@ A rental listings landing page with a search box, listing cards, and rentals by 
 - Ported from [aldi/bulma-rent-template](https://github.com/aldi/bulma-rent-template) by [aldi](https://github.com/aldi), at commit `3d6bff0`
 - License: MIT, the upstream's, in [LICENSE](rent/LICENSE)
 
+### SaaS Launch
+
+A launch site for a cookie-free analytics product, with a live dashboard preview, features, pricing with a comparison table, and a trial sign-up.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/saas-launch?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](saas-launch/LICENSE)
+
 ### Tropico
 
 A fruit shop with home, fruits, services and contact pages, a welcome carousel and testimonials.

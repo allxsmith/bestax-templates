@@ -14,6 +14,14 @@ A sign-in page on a frosted glass card, with social login buttons and a language
 - Ported from [aldi/bulma-login-template](https://github.com/aldi/bulma-login-template) by [aldi](https://github.com/aldi), at commit `4f6c099`
 - License: MIT, the upstream's, in [LICENSE](login/LICENSE)
 
+### Admin dashboard
+
+The admin of an invented SaaS: live KPI tiles and charts, a customers table with filters, a customer's page, settings and its team, behind a sign-in.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/admin-dashboard?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](admin-dashboard/LICENSE)
+
 ### Coming Soon
 
 A full-screen launch page over a building going up at dawn, with round social buttons and an email signup.

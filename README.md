@@ -30,6 +30,14 @@ A one-page CV with a full-height illustration, social profile buttons and a ligh
 - Ported from [aldi/bulma-cv-template](https://github.com/aldi/bulma-cv-template) by [aldi](https://github.com/aldi), at commit `29108eb`
 - License: MIT, the upstream's, in [LICENSE](cv/LICENSE)
 
+### Dental Clinic
+
+A family dental practice's site, with its services and prices, its team and hours, and a booking form with a calendar and open times.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/dental-clinic?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](dental-clinic/LICENSE)
+
 ### Event Participation
 
 An invitation where guests pick the talks they will attend from a program on a frosted gold panel, with a light and dark toggle.

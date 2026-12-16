@@ -22,6 +22,14 @@ The admin of an invented SaaS: live KPI tiles and charts, a customers table with
 - By bestax
 - License: MIT in [LICENSE](admin-dashboard/LICENSE)
 
+### Auth kit showcase
+
+Keyfold, an invented account kit, showing every page it has: passkeys, sign-up, two-factor, recovery and a security center, with demo accounts to sign in as.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/auth-kit-showcase?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](auth-kit-showcase/LICENSE)
+
 ### Coming Soon
 
 A full-screen launch page over a building going up at dawn, with round social buttons and an email signup.

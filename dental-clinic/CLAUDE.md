@@ -25,7 +25,7 @@ npm run dev
 ## Where things are
 
 - `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
-- `src/blocks/booking-form/`: An appointment booking form: a reason, a day on a Calendar and an open time, and details, beside a summary that fills in.
+- `src/blocks/booking-form/`: An appointment booking form, and the parts it is built from for a form of another shape: numbered sections, a day and its open times, and a summary.
 - `src/blocks/call-to-action/`: A rounded band on primary with a heading, a line and the actions beside it, or centered over a form.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
 - `src/blocks/faq/`: Questions in Collapses that keep one open at a time, beside a head and a box for whatever the list leaves out.
@@ -55,6 +55,29 @@ props before writing any CSS, and don't add Tailwind, shadcn, their class names
 or code copied from them. Write CSS only where no component or helper prop does
 the job, with colors from Bulma's variables (`var(--bulma-text)` and the rest),
 which follow light and dark mode, never a hard-coded color.
+
+## Booking form
+
+In `src/blocks/booking-form/`.
+
+### Booking: booking-form
+
+`src/blocks/booking-form/` holds `BookingForm`, an appointment form: a reason and who with, a day on
+a Calendar and an open time, and the visitor's details, in three numbered sections beside a summary
+that fills in. The template hands it the open times and gets the booking back in `onSubmit`;
+sending it to a server, or a mock, is the template's.
+
+- For a booking of another shape, such as a table or a class, build a form of its own from the
+  parts the block exports rather than adding options to `BookingForm`: `BookingSection` for each
+  numbered section, `useDayAndTime` with `DayAndTime` for the day and its open times, `TimeSlots`
+  for the times alone, `BookingSummary` for the summary and its button, and `problemProps` for a
+  field's problem. `isEmail` and `isPhone` check the usual details.
+- Pass a day and time picked on another page to `useDayAndTime` as its `initial`. A day that
+  can't be booked, because it has passed, is past the last day or is closed, starts unpicked, and
+  a time counts only while it's a free slot on the picked day.
+- `calendarFile` and `downloadCalendarFile` give the visitor an `.ics` of the booking for their
+  calendar. They take any booking with an `id`, a `day`, a `time` and its length as
+  `reason.minutes`, so a form of another shape can offer one too.
 
 ## Color scheme
 

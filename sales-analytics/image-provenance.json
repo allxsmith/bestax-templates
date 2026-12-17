@@ -1,0 +1,35 @@
+{
+  "template": "sales-analytics",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "5447ae180366074a134ce3656872600c0924b4864fbb495df259e0a0f87167d1",
+      "origin": "original",
+      "made": "2026-12-16",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square and three wave paths, written as code. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Tidewell's mark: three waves on a rounded square.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/city-skyline/index.tsx",
+      "sha256": "b792ec5d9d6c0f4206c4d58b1c7e635007a4f5d861ddb9f73063dab8ff310237",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/city-skyline/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A city skyline by the water: towers with lit windows and a light on each mast, a moon and stars above, and the city reflected in the water.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/key-shield/index.tsx",
+      "sha256": "53f5eaec56182581138a5f64069c65cbda2e410784ee84134ae38d63648ea830",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/key-shield/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

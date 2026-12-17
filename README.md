@@ -102,6 +102,14 @@ A launch site for a cookie-free analytics product, with a live dashboard preview
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](saas-launch/LICENSE)
 
+### Sales analytics
+
+The sales analytics of an invented payments company: bookings against target, the forecast call, the pipeline, deals, reps and territories, behind a sign-in.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/sales-analytics?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](sales-analytics/LICENSE)
+
 ### Tropico
 
 A fruit shop with home, fruits, services and contact pages, a welcome carousel and testimonials.

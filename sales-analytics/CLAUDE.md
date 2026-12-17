@@ -1,0 +1,384 @@
+# Sales analytics
+
+The sales analytics of an invented payments company: bookings against target, the forecast call, the pipeline, deals, reps and territories, behind a sign-in.
+
+It's a React app on Vite and TypeScript, built with
+[bestax](https://bestax.io), React components for Bulma v1. The code is yours:
+change anything, and keep what you need.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes the site to `dist/`, and `npm run preview` serves that build.
+
+## Pages
+
+- `/`: Sign in
+- `/sign-up`: Sign up
+- `/app`: Overview
+- `/app/pipeline`: Pipeline
+- `/app/deals`: Deals
+- `/app/forecast`: Forecast
+- `/app/reps`: Reps
+- `/app/reps/maya-lindqvist`: A rep
+- `/app/territories`: Territories
+- `/app/account/security`: Security
+
+## Where things are
+
+- `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
+- `src/blocks/activity-feed/`: What just happened, newest first, as a Timeline of events: an icon by kind, a line and its detail, a figure and when, announced as it grows.
+- `src/blocks/app-shell/`: An admin's frame on AppFrame: a header with search, the bell and the account, and a nav column that folds to a rail.
+- `src/blocks/auth-kit/`: Accounts on React Router 8: sign-up, passwords, passkeys, emailed links, SSO, two-factor, resets, recovery and error pages, on an MSW mock API.
+- `src/blocks/chart-panel/`: A chart from bestax-charts in a section box, with a headline figure over it, and the sparkline a tile draws under its figure.
+- `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
+- `src/blocks/data-table-panel/`: A DataTable in a section box, with view tabs and their counts, a search and filters, a bar for the selected rows and the range shown.
+- `src/blocks/kpi-tile/`: One key figure in a box: its label, the figure, its change and a note, an icon or a Live tag, and room for a sparkline.
+- `src/blocks/leaderboard/`: A ranked list, best first: each entry's place, with a crown for the first, its avatar, name and a line under it, a figure, and a bar toward its goal.
+- `src/blocks/live-data/`: Seeded numbers that tick on a timer, so a dashboard looks live in a demo, with the switch that pauses them.
+- `src/blocks/page-viewer/`: A button in the corner that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/period-bar/`: A dashboard page's heading with the dates it covers, a period to pick and filters such as a region, which fold into one Filters button on a phone.
+- `src/blocks/section-box/`: The box a dashboard's panels sit in: an icon, a title, a short note and controls in a heading, over padded or flush content.
+- `src/scenes/city-skyline/`: A city skyline by the water: towers with lit windows and a light on each mast, a moon and stars above, and the city reflected in the water.
+- `src/scenes/key-shield/`: A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.
+- `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
+- `public/`: its images, each drawn for it, and how in `image-provenance.json`.
+
+## Working with bestax
+
+Reach for a bestax component before a raw Bulma class: each one renders
+Bulma's markup and takes its options as props. Every component has a page under
+https://bestax.io/docs/api, and https://bestax.io/llms.txt indexes the docs for
+an agent. The bestax plugin (https://github.com/allxsmith/bestax-skills) adds
+skills and an MCP server that answer questions about components, props and
+examples.
+
+The project is built from bestax components alone, with no Tailwind CSS and no
+shadcn, so keep it that way: compose bestax components and use their helper
+props before writing any CSS, and don't add Tailwind, shadcn, their class names
+or code copied from them. Write CSS only where no component or helper prop does
+the job, with colors from Bulma's variables (`var(--bulma-text)` and the rest),
+which follow light and dark mode, never a hard-coded color.
+
+## Activity feed
+
+In `src/blocks/activity-feed/`.
+
+### What just happened: activity-feed
+
+`src/blocks/activity-feed/` holds `ActivityFeed`, the events of a dashboard newest first: a deal
+won, a demo booked, a grade posted, a payment that failed. It draws them two ways:
+
+- `variant="timeline"`, the default, on bestax's `Timeline`: each event on the rail with its icon
+  in the marker, for what one person or one record did.
+- `variant="list"`, rows divided edge to edge for a flush section box: each with an avatar of its
+  `subject`, the initials of who or what it's about (or its icon when it has none), and its figure
+  over its time at the end, for a stream of the same kind of event, such as deals won.
+
+- Each event has an `icon`, a `color` by the kind of event it is, a `title` saying what happened,
+  a `detail` line, an optional `value` such as an amount, and a `time` written for people, with
+  `dateTime` for machines.
+- The titles are plain lines, not headings, so a busy feed doesn't crowd the page's outline.
+- `live` is for a feed that grows on its own: each new event at the top is announced to screen
+  readers, by its `announce` words or its title, and a list tints its newest row. Keep a way to
+  pause anything that moves on its own, such as the live-data block's `LiveToggle`.
+- `loading` shows skeleton events, and `empty` is what shows with no events, such as an
+  `EmptyState`.
+
+## App shell
+
+In `src/blocks/app-shell/`.
+
+### The frame: app-shell
+
+`src/blocks/app-shell/` holds `AppShell`, the frame every signed-in page sits in, on bestax's
+`AppFrame`: a header across the top, a nav column down the side, and the page on the scheme's
+second shade. On a wide screen the burger folds the column to a rail of icons. On a phone the
+column is a drawer.
+
+- `nav` is the column's links in groups, each with an `icon`, which the rail keeps, and an
+  optional `count`. The current item comes from the address, whatever the nav's order: the item
+  whose path matches most closely, so `/orders/new` is current on its own page and `/orders` on
+  `/orders/123`. `end` keeps a path from matching the paths under it, and `search` makes an item
+  current only with that query, for a view of a list, which wins over the list's own item.
+- The header takes the `brand`, a `search` and the `actions`. The block gives the usual ones:
+  `SearchButton`, which opens a command palette (Ctrl or ⌘ K), `Notifications`, the bell with its
+  list, and `AccountMenu`. The color-scheme block's `SchemeToggle` is the light and dark switch.
+- A page renders its content straight into the frame, which pads it and centers it in a
+  `Container`.
+
+## Auth kit
+
+In `src/blocks/auth-kit/`.
+
+`src/blocks/auth-kit/` holds the accounts: React Router in data mode, the sign-up, sign-in and
+error pages, and a mock API in `src/blocks/auth-kit/mocks/` that answers `fetch('/api/…')` in the
+browser with MSW, keeping its data in IndexedDB. Its `README.md` lists the routes and the API, and
+says how to move to a real backend.
+
+- `src/main.tsx` calls `configureAuth` and `startApp`, which starts the mock before the router.
+  Keep that order.
+- The signed-out pages share `AuthLayout`, whose art is the key-shield scene in `src/scenes/`.
+  Build a new account page inside it, from bestax components, and reuse `Brand`, `BrandMark`,
+  `NightSky`, `OrDivider`, `IconTile`, `Callout`, `AccountRow` and `BackLink` rather than drawing
+  those again.
+- To put the app's own scene beside those pages, pass it to `configureAuth` as `art`. A landscape
+  scene takes `artFit: 'cover'` too, which fills the whole art panel with it, behind the brand and
+  the pitch. Cover only a scene, not a button, and one whose top and bottom stay dark.
+- A signed-in account page goes in `accountRoutes`, under a `PageHeading`, with its sections as
+  bestax `Card`s titled by `CardTitle`. A change that adds or takes away a way in asks for a fresh
+  check first, as the security center's does.
+- Roles live on the account (`owner`, `admin`, `member`), and the team is every account. Change
+  one through `teamApi.setRole`, which keeps the team an owner. If the app has a team page, give
+  its path to `configureAuth` as `teamPath`, so the security center sends the team's only owner
+  there before deleting the account.
+- Routes go in `src/App.tsx` under `authRoot`. Give every page route a `page(title, group)`
+  handle, and guard signed-in routes with `requireSignedIn` or `requireRole`.
+- Pages read the user with `useSession()` and call the API through `src/blocks/auth-kit/api/`,
+  never the mock or its database directly.
+- The idle timeout counts what a person does: navigations, keys, clicks and scrolls. Never send
+  `/api/session/keep-alive`, or anything that touches the session, from a timer or a poll, or a
+  session left open never times out.
+- To add data endpoints for the app, write MSW handlers and pass them to `startApp` as
+  `mockHandlers`.
+- Test a passkey flow with a virtual authenticator (Chrome DevTools, WebAuthn panel), never a
+  real one.
+
+## Chart panel
+
+In `src/blocks/chart-panel/`.
+
+### Charts: chart-panel
+
+`src/blocks/chart-panel/` puts charts from `@allxsmith/bestax-charts` on the page.
+
+- `ChartPanel` is a section box with the chart as its child, and an optional `figure` over it with
+  its `figureLabel`, such as the latest value of what the chart draws. Every chart takes a
+  `label`, which a screen reader announces, and keeps a data table for it.
+- `Sparkline` draws a line with no axes, for a KPI tile or a panel's figure: give it a `label`
+  and the `values`, oldest first.
+- The charts take Bulma's colors by name (`primary`, `link`, `info`), so they follow light and
+  dark mode. The Charts guide (https://bestax.io/docs/guides/library/charts) and its gallery show
+  every chart.
+- `react-is` must stay on the same major as `react`, since Recharts reads elements through it.
+
+## Color scheme
+
+In `src/blocks/color-scheme/`.
+
+### Color scheme
+
+`src/blocks/color-scheme/` keeps the visitor's light, dark or system choice between visits, and
+keeps every control and every open tab in step.
+
+- `store.ts` holds the mode with no React: `getMode()`, `getScheme()` (the scheme on screen),
+  `setMode(mode)` and `subscribe(listener)`. It saves the mode in `localStorage` under `theme`
+  (`SCHEME_KEY`), follows the `storage` event from other tabs and the OS's own scheme, and
+  writes Bulma's `data-theme` on `<html>` the way `Theme colorMode` does with no class prefix:
+  `light` or `dark`, and no attribute for `system`, so Bulma follows the OS. Its first
+  subscriber writes a saved `light` or `dark` too, so a page with no `Theme` gets it after a
+  reload, and leaves the attribute alone when nothing is saved, so a page that pins one scheme
+  in its `index.html` keeps it. `getScheme()` reads the scheme on screen the way Bulma does:
+  the attribute when the page has one, else the OS's.
+- `useColorMode()` is the hook on that store. Hand its `mode` to the root `Theme`:
+  `<Theme isRoot colorMode={mode}>`, and keep that `Theme` mounted for the life of the app: a
+  `Theme` that unmounts puts back the attribute it found. A template that pins one scheme
+  leaves `colorMode` off its `Theme` and shows neither control, since `Theme colorMode="system"`
+  takes the pin away.
+- `SchemeToggle` is the navbar's one button (a moon, or a sun in dark mode), and `SchemeSwitch`
+  the footer's light, dark and system segments. Both read and write the same store.
+- The script in `index.html`'s `<head>` writes the saved mode on `<html>` before the first paint,
+  so the page never flashes the other scheme. It reads the same key, so keep the two in step,
+  and keep it a plain inline script, never `type="module"`:
+
+  ```html
+  <script>
+    // Bulma's scheme before the first paint: the saved mode, or no
+    // attribute, so Bulma follows the OS.
+    (() => {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch {
+        // Storage is blocked, so Bulma follows the OS.
+      }
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+  ```
+
+## Data table panel
+
+In `src/blocks/data-table-panel/`.
+
+### Lists: data-table-panel
+
+`src/blocks/data-table-panel/` holds `DataTablePanel`, the list page of an admin: bestax's
+`DataTable` in a section box, with a search field and `filters` over it, `views` as tabs above it
+with their counts, a bar of `bulkActions` once rows are selected, and the range of rows shown
+under it.
+
+- Make the table with bestax's `useDataTable` (columns, rows, sort, selection, paging) and pass
+  it as `table`. The panel reads its state, so a count, a filter or the selection can sit
+  anywhere on the page too.
+- A filter is a `Select` that calls `table.setFilter(columnId, value)`. A view is usually a
+  filter too: kept in state, the tabs call `onViewChange`; kept in the address, each tab is a
+  link (`renderViewLink`), such as a router's `Link` with `aria-current="page"` on the current
+  one. A new view clears the selection, so a bulk action only reaches rows on show; a filter of
+  the page's own that swaps the rows should call `table.setSelected([])` too.
+- `empty` and `noResults` are what the table shows with no rows, and with none through the
+  filters: an `EmptyState` with a way out, such as a button that clears the filters.
+- `loading` shows skeleton rows while the rows are on their way.
+- On a phone, keep fewer columns: pick the `columns` you pass `useDataTable` by the window's
+  width.
+
+## KPI tile
+
+In `src/blocks/kpi-tile/`.
+
+### Key figures: kpi-tile
+
+`src/blocks/kpi-tile/` holds `KpiTile`, one figure in a box, built on bestax's `Stat`: its `label`,
+the `value` (a number `format` writes, or text), the `change` since last time with an arrow and
+the sign's color, a `description` such as "vs November", and an `icon` on a tint beside the label.
+
+- A figure where up is bad news, such as churn, takes `changeColor="success"` for a fall.
+- `live` puts a Live tag in the icon's place, for a figure the clock moves.
+- `loading` shows a skeleton in place of the figure.
+- The icon or the Live tag shares the label's line alone, so the figure and the notes have the
+  tile's width. Give every tile in a row an icon or a Live tag, or give none of them one, and
+  their figures start level. Keep a label short enough to sit beside its icon in the narrowest
+  tile the layout gives it: where it wraps, its figure starts a little below its neighbors'.
+- The tile fills its cell, and children go at its foot: a sparkline from the chart panel block,
+  or a `Progress`. So the tiles in a row are one height and their sparklines end on one line,
+  whatever each tile says above them.
+- Lay a row of tiles out with `Grid` or `Columns`, two to a row on a phone, where they read best
+  with `size="small"`. There the icon steps aside and the Live tag takes a line of its own under
+  the figure, so the label keeps to one line. Keep a note to a few words, or it wraps beside a
+  neighbor that doesn't.
+
+## Leaderboard
+
+In `src/blocks/leaderboard/`.
+
+### Rankings: leaderboard
+
+`src/blocks/leaderboard/` holds `Leaderboard`, a ranked list, best first: sales reps by what
+they've booked, students by their marks, teams by their points. It sits flush in a section box,
+and its rows are divided edge to edge.
+
+- Each of the `entries` has a `name`, which its avatar's initials come from, a `detail` line under
+  it, an optional `value` (hidden on a phone, so put it in `detail` too if it matters there), and a
+  `progress` in percent toward its goal, drawn as a bar with the figure beside it. Past 100 is
+  past the goal, and the bar stays full.
+- `label` names the list to a screen reader, and `goalLabel` says what the percentage is of, such
+  as "of quota", so each bar reads as "Maya: 116% of quota".
+- The bar is success at the goal, primary from 85%, warning from 70% and danger under that;
+  `progressColor` sets your own steps.
+- `renderName` makes each name a link, with a router's `Link`.
+- `start` numbers a later page from where the first ended, and only place 1 wears the crown.
+- `stacked` puts each bar under its name at every width, for a list in a narrow column such as
+  a third of the page. On a phone it's always under it.
+- `loading` shows skeleton rows, and `empty` is what shows with no entries, such as an
+  `EmptyState`.
+
+## Live data
+
+In `src/blocks/live-data/`.
+
+### Live numbers: live-data
+
+`src/blocks/live-data/` makes the demo's numbers move. Every figure starts from a seed, so the
+first render is the same on every load, and a clock moves it on every few seconds.
+
+- `LiveProvider` holds the clock, near the top of the app. `useLive()` reads its tick count and
+  whether it's paused, `useLiveValue` keeps one figure moving and `useLiveSeries` a window of
+  values for a chart.
+- `LiveToggle` pauses and restarts the clock. Content that changes on its own needs a way to stop
+  it, so keep one wherever live numbers show.
+- `seeded(seed)` gives a stream of numbers, and `walk` and `series` turn it into a random walk.
+  Take every made-up number from a seed rather than `Math.random`, so a screenshot or a test
+  sees the same page twice.
+- With a real backend, drop the provider's ticks and load fresh figures instead: the components
+  that read `useLive()` keep working with the clock paused.
+
+## Page viewer
+
+In `src/blocks/page-viewer/`.
+
+The button in the bottom-right corner of every page. It opens a panel listing every page, with a
+search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
+bestax template gallery, not part of the app's design.
+
+- `src/main.tsx` starts it with one line, once the app has started:
+
+  ```tsx
+  void import('./blocks/page-viewer').then(viewer => viewer.showPageViewer());
+  ```
+
+  An app on React Router hands it the router, `viewer.showPageViewer({ router })`, and the viewer
+  lists the router's pages. Delete the line to turn the viewer off. The folder can go too once
+  nothing imports `page()` from it, so take the routes' `page()` spreads and their import out
+  first.
+
+- It loads as a chunk of its own after the app has rendered, and mounts in a root of its own, so it
+  never sits in the app's tree.
+- Give every page's route a handle with `page(title, group)` from `./blocks/page-viewer`:
+  `{ path: 'team', Component: Team, ...page('Team', 'App') }`. The groups are `Public`, `App`,
+  `Account` and `Errors`. A third argument says who may open it, `'signed-in'` or
+  `{ role: ['owner'] }`, and a route that guards the pages under it can say so once in its own
+  `handle: { access }`. A route with no title in its handle isn't listed, and nor is one whose
+  path takes a parameter (`customers/:id`), since the viewer can't tell which one to open.
+- `template.ts` beside it is written from the template when the project is made: its name, where
+  its source opens in StackBlitz, its color schemes, its pages for a template without a router,
+  whether its mock API answers the demo paths, and whether the viewer may switch the scheme. It
+  offers a switch only where the template keeps its scheme in `./blocks/color-scheme`'s store,
+  so it never falls out of step with a switch of the template's own.
+- It reads the demo accounts and the messages from `/api/demo/*` with `fetch`, and shows them only
+  when a mock answers there, so a real backend needs none of those paths.
+
+## Period bar
+
+In `src/blocks/period-bar/`.
+
+### A dashboard's heading: period-bar
+
+`src/blocks/period-bar/` holds `PeriodBar`, the top of a dashboard page: the dates the page covers
+over its title (`range`, with a `rangeTag` such as "Week 11 of 13"), the title as the page's `h1`,
+a line under it, and the controls that set what every panel below shows.
+
+- `periods` is a `SegmentedControl` of the spans a visitor can pick, such as a month, a quarter
+  and a year, with `period` and `onPeriodChange`.
+- `filters` are `Select`s, each with a `label` its select is named by, an `icon`, its `options`,
+  and a `defaultValue`: the value that filters nothing, such as every region.
+- `actions` go at the end, such as an Export button.
+- On a phone the filters fold into one Filters button, which counts those set away from their
+  default and opens them in a modal, with Reset to put them back. The period and the actions stay
+  on the page.
+- Reset calls each filter's `onChange` in turn. Filters kept together, in one state or the page's
+  address, take `onReset`, which sets them all back in one update, since each `onChange` built
+  from the same render's values would undo the one before.
+- Keep the period and the filters in the page's state or its address, and read them where each
+  panel loads its numbers, so every panel follows them.
+
+## Section box
+
+In `src/blocks/section-box/`.
+
+### Panels: section-box
+
+`src/blocks/section-box/` holds `SectionBox`, the box each panel of a page sits in: a `Box` with a
+heading (an `icon`, a `title`, a one-line `note` and `actions` at the end) over its content.
+
+- The title is an `h2` under the page's `h1`. Pass `level="h3"` for a box inside a section that
+  has its own `h2`.
+- Content is padded to the box's edges. A table or a list that runs edge to edge takes `flush`,
+  and pads its own first and last columns.
+- Every other `Box` prop and helper passes through, so a tinted box is `bgColor` with
+  `backgroundColorShade="soft"` and `hasShadow={false}`.

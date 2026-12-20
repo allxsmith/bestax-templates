@@ -23,6 +23,7 @@ npm run dev
 - `/sign-in/link`: Email me a sign-in link
 - `/sign-in/sso`: Single sign-on
 - `/forgot-password`: Reset your password
+- `/account-recovery`: Recover your account
 - `/app`: Dashboard
 - `/app/account/security`: Security
 - `/app/account/two-factor`: Two-factor sign-in

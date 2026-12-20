@@ -35,6 +35,10 @@ export const template: TemplateInfo = {
       "title": "Reset your password"
     },
     {
+      "path": "/account-recovery",
+      "title": "Recover your account"
+    },
+    {
       "path": "/app",
       "title": "Dashboard"
     },

@@ -82,6 +82,11 @@ sending it to a server, or a mock, is the template's.
 - Pass a day and time picked on another page to `useDayAndTime` as its `initial`. A day that
   can't be booked, because it has passed, is past the last day or is closed, starts unpicked, and
   a time counts only while it's a free slot on the picked day.
+- Call the state's `recheck()` before a form of your own sends, as `BookingForm` and the
+  reservation-form block do: a page left open keeps a time that has gone by, or a day midnight
+  has passed, and `recheck()` drops it, says so in `DayAndTime`, and returns `false`. Leave out a
+  time on today that has started in `openTimes`, as a real schedule does, so it isn't offered
+  again.
 - `calendarFile` and `downloadCalendarFile` give the visitor an `.ics` of the booking for their
   calendar. They take any booking with an `id`, a `day`, a `time` and its length as
   `reason.minutes`, so a form of another shape can offer one too.
@@ -213,5 +218,8 @@ server, or a mock, is the template's.
 - A seat with `closed` set shows why and can't be picked.
 - Pass a party, day and time picked on another page as `initial`. To start the form again with a
   new pick on the same page, give it a `key` that changes with it, such as the location's key.
+- A table whose time has gone by while the page stood open, or whose day midnight has passed, is
+  dropped when the form is sent, and the form says so above the times. Leave out a time on today
+  that has started in `openTimes`, as a real schedule does, so it isn't offered again.
 - Offer a calendar file with the booking-form block's `downloadCalendarFile`, giving the
   reservation a length as `reason.minutes`.

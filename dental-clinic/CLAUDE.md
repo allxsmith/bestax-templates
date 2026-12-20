@@ -30,6 +30,7 @@ npm run dev
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
 - `src/blocks/faq/`: Questions in Collapses that keep one open at a time, beside a head and a box for whatever the list leaves out.
 - `src/blocks/feature-grid/`: Cards of features or services, each an icon on a soft tile, a heading, a line and an optional footer, three across.
+- `src/blocks/file-save/`: Hands the visitor a file the app made, such as an export, a calendar file or a set of recovery codes, through a link in the page.
 - `src/blocks/hero/`: Two heroes: words beside a scene, stacked on a phone, or a dark one with a scene behind its words and the navbar in its head.
 - `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
 - `src/blocks/page-viewer/`: A button in the corner that opens every page of the template, its demo accounts and the messages it would have sent.
@@ -131,6 +132,20 @@ keeps every control and every open tab in step.
     })();
   </script>
   ```
+
+## File save
+
+In `src/blocks/file-save/`.
+
+`saveFile(name, data, type)` hands the visitor a file the app made, such as an export, a calendar
+file or a set of recovery codes: `data`, text or a `Blob`, as a file named `name` of the media type
+`type`.
+
+- `saveFile('orders.csv', csv, 'text/csv')` saves a CSV.
+- Save every file the app makes through it, rather than with a link and `URL.createObjectURL` of
+  your own. It puts the link in the page for the click, since some browsers download only from a
+  link there, and keeps the file's address a minute after, since some read the file only once the
+  click has returned.
 
 ## Page viewer
 

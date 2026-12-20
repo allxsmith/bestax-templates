@@ -35,6 +35,7 @@ npm run dev
 - `src/blocks/chart-panel/`: A chart from bestax-charts in a section box, with a headline figure over it, and the sparkline a tile draws under its figure.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
 - `src/blocks/data-table-panel/`: A DataTable in a section box, with view tabs and their counts, a search and filters, a bar for the selected rows and the range shown.
+- `src/blocks/file-save/`: Hands the visitor a file the app made, such as an export, a calendar file or a set of recovery codes, through a link in the page.
 - `src/blocks/kpi-tile/`: One key figure in a box: its label, the figure, its change and a note, an icon or a Live tag, and room for a sparkline.
 - `src/blocks/live-data/`: Seeded numbers that tick on a timer, so a dashboard looks live in a demo, with the switch that pauses them.
 - `src/blocks/page-viewer/`: A button in the corner that opens every page of the template, its demo accounts and the messages it would have sent.
@@ -208,6 +209,20 @@ under it.
 - `loading` shows skeleton rows while the rows are on their way.
 - On a phone, keep fewer columns: pick the `columns` you pass `useDataTable` by the window's
   width.
+
+## File save
+
+In `src/blocks/file-save/`.
+
+`saveFile(name, data, type)` hands the visitor a file the app made, such as an export, a calendar
+file or a set of recovery codes: `data`, text or a `Blob`, as a file named `name` of the media type
+`type`.
+
+- `saveFile('orders.csv', csv, 'text/csv')` saves a CSV.
+- Save every file the app makes through it, rather than with a link and `URL.createObjectURL` of
+  your own. It puts the link in the page for the click, since some browsers download only from a
+  link there, and keeps the file's address a minute after, since some read the file only once the
+  click has returned.
 
 ## KPI tile
 

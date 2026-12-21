@@ -30,6 +30,14 @@ A launch site for an AI assistant, with a live chat demo that streams answers wi
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](ai-assistant/LICENSE)
 
+### AI chat app
+
+An AI coding assistant as a web app: chats by project and day, replies that stream their steps and code, and a panel of changes and previews, behind a sign-in.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/ai-chat-app?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](ai-chat-app/LICENSE)
+
 ### Auth kit showcase
 
 Keyfold, an invented account kit, showing every page it has: passkeys, sign-up, two-factor, recovery and a security center, with demo accounts to sign in as.

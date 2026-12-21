@@ -1,0 +1,35 @@
+{
+  "template": "ai-chat-app",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "5742b616aa534a5d98ca1e5d2d1a7aac9631689b3018f8698219b015a45f109f",
+      "origin": "original",
+      "made": "2026-12-16",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square and three paths, written as code. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Slatewing's mark: a feather on a rounded square.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/key-shield/index.tsx",
+      "sha256": "53f5eaec56182581138a5f64069c65cbda2e410784ee84134ae38d63648ea830",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/key-shield/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/paper-desk/index.tsx",
+      "sha256": "3b939e17c9fb69cc3d476974ed4de8fdd07172dff21da4185f780a7323e41a90",
+      "origin": "original",
+      "made": "2026-12-16",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/paper-desk/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A laptop on a writing desk by a window, with a folded paper bird perched on its lid, a desk lamp, a mug and a small plant.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

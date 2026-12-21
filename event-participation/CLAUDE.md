@@ -24,6 +24,9 @@ npm run dev
 - `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
 - `src/blocks/page-viewer/`: A button in the corner that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/scenes/gala-lights/`: Soft round lights drifting at different depths, with small sparkles among them.
+- `src/scenes/medal/`: A medal hanging from a short ribbon, a laurel wreath round its face and a star at its center, among sparkles on a soft glow.
+- `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
 - `public/`: its images, each drawn for it, and how in `image-provenance.json`.
 
 ## Working with bestax

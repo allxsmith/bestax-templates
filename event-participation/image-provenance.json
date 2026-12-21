@@ -2,15 +2,34 @@
   "template": "event-participation",
   "images": [
     {
-      "path": "public/media/event_logo_gold.svg",
-      "sha256": "6eeab1d2ff61a6613ee4918cf0d4b2d0772582a81964bb11e2bacb30f57a82ac",
+      "path": "public/favicon.svg",
+      "sha256": "bd9b7e5787ab2eaddace2935651ad0c0da57306a89d8aef23604832c41ad03e6",
       "origin": "original",
-      "made": "2026-10-26",
+      "made": "2026-12-20",
       "madeBy": "Alex Smith, for this bestax port",
-      "method": "Drawn by code: docs/scripts/template-art/scenes/event-participation.mjs places every block and shape, and the voxel renderer in docs/scripts/template-art writes the SVG, with every texture generated from a palette and a seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
-      "depicts": "A blocky gold medal with the number 50 in the pixel font standing proud of its face, inside a raised rim, with two small sparkles; the event's logo.",
-      "license": "MIT, under this template's LICENSE",
-      "replaces": "public/media/event_logo_gold.webp, the original's logo image, whose source the original does not record."
+      "method": "Hand-written SVG in the scene library's style: a rounded square, a medal with a raised star and a ribbon, in gradients with a thin rim, a soft glow and a sparkle, typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A gold medal with a star under a ribbon, on a dark rounded square, the site's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/gala-lights/index.tsx",
+      "sha256": "b3df57cec9f31e6c316bd7f68ded0a3881573980b511e9c58681862334d22ef8",
+      "origin": "original",
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/gala-lights/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Soft round lights drifting at different depths, with small sparkles among them.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/medal/index.tsx",
+      "sha256": "5b6652589a547f8f655a2a744e041ddb49f3a21661621075977c4635f761b5b5",
+      "origin": "original",
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/medal/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A medal hanging from a short ribbon, a laurel wreath round its face and a star at its center, among sparkles on a soft glow.",
+      "license": "MIT, under the LICENSE of the bestax repository"
     }
   ]
 }

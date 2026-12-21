@@ -1,6 +1,6 @@
 # Coming Soon
 
-A full-screen launch page over a building going up at dawn, with round social buttons and an email signup.
+A full-screen launch page over a building going up, with round social buttons and an email signup.
 
 It's a React app on Vite and TypeScript, built with
 [bestax](https://bestax.io), React components for Bulma v1. The code is yours:
@@ -24,6 +24,8 @@ npm run dev
 - `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
 - `src/blocks/page-viewer/`: A button in the corner that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/scenes/building-site/`: A building site: a tower crane lifting a beam beside a half-built tower in scaffolding, a far skyline, clouds, and stacked beams and a work light on the ground.
+- `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
 - `public/`: its images, each drawn for it, and how in `image-provenance.json`.
 
 ## Working with bestax

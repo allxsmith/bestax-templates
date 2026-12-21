@@ -48,7 +48,7 @@ Keyfold, an invented account kit, showing every page it has: passkeys, sign-up, 
 
 ### Coming Soon
 
-A full-screen launch page over a building going up at dawn, with round social buttons and an email signup.
+A full-screen launch page over a building going up, with round social buttons and an email signup.
 
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/coming-soon?file=src/App.tsx)
 - Ported from [aldi/bulma-coming-soon-template](https://github.com/aldi/bulma-coming-soon-template) by [aldi](https://github.com/aldi), at commit `7a9d786`

@@ -30,6 +30,14 @@ A launch site for an AI assistant, with a live chat demo that streams answers wi
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](ai-assistant/LICENSE)
 
+### AI Assistant on the Web
+
+An AI assistant's whole site: the public pages and plans, sign-in and checkout, and the chat app, where every reply shows its thinking.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/ai-assistant-web?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](ai-assistant-web/LICENSE)
+
 ### AI chat app
 
 An AI coding assistant as a web app: chats by project and day, replies that stream their steps and code, and a panel of changes and previews, behind a sign-in.

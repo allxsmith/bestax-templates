@@ -1,0 +1,45 @@
+{
+  "template": "ai-assistant-web",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "9f6caf341610e2006e5351985faed6c8b13e26f77f4752733241a7b0ea6f6919",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square and three paths, written as code. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Skimstone's mark: a flat stone over two ripples on a rounded square.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "public/receipt.svg",
+      "sha256": "8dbfa806f96e15c861000cc924f3b3118cab95a7a8b9206fa2d7a6c1d4a43a1e",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: rectangles only, written as code. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A paper receipt lying on a wooden table, its lines of print drawn as grey bars with no words or figures.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/key-shield/index.tsx",
+      "sha256": "53f5eaec56182581138a5f64069c65cbda2e410784ee84134ae38d63648ea830",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/key-shield/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/skim-lake/index.tsx",
+      "sha256": "dca4d53b5da66f9dff9431caa4fd576a0c961be44b9d3dff4f91f357f5903ff7",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/skim-lake/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A flat stone skipping across a still lake, rings spreading where it touched, with a moon over far hills.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

@@ -150,6 +150,14 @@ The sales analytics of an invented payments company: bookings against target, th
 - By bestax
 - License: MIT in [LICENSE](sales-analytics/LICENSE)
 
+### Thistlebrook
+
+An invented bank: a public site, a card application in steps with a mock decision, and an app with card controls, rewards, statements and autopay.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/thistlebrook?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](thistlebrook/LICENSE)
+
 ### Tropico
 
 A fruit shop with home, fruits, services and contact pages, a welcome carousel and testimonials.

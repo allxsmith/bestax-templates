@@ -27,6 +27,10 @@ npm run dev
 - `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
 - `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/scenes/fresh-fruit/`: Two whole oranges, one with a leaf on its stalk, and a third cut in half to show its segments, on a broad leaf among sparkles. Its `kind` prop picks the picture: `orange` (the default), `guava`.
+- `src/scenes/fruit-bowl/`: A wooden bowl heaped with tropical fruit, a pineapple standing tall among bananas, oranges, a mango and a halved papaya, with leaves and sparkles round it.
+- `src/scenes/fruit-slices/`: Sliced oranges, lemons, limes and kiwis, pineapple rings, strawberries, blueberries and mint leaves scattered round a calm band across the middle.
+- `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
 - `public/`: its images, each drawn for it, and how in `image-provenance.json`.
 
 ## Working with bestax

@@ -6,13 +6,13 @@ Browse them with screenshots and filters at [bestax.io/templates](https://bestax
 
 ## Templates
 
-### Login
+### AI Assistant on the Web
 
-A sign-in page on a frosted glass card, with social login buttons and a language picker.
+An AI assistant's whole site: the public pages and plans, sign-in and checkout, and the chat app, where every reply shows its thinking.
 
-- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/login?file=src/App.tsx)
-- Ported from [aldi/bulma-login-template](https://github.com/aldi/bulma-login-template) by [aldi](https://github.com/aldi), at commit `4f6c099`
-- License: MIT, the upstream's, in [LICENSE](login/LICENSE)
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/ai-assistant-web?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](ai-assistant-web/LICENSE)
 
 ### Admin dashboard
 
@@ -29,14 +29,6 @@ A launch site for an AI assistant, with a live chat demo that streams answers wi
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/ai-assistant?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](ai-assistant/LICENSE)
-
-### AI Assistant on the Web
-
-An AI assistant's whole site: the public pages and plans, sign-in and checkout, and the chat app, where every reply shows its thinking.
-
-- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/ai-assistant-web?file=src/App.tsx)
-- By [Alex Smith](https://github.com/allxsmith)
-- License: MIT in [LICENSE](ai-assistant-web/LICENSE)
 
 ### AI chat app
 
@@ -93,6 +85,14 @@ A one-page hotel site with rooms and a details modal, a gallery carousel, and a 
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/hotel?file=src/App.tsx)
 - Ported from [aldi/bulma-hotel-template](https://github.com/aldi/bulma-hotel-template) by [aldi](https://github.com/aldi), at commit `2f7a1cf`
 - License: MIT, the upstream's, in [LICENSE](hotel/LICENSE)
+
+### Login
+
+A sign-in page on a frosted glass card, with social login buttons and a language picker.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/login?file=src/App.tsx)
+- Ported from [aldi/bulma-login-template](https://github.com/aldi/bulma-login-template) by [aldi](https://github.com/aldi), at commit `4f6c099`
+- License: MIT, the upstream's, in [LICENSE](login/LICENSE)
 
 ### Rent
 

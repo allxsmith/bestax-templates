@@ -126,6 +126,14 @@ A one-page hotel site with rooms and a details modal, a gallery carousel, and a 
 - Ported from [aldi/bulma-hotel-template](https://github.com/aldi/bulma-hotel-template) by [aldi](https://github.com/aldi), at commit `2f7a1cf`
 - License: MIT, the upstream's, in [LICENSE](hotel/LICENSE)
 
+### Link page
+
+One column of links for a band, over a drawn night sky, in four looks: the album and its songs, the tour with tickets to hold, and a booking form.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/link-page?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](link-page/LICENSE)
+
 ### Login
 
 A sign-in page on a frosted glass card, with social login buttons and a language picker.
@@ -141,6 +149,14 @@ An online magazine of essays and fiction, with a front page, sections, long read
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/magazine?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](magazine/LICENSE)
+
+### Photographer
+
+A photographer's site: a wall of pictures that open large, a page for each series, prints in three sizes, workshops with places to book, and a contact form.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/photographer?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](photographer/LICENSE)
 
 ### Rent
 

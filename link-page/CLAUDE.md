@@ -1,0 +1,179 @@
+# Link page
+
+One column of links for a band, over a drawn night sky, in four looks: the album and its songs, the tour with tickets to hold, and a booking form.
+
+It's a React app on Vite and TypeScript, built with
+[bestax](https://bestax.io), React components for Bulma v1. The code is yours:
+change anything, and keep what you need.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes the site to `dist/`, and `npm run preview` serves that build.
+
+## Pages
+
+- `/`: The links
+- `/paper-moons`: Album
+- `/tour`: Tour
+- `/booking`: Booking
+
+## Where things are
+
+- `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
+- `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
+- `src/blocks/contact-form/`: A form to write to someone: name, email, a topic, fields of your own and a message, with its problems summed up and a thank-you once it's sent.
+- `src/blocks/file-save/`: Hands the visitor a file the app made, such as an export, a calendar file or a set of recovery codes, through a link in the page.
+- `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
+- `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/scenes/moon-record/`: A record turning under a crescent moon, a tonearm resting on it, with a long-tailed moth circling it over moonflowers.
+- `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
+- `public/`: its images, each drawn for it, and how in `image-provenance.json`.
+
+## Working with bestax
+
+Reach for a bestax component before a raw Bulma class: each one renders
+Bulma's markup and takes its options as props. Every component has a page under
+https://bestax.io/docs/api, and https://bestax.io/llms.txt indexes the docs for
+an agent. The bestax plugin (https://github.com/allxsmith/bestax-skills) adds
+skills and an MCP server that answer questions about components, props and
+examples.
+
+The project is built from bestax components alone, with no Tailwind CSS and no
+shadcn, so keep it that way: compose bestax components and use their helper
+props before writing any CSS, and don't add Tailwind, shadcn, their class names
+or code copied from them. Write CSS only where no component or helper prop does
+the job, with colors from Bulma's variables (`var(--bulma-text)` and the rest),
+which follow light and dark mode, never a hard-coded color.
+
+## Color scheme
+
+In `src/blocks/color-scheme/`.
+
+### Color scheme
+
+`src/blocks/color-scheme/` keeps the visitor's light, dark or system choice between visits, and
+keeps every control and every open tab in step.
+
+- `store.ts` holds the mode with no React: `getMode()`, `getScheme()` (the scheme on screen),
+  `setMode(mode)` and `subscribe(listener)`. It saves the mode in `localStorage` under `theme`
+  (`SCHEME_KEY`), follows the `storage` event from other tabs and the OS's own scheme, and
+  writes Bulma's `data-theme` on `<html>` the way `Theme colorMode` does with no class prefix:
+  `light` or `dark`, and no attribute for `system`, so Bulma follows the OS. Its first
+  subscriber writes a saved `light` or `dark` too, so a page with no `Theme` gets it after a
+  reload, and leaves the attribute alone when nothing is saved, so a page that pins one scheme
+  in its `index.html` keeps it. `getScheme()` reads the scheme on screen the way Bulma does:
+  the attribute when the page has one, else the OS's.
+- `useColorMode()` is the hook on that store. Hand its `mode` to the root `Theme`:
+  `<Theme isRoot colorMode={mode}>`, and keep that `Theme` mounted for the life of the app: a
+  `Theme` that unmounts puts back the attribute it found. A template that pins one scheme
+  leaves `colorMode` off its `Theme` and shows neither control, since `Theme colorMode="system"`
+  takes the pin away.
+- `SchemeToggle` is the navbar's one button (a moon, or a sun in dark mode), and `SchemeSwitch`
+  the footer's light, dark and system segments. Both read and write the same store.
+- The script in `index.html`'s `<head>` writes the saved mode on `<html>` before the first paint,
+  so the page never flashes the other scheme. It reads the same key, so keep the two in step,
+  and keep it a plain inline script, never `type="module"`:
+
+  ```html
+  <script>
+    // Bulma's scheme before the first paint: the saved mode, or no
+    // attribute, so Bulma follows the OS.
+    (() => {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch {
+        // Storage is blocked, so Bulma follows the OS.
+      }
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+  ```
+
+## Contact form
+
+In `src/blocks/contact-form/`.
+
+### Writing to someone: contact-form
+
+`src/blocks/contact-form/` is a form with a name, an email and a message, and whatever else the page
+asks for. It holds its own values and checks them.
+
+- `onSend` receives the values and sends them. **The template's own one is a demo that sends nothing:
+  put your server's request there.** Return `{ reference }` to give the sender one to quote. If it
+  throws, the form says so and keeps what was typed.
+- `topic` is drawn as `cards`, `segmented` or a `select`. `fields` are the page's own, given as data:
+  `text`, `select` or `date`. `required` takes `true`, or the topics a field is needed for.
+- `wording` says what's wrong with a field, by its name. `emailShape` is for an address that can't be
+  one.
+- `sent` is the thank-you: its `title` and `text` can be functions of the values. Its `action` is a
+  link with `to`, or the form again without it.
+- `heading`, `foot`, `isWide`, `rows` and `onCancel` fit it to its place. `framed={false}` drops the
+  Box, for a form in a dialog or a card of the page's own.
+- `initial` opens it part filled, such as with the topic a visitor came from. It's read once.
+- `contact.ts` has the values, their check and no React.
+- For an appointment or a table, use a booking block.
+
+## File save
+
+In `src/blocks/file-save/`.
+
+`saveFile(name, data, type)` hands the visitor a file the app made, such as an export, a calendar
+file or a set of recovery codes: `data`, text or a `Blob`, as a file named `name` of the media type
+`type`.
+
+- `saveFile('orders.csv', csv, 'text/csv')` saves a CSV.
+- Save every file the app makes through it, rather than with a link and `URL.createObjectURL` of
+  your own. It puts the link in the page for the click, since some browsers download only from a
+  link there, and keeps the file's address a minute after, since some read the file only once the
+  click has returned.
+
+## Page viewer
+
+In `src/blocks/page-viewer/`.
+
+The button on the right edge of every page. It opens a panel listing every page, with a
+search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
+bestax template gallery, not part of the app's design.
+
+- `src/main.tsx` starts it with one line, once the app has started:
+
+  ```tsx
+  void import('./blocks/page-viewer').then(viewer => viewer.showPageViewer());
+  ```
+
+  An app on React Router hands it the router, `viewer.showPageViewer({ router })`, and the viewer
+  lists the router's pages. Delete the line to turn the viewer off. The folder can go too once
+  nothing imports `page()` from it, so take the routes' `page()` spreads and their import out
+  first.
+
+- It loads as a chunk of its own after the app has rendered, and mounts in a root of its own, so it
+  never sits in the app's tree.
+- Give every page's route a handle with `page(title, group)` from `./blocks/page-viewer`:
+  `{ path: 'team', Component: Team, ...page('Team', 'App') }`. The groups are `Public`, `App`,
+  `Account` and `Errors`. A third argument says who may open it, `'signed-in'` or
+  `{ role: ['owner'] }`, and a route that guards the pages under it can say so once in its own
+  `handle: { access }`. A route with no title in its handle isn't listed, and nor is one whose
+  path has an optional segment (`:lang?`) or a splat inside it (`files/*`).
+- A route whose path takes a parameter (`customers/:id`) names no one page, so the viewer lists
+  it at each of the template's pages in `template.ts` that fits it
+  (`/app/customers/cedar-analytics`), under the route's title. Where none fits, it isn't listed,
+  and the viewer says so in the browser's console, naming the route: add a page at a real
+  address of it to fix that.
+- `template.ts` beside it is written from the template when the project is made: its name, where
+  its source opens in StackBlitz, its color schemes, its pages (the list for a template without a
+  router, and the addresses of the routes that take a parameter for one with), whether its mock
+  API answers the demo paths, and whether the viewer may switch the scheme. It offers a switch
+  only where the template keeps its scheme in `./blocks/color-scheme`'s store, so it never falls
+  out of step with a switch of the template's own.
+- It reads the demo accounts and the messages from `/api/demo/*` with `fetch`, and shows them only
+  when a mock answers there, so a real backend needs none of those paths. A mock with
+  messages and no accounts, whose `/api/demo/accounts` answers an empty list, gets the inbox
+  alone.

@@ -1,0 +1,25 @@
+{
+  "template": "link-page",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "985033a13102c957d165e2534eb5fbc4d58db0ef6ad543d8c2e3c561b27607fc",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square and one crescent path, typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A pale gold crescent moon on a dark blue rounded square, the site's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/moon-record/index.tsx",
+      "sha256": "7f81b9d399e491cce56faf9c325a969dd5a231dca9e7e9380d0fbc161ec16091",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/moon-record/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A record turning under a crescent moon, a tonearm resting on it, with a long-tailed moth circling it over moonflowers.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+# Photographer
+
+A photographer's site: a wall of pictures that open large, a page for each series, prints in three sizes, workshops with places to book, and a contact form.
+
+It's a React app on Vite and TypeScript, built with
+[bestax](https://bestax.io), React components for Bulma v1. The code is yours:
+change anything, and keep what you need.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes the site to `dist/`, and `npm run preview` serves that build.
+
+## Pages
+
+- `/`: Home
+- `/work`: Work
+- `/work/northern-lights`: A series
+- `/prints`: Prints
+- `/workshops`: Workshops
+- `/about`: About
+- `/contact`: Contact
+
+## Where things are
+
+- `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
+- `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
+- `src/blocks/contact-form/`: A form to write to someone: name, email, a topic, fields of your own and a message, with its problems summed up and a thank-you once it's sent.
+- `src/blocks/faq/`: Questions in Collapses that keep one open at a time, beside a head and a box for whatever the list leaves out.
+- `src/blocks/feature-grid/`: Cards of features or services, each an icon on a soft tile, a heading, a line and an optional footer, three across.
+- `src/blocks/hero/`: Two heroes: words beside a scene, stacked on a phone, or a dark one with a scene behind its words and the navbar in its head.
+- `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
+- `src/blocks/media-gallery/`: Pictures in a Carousel with thumbnails that pick one, a badge and a count over it, and a Lightbox that opens it full screen, drawn pictures included.
+- `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/site-footer/`: A site's footer: the brand and a line, columns of links and contact details, the copyright and the color scheme switch.
+- `src/blocks/site-navbar/`: A marketing site's navbar: the brand, the pages as router links with the current one marked, and actions, folding into a burger menu.
+- `src/blocks/steps/`: How something works, in order: numbered cards in a row, each with a heading, a line and room for a small picture, stacked on a phone.
+- `src/blocks/testimonials/`: Customers' quotes, three across: five stars, the quote, and who said it beside an Avatar of their initials.
+- `src/scenes/city-skyline/`: A city skyline by the water: towers with lit windows and a light on each mast, a moon and stars above, and the city reflected in the water.
+- `src/scenes/night-camera/`: A camera standing with its strap curled beside it, a peak and the moon caught in its lens, with stars round it.
+- `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
+- `src/scenes/wild-places/`: A snowy ridge under northern lights, with a small cabin below it among pines, its windows lit. Its `kind` prop picks the picture: `aurora-ridge` (the default), `mountain-lake`, `sea-stacks`, `dunes`, `pine-forest`.
+- `public/`: its images, each drawn for it, and how in `image-provenance.json`.
+
+## Working with bestax
+
+Reach for a bestax component before a raw Bulma class: each one renders
+Bulma's markup and takes its options as props. Every component has a page under
+https://bestax.io/docs/api, and https://bestax.io/llms.txt indexes the docs for
+an agent. The bestax plugin (https://github.com/allxsmith/bestax-skills) adds
+skills and an MCP server that answer questions about components, props and
+examples.
+
+The project is built from bestax components alone, with no Tailwind CSS and no
+shadcn, so keep it that way: compose bestax components and use their helper
+props before writing any CSS, and don't add Tailwind, shadcn, their class names
+or code copied from them. Write CSS only where no component or helper prop does
+the job, with colors from Bulma's variables (`var(--bulma-text)` and the rest),
+which follow light and dark mode, never a hard-coded color.
+
+## Color scheme
+
+In `src/blocks/color-scheme/`.
+
+### Color scheme
+
+`src/blocks/color-scheme/` keeps the visitor's light, dark or system choice between visits, and
+keeps every control and every open tab in step.
+
+- `store.ts` holds the mode with no React: `getMode()`, `getScheme()` (the scheme on screen),
+  `setMode(mode)` and `subscribe(listener)`. It saves the mode in `localStorage` under `theme`
+  (`SCHEME_KEY`), follows the `storage` event from other tabs and the OS's own scheme, and
+  writes Bulma's `data-theme` on `<html>` the way `Theme colorMode` does with no class prefix:
+  `light` or `dark`, and no attribute for `system`, so Bulma follows the OS. Its first
+  subscriber writes a saved `light` or `dark` too, so a page with no `Theme` gets it after a
+  reload, and leaves the attribute alone when nothing is saved, so a page that pins one scheme
+  in its `index.html` keeps it. `getScheme()` reads the scheme on screen the way Bulma does:
+  the attribute when the page has one, else the OS's.
+- `useColorMode()` is the hook on that store. Hand its `mode` to the root `Theme`:
+  `<Theme isRoot colorMode={mode}>`, and keep that `Theme` mounted for the life of the app: a
+  `Theme` that unmounts puts back the attribute it found. A template that pins one scheme
+  leaves `colorMode` off its `Theme` and shows neither control, since `Theme colorMode="system"`
+  takes the pin away.
+- `SchemeToggle` is the navbar's one button (a moon, or a sun in dark mode), and `SchemeSwitch`
+  the footer's light, dark and system segments. Both read and write the same store.
+- The script in `index.html`'s `<head>` writes the saved mode on `<html>` before the first paint,
+  so the page never flashes the other scheme. It reads the same key, so keep the two in step,
+  and keep it a plain inline script, never `type="module"`:
+
+  ```html
+  <script>
+    // Bulma's scheme before the first paint: the saved mode, or no
+    // attribute, so Bulma follows the OS.
+    (() => {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch {
+        // Storage is blocked, so Bulma follows the OS.
+      }
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+  ```
+
+## Contact form
+
+In `src/blocks/contact-form/`.
+
+### Writing to someone: contact-form
+
+`src/blocks/contact-form/` is a form with a name, an email and a message, and whatever else the page
+asks for. It holds its own values and checks them.
+
+- `onSend` receives the values and sends them. **The template's own one is a demo that sends nothing:
+  put your server's request there.** Return `{ reference }` to give the sender one to quote. If it
+  throws, the form says so and keeps what was typed.
+- `topic` is drawn as `cards`, `segmented` or a `select`. `fields` are the page's own, given as data:
+  `text`, `select` or `date`. `required` takes `true`, or the topics a field is needed for.
+- `wording` says what's wrong with a field, by its name. `emailShape` is for an address that can't be
+  one.
+- `sent` is the thank-you: its `title` and `text` can be functions of the values. Its `action` is a
+  link with `to`, or the form again without it.
+- `heading`, `foot`, `isWide`, `rows` and `onCancel` fit it to its place. `framed={false}` drops the
+  Box, for a form in a dialog or a card of the page's own.
+- `initial` opens it part filled, such as with the topic a visitor came from. It's read once.
+- `contact.ts` has the values, their check and no React.
+- For an appointment or a table, use a booking block.
+
+## Media gallery
+
+In `src/blocks/media-gallery/`.
+
+### Pictures: media-gallery
+
+`src/blocks/media-gallery/` holds `MediaGallery`: the picture on show in a bestax `Carousel`,
+thumbnails that pick it, and a `Lightbox` that opens it full screen.
+
+- Each item gives `alt`, which names its thumbnail and reads in the viewer, and `picture`,
+  whatever the page draws: a scene, or an `Image`. `thumb` draws the thumbnail another way, such
+  as a closer crop.
+- `thumbs="below"` puts the thumbnails in a row of `columns` under the picture at every width.
+  `thumbs="side"` puts them in a column beside it from a tablet up, and on a phone the Carousel's
+  dots and a swipe stand in for them.
+- `badge` sits over the picture's top corner, `count` shows its place over the bottom one, and
+  `zoom={false}` takes the full-screen button away.
+- The viewer shows an image by its address. An item with a `src` shows that. One without is
+  drawn to an SVG file in the browser's memory when the viewer opens (`pictureUrl`), so it shows
+  the picture as it is then, such as in the color a visitor picked. That picture has to be one
+  `<svg>` that carries its own colors, as a scene is: a CSS variable or `currentColor` reads
+  nothing in a file.
+- `value` and `onChange` hold the picture on show from outside, so picking an option elsewhere
+  on the page can turn the gallery to its picture.
+- A page with a layout of its own, such as a wall of pictures, takes the viewer alone:
+  `useDrawnViewer(items)` gives `openAt(index)` and the props its `Lightbox` takes. Focus the
+  pressed button before `openAt`, so closing the viewer lands back on it in Safari too.
+
+## Page viewer
+
+In `src/blocks/page-viewer/`.
+
+The button on the right edge of every page. It opens a panel listing every page, with a
+search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
+bestax template gallery, not part of the app's design.
+
+- `src/main.tsx` starts it with one line, once the app has started:
+
+  ```tsx
+  void import('./blocks/page-viewer').then(viewer => viewer.showPageViewer());
+  ```
+
+  An app on React Router hands it the router, `viewer.showPageViewer({ router })`, and the viewer
+  lists the router's pages. Delete the line to turn the viewer off. The folder can go too once
+  nothing imports `page()` from it, so take the routes' `page()` spreads and their import out
+  first.
+
+- It loads as a chunk of its own after the app has rendered, and mounts in a root of its own, so it
+  never sits in the app's tree.
+- Give every page's route a handle with `page(title, group)` from `./blocks/page-viewer`:
+  `{ path: 'team', Component: Team, ...page('Team', 'App') }`. The groups are `Public`, `App`,
+  `Account` and `Errors`. A third argument says who may open it, `'signed-in'` or
+  `{ role: ['owner'] }`, and a route that guards the pages under it can say so once in its own
+  `handle: { access }`. A route with no title in its handle isn't listed, and nor is one whose
+  path has an optional segment (`:lang?`) or a splat inside it (`files/*`).
+- A route whose path takes a parameter (`customers/:id`) names no one page, so the viewer lists
+  it at each of the template's pages in `template.ts` that fits it
+  (`/app/customers/cedar-analytics`), under the route's title. Where none fits, it isn't listed,
+  and the viewer says so in the browser's console, naming the route: add a page at a real
+  address of it to fix that.
+- `template.ts` beside it is written from the template when the project is made: its name, where
+  its source opens in StackBlitz, its color schemes, its pages (the list for a template without a
+  router, and the addresses of the routes that take a parameter for one with), whether its mock
+  API answers the demo paths, and whether the viewer may switch the scheme. It offers a switch
+  only where the template keeps its scheme in `./blocks/color-scheme`'s store, so it never falls
+  out of step with a switch of the template's own.
+- It reads the demo accounts and the messages from `/api/demo/*` with `fetch`, and shows them only
+  when a mock answers there, so a real backend needs none of those paths. A mock with
+  messages and no accounts, whose `/api/demo/accounts` answers an empty list, gets the inbox
+  alone.

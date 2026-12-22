@@ -78,6 +78,14 @@ A full-screen launch page over a building going up, with round social buttons an
 - Ported from [aldi/bulma-coming-soon-template](https://github.com/aldi/bulma-coming-soon-template) by [aldi](https://github.com/aldi), at commit `7a9d786`
 - License: MIT, the upstream's, in [LICENSE](coming-soon/LICENSE)
 
+### Conference
+
+A web conference's site, with a schedule by room that folds to a list on a phone, speakers, tickets with a demo checkout, and a call for proposals.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/conference?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](conference/LICENSE)
+
 ### CV
 
 A one-page CV with a full-height illustration, social profile buttons and a light and dark toggle.

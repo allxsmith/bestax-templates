@@ -1,0 +1,25 @@
+{
+  "template": "conference",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "5e6976bcb315a8a5edf61e5b2dcefd0a97aaaae325e18453fe279e035f72466c",
+      "origin": "original",
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square, four rectangles, a wavy line and a circle, typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A white pier on three legs over a wave, with a moon above, on a blue tile, the site's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/city-skyline/index.tsx",
+      "sha256": "b792ec5d9d6c0f4206c4d58b1c7e635007a4f5d861ddb9f73063dab8ff310237",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/city-skyline/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A city skyline by the water: towers with lit windows and a light on each mast, a moon and stars above, and the city reflected in the water.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

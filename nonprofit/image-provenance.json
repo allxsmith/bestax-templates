@@ -1,0 +1,25 @@
+{
+  "template": "nonprofit",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "9172bae2769688883ac67e7e192308f49d1d29c504bad4131d2b810e7d56e9d6",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a disc, a stem and two leaves typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A dark green seedling on a light green disc, the site's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/creek-grove/index.tsx",
+      "sha256": "586affd53d26f300745936b9e485f227110fe52f9a1afe92ea26680739d46137",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/creek-grove/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A creek bending between banks planted with young trees in guards, under a footbridge and past stepping stones and reeds, with a spade, a watering can and birds.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

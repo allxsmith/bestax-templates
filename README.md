@@ -126,6 +126,14 @@ A one-page hotel site with rooms and a details modal, a gallery carousel, and a 
 - Ported from [aldi/bulma-hotel-template](https://github.com/aldi/bulma-hotel-template) by [aldi](https://github.com/aldi), at commit `2f7a1cf`
 - License: MIT, the upstream's, in [LICENSE](hotel/LICENSE)
 
+### Law Firm
+
+A law firm's site, with its practice areas and fees, its attorneys searched by name, area and office, articles, and a consultation request in three steps.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/law-firm?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](law-firm/LICENSE)
+
 ### Link page
 
 One column of links for a band, over a drawn night sky, in four looks: the album and its songs, the tour with tickets to hold, and a booking form.
@@ -149,6 +157,14 @@ An online magazine of essays and fiction, with a front page, sections, long read
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/magazine?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](magazine/LICENSE)
+
+### Nonprofit
+
+A nonprofit's site, with a campaign and its progress, a donation form and receipt, volunteer days to sign up for, and a year's impact in charts.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/nonprofit?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](nonprofit/LICENSE)
 
 ### Photographer
 
@@ -189,6 +205,14 @@ The sales analytics of an invented payments company: bookings against target, th
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/sales-analytics?file=src/App.tsx)
 - By bestax
 - License: MIT in [LICENSE](sales-analytics/LICENSE)
+
+### Settlewood
+
+A one-product furniture store: a sofa drawn in the size, fabric and legs you pick, with reviews, free swatches, a cart, and a checkout with a delivery day.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/settlewood?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](settlewood/LICENSE)
 
 ### Thistlebrook
 

@@ -1,0 +1,35 @@
+{
+  "template": "settlewood",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "0cb8e37b1dea255f63c0a44659d1128f43629a20a36991df5cd6fa749e671701",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square and two paths, a sofa's back and its seat with two arms, typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A white sofa on a rounded blue square, the site's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/furnishings/index.tsx",
+      "sha256": "3b2707c08f77816b4690535426ceb5d61408580c3cbf587a30687dfaca31f567",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/furnishings/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. ottoman: An upholstered ottoman on tapered wooden legs. cushion: A plump upholstered cushion with a piped edge. throw: A folded throw blanket with a fringe along one edge. side-table: A round wooden side table on a pedestal, with a small plant in a pot. lamp: A floor lamp with a shade on three slender legs, lit among small lights.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/sofa/index.tsx",
+      "sha256": "6acc26dbc3a6dabeb7cb70b3bd8de1933620719e1b978ed2aac9a3f5cb0b9bff",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/sofa/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. sofa-front: A three-seat sofa on tapered wooden legs, seen from the front. sofa-room: A three-seat sofa in a living room, with a floor lamp, a side table with a plant, a window and a framed picture. sofa-dimensions: A three-seat sofa from the front, with measuring lines along its width, its height and its seat height. loveseat-front: A two-seat sofa on tapered wooden legs, seen from the front. loveseat-room: A two-seat sofa in a living room, with a floor lamp, a side table with a plant, a window and a framed picture. loveseat-dimensions: A two-seat sofa from the front, with measuring lines along its width, its height and its seat height. corner-front: A corner sofa with a chaise at one end, on tapered wooden legs, seen from the front. corner-room: A corner sofa with a chaise in a living room, with a floor lamp, a side table with a plant, a window and a framed picture. corner-dimensions: A corner sofa with a chaise from the front, with measuring lines along its width, its height and its seat height. armchair-front: An armchair on tapered wooden legs, seen from the front. armchair-room: An armchair in a living room, with a floor lamp, a side table with a plant, a window and a framed picture. armchair-dimensions: An armchair from the front, with measuring lines along its width, its height and its seat height. side: A sofa on tapered wooden legs, seen from the side. detail: The arm, the seat cushions and a front leg of a sofa, close up. fabric: A swatch of upholstery fabric with a turned-up corner, beside a sample of the wood of the legs.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

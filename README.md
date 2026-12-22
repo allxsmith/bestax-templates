@@ -62,6 +62,14 @@ Halfleaf, an invented book club: this month's read, the meeting schedule, past p
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](book-club/LICENSE)
 
+### Clovermead Cornhole
+
+A cornhole league's site, with standings, a schedule, matches frame by frame, player stats, a playoff bracket, team sign-up, and score entry for its admin.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/cornhole-league?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](cornhole-league/LICENSE)
+
 ### Coming Soon
 
 A full-screen launch page over a building going up, with round social buttons and an email signup.
@@ -85,6 +93,14 @@ A family dental practice's site, with its services and prices, its team and hour
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/dental-clinic?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](dental-clinic/LICENSE)
+
+### Developer portfolio
+
+A developer's site: projects to filter and search, each with a case study, a blog with a contents list, a uses page, and a contact form with topics.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/developer-portfolio?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](developer-portfolio/LICENSE)
 
 ### Event Participation
 

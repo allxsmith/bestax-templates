@@ -1,0 +1,25 @@
+{
+  "template": "developer-portfolio",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "8edd4bdb630b09ecafed352a442e03794af0c196e52b6e5764843983cda63222",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square and two strokes, typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A white terminal prompt on a blue rounded square, the site's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/ops-sky/index.tsx",
+      "sha256": "7536607f8a7f13e9b5fb7f38b791933f2ad0273649f7bb99ad10488bf069289d",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/ops-sky/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A sky with a constellation of linked lights in its upper corners, over a glowing grid that runs to the horizon, where two signal lines cross.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

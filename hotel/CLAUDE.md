@@ -24,6 +24,14 @@ npm run dev
 - `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
 - `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/scenes/cocktail-bar/`: A bar counter with stools before it and two cocktails and a shaker on its top, in front of lit shelves of bottles.
+- `src/scenes/front-desk/`: A hotel's front desk with a service bell and a guest book, room keys in pigeonholes and clocks behind it, pendant lamps above and a tall plant beside it.
+- `src/scenes/garden-party/`: A long table laid with candles, glasses and flowers under strings of lights on a terrace by the water, with chairs drawn up along its far side.
+- `src/scenes/hearth-dining/`: A dining room around an open hearth, with a table for two by a tall window, a copper pan over the flames, pendant lamps and a wall of wine.
+- `src/scenes/home-room/`: A living room: a sofa with cushions under a framed picture, a tall window, a floor lamp, a potted plant and a rug on a wooden floor. Its `kind` prop picks the picture: `living` (the default), `kitchen`, `bedroom`.
+- `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
+- `src/scenes/seaside-resort/`: A resort hotel's two wings round a glowing pool, with palms, parasols and loungers on the deck, lanterns strung over the water, and the sea beyond.
+- `src/scenes/spa-stones/`: A spa room with a plunge pool in a deck, candles and rising steam, a round window onto bamboo, and stacked stones, an orchid and rolled towels on a bench.
 - `public/`: its images, each drawn for it, and how in `image-provenance.json`.
 
 ## Working with bestax

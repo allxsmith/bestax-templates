@@ -24,6 +24,10 @@ npm run dev
 - `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
 - `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/scenes/home-front/`: A two-storey house with a gabled roof and a chimney, its front door between windows, a path across the lawn and trees either side. Its `kind` prop picks the picture: `house` (the default), `cottage`, `townhouse`, `condo`, `modern`.
+- `src/scenes/home-street/`: Homes along a street that curves away between low hills, the nearest one with its door aglow and a key sign hanging by it, among trees and street lamps.
+- `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
+- `src/scenes/town-map/`: A map of a town: streets in blocks either side of a river that winds to the shore, piers and boats, a park and main roads crossing on bridges.
 - `public/`: its images, each drawn for it, and how in `image-provenance.json`.
 
 ## Working with bestax

@@ -2,59 +2,44 @@
   "template": "rent",
   "images": [
     {
-      "path": "public/media/hero-house.svg",
-      "sha256": "e083109acd035752a7cecc47d93e672bda240b2762f3d1bbdb173dd8a8314f7d",
+      "path": "public/favicon.svg",
+      "sha256": "b4dde57563790a43bf8d39a13b5439ad1985b23500b764dfd0f29ac73c83e692",
       "origin": "original",
-      "made": "2026-10-26",
+      "made": "2026-12-20",
       "madeBy": "Alex Smith, for this bestax port",
-      "method": "Drawn by code: docs/scripts/template-art/scenes/rent.mjs places every block and shape, and the voxel renderer in docs/scripts/template-art writes the SVG, with every texture generated from a palette and a seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
-      "depicts": "A blocky street of three homes on a sidewalk: a white apartment block with a \"For rent\" sign, a narrow brick townhouse and a cream cottage with a green roof, with trees and a street lamp.",
-      "license": "MIT, under this template's LICENSE",
-      "replaces": "public/media/property_image.png, the original's hero illustration, whose source the original does not record."
+      "method": "Hand-written SVG in the scene library's style: a rounded square, a gabled house with a lit door in gradients, a thin rim, a soft glow and a sparkle, typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A house with a lit door on a turquoise rounded square, the site's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
     },
     {
-      "path": "public/media/city-day.svg",
-      "sha256": "af6a066ea926f2644a8ec9a3f730bf26f81f9e7d910b67c48454b3e5870ea60b",
+      "path": "src/scenes/home-front/index.tsx",
+      "sha256": "82523ff1ba80ecbaca2cf02306877bb4d964a260d4cae9521b01d9b26c163fef",
       "origin": "original",
-      "made": "2026-10-26",
-      "madeBy": "Alex Smith, for this bestax port",
-      "method": "Drawn by code: docs/scripts/template-art/scenes/rent.mjs places every block and shape, and the voxel renderer in docs/scripts/template-art writes the SVG, with every texture generated from a palette and a seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
-      "depicts": "A blocky riverside town by day: homes and low blocks along the far bank, an arched bridge with a cyclist crossing, a boat on the river and trees along the near bank.",
-      "license": "MIT, under this template's LICENSE",
-      "replaces": "public/media/city_clipart.png, the original's skyline under the listings, whose source the original does not record."
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/home-front/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. house: A two-storey house with a gabled roof and a chimney, its front door between windows, a path across the lawn and trees either side. cottage: A cottage with a low roof and a chimney, window boxes of flowers and a round-topped door, a path across the lawn and trees either side. townhouse: A row of three townhouses with steep roofs, each with a door at the top of its steps and windows above, behind a lawn and trees. condo: A block of flats with rows of windows and balconies over a glass entrance under a canopy, a path across the lawn and trees either side. modern: A modern home of flat roofs and broad windows, one wing clad in boards, a path across the lawn and trees either side.",
+      "license": "MIT, under the LICENSE of the bestax repository"
     },
     {
-      "path": "public/media/city-night.svg",
-      "sha256": "49249249c1326b810d3e726c52bdad64c2cb0c8ca23dd7fe1ea1288fadb27e4b",
+      "path": "src/scenes/home-street/index.tsx",
+      "sha256": "1a21e129d39d6213c5e51e7baf613a0d531688764c6b825c5e815ad5b4a5e7c1",
       "origin": "original",
-      "made": "2026-10-26",
-      "madeBy": "Alex Smith, for this bestax port",
-      "method": "Drawn by code: docs/scripts/template-art/scenes/rent.mjs places every block and shape, and the voxel renderer in docs/scripts/template-art writes the SVG, with every texture generated from a palette and a seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
-      "depicts": "A blocky street of five row houses in the evening under a blocky crescent moon and stars, some windows lit, a \"For rent\" banner on one house, two street trees and lamps.",
-      "license": "MIT, under this template's LICENSE",
-      "replaces": "public/media/cartoon_city.png, the original's night skyline in the landlords section, whose source the original does not record."
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/home-street/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Homes along a street that curves away between low hills, the nearest one with its door aglow and a key sign hanging by it, among trees and street lamps.",
+      "license": "MIT, under the LICENSE of the bestax repository"
     },
     {
-      "path": "public/media/listing-placeholder.svg",
-      "sha256": "b764a0d2642baf9de8d07754a400281a90b6c5580a6614963757239c19a2ae52",
+      "path": "src/scenes/town-map/index.tsx",
+      "sha256": "26299cfa0096c1c4e8a41d6a75b64a23cf363688dc1eba2e91094660bc753a22",
       "origin": "original",
-      "made": "2026-10-26",
-      "madeBy": "Alex Smith, for this bestax port",
-      "method": "Drawn by code: docs/scripts/template-art/scenes/rent.mjs places every block and shape, and the voxel renderer in docs/scripts/template-art writes the SVG, with every texture generated from a palette and a seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
-      "depicts": "A calm grey placeholder of large blocks with a small grey blocky house and the label \"640 x 360\" in pixel letters, standing in for a listing's photo.",
-      "license": "MIT, under this template's LICENSE",
-      "replaces": "The 640x360 placeholder the original hot-links from a placeholder service for every listing photo."
-    },
-    {
-      "path": "public/media/rental-house.svg",
-      "sha256": "fecfdaad0a43a785ae3b3dea1935a6e91d5d7e33d913be0317052c7dc89d9a93",
-      "origin": "original",
-      "made": "2026-10-26",
-      "madeBy": "Alex Smith, for this bestax port",
-      "method": "Drawn by code: docs/scripts/template-art/scenes/rent.mjs places every block and shape, and the voxel renderer in docs/scripts/template-art writes the SVG, with every texture generated from a palette and a seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
-      "depicts": "A blocky bar chart rising to the right in shades of teal, with a navy magnifying glass held over a small house in front of it.",
-      "license": "MIT, under this template's LICENSE",
-      "replaces": "public/media/house_for_rent.png, the original's marketplaces illustration, whose source the original does not record."
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/town-map/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A map of a town: streets in blocks either side of a river that winds to the shore, piers and boats, a park and main roads crossing on bridges.",
+      "license": "MIT, under the LICENSE of the bestax repository"
     }
   ]
 }

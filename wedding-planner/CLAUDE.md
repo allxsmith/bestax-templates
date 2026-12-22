@@ -24,6 +24,11 @@ npm run dev
 - `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
 - `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/scenes/garden-party/`: A long table laid with candles, glasses and flowers under strings of lights on a terrace by the water, with chairs drawn up along its far side.
+- `src/scenes/save-the-date/`: An invitation card rising from an envelope sealed with a heart, flowers tucked behind, a calendar page and two rings beside it, on a soft glow among sparkles.
+- `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
+- `src/scenes/wedding-arch/`: A flowered arch hung with drapes at the end of an aisle strewn with petals, between rows of chairs on a lawn by the water.
+- `src/scenes/wedding-spots/`: A wedding plan on a clipboard, its list ticked and sealed with a heart, with a pen and two rings beside it, on a soft glow among sparkles. Its `kind` prop picks the picture: `plan` (the default), `gown`, `album`, `toast`, `cake`, `rings`, `bouquet`, `mailbox`.
 - `public/`: its images, each drawn for it, and how in `image-provenance.json`.
 
 ## Working with bestax

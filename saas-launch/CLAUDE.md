@@ -31,7 +31,7 @@ npm run dev
 - `src/blocks/hero/`: Two heroes: words beside a scene, stacked on a phone, or a dark one with a scene behind its words and the navbar in its head.
 - `src/blocks/logo-row/`: Customers' names as wordmarks beside icons, under a line saying who they are, six across on a wide screen.
 - `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
-- `src/blocks/page-viewer/`: A button in the corner that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
 - `src/blocks/pricing/`: Plans side by side with the popular one on primary, priced by the month with a monthly or yearly switch or by any other unit, and a table comparing every plan.
 - `src/blocks/site-footer/`: A site's footer: the brand and a line, columns of links and contact details, the copyright and the color scheme switch.
 - `src/blocks/site-navbar/`: A marketing site's navbar: the brand, the pages as router links with the current one marked, and actions, folding into a burger menu.
@@ -109,7 +109,7 @@ keeps every control and every open tab in step.
 
 In `src/blocks/page-viewer/`.
 
-The button in the bottom-right corner of every page. It opens a panel listing every page, with a
+The button on the right edge of every page. It opens a panel listing every page, with a
 search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
 bestax template gallery, not part of the app's design.
 

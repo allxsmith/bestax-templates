@@ -33,7 +33,7 @@ npm run dev
 - `src/blocks/file-save/`: Hands the visitor a file the app made, such as an export, a calendar file or a set of recovery codes, through a link in the page.
 - `src/blocks/hero/`: Two heroes: words beside a scene, stacked on a phone, or a dark one with a scene behind its words and the navbar in its head.
 - `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
-- `src/blocks/page-viewer/`: A button in the corner that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
 - `src/blocks/site-footer/`: A site's footer: the brand and a line, columns of links and contact details, the copyright and the color scheme switch.
 - `src/blocks/site-navbar/`: A marketing site's navbar: the brand, the pages as router links with the current one marked, and actions, folding into a burger menu.
 - `src/blocks/stats-band/`: A band of big figures, each under its icon, on primary or on its soft shade.
@@ -151,7 +151,7 @@ file or a set of recovery codes: `data`, text or a `Blob`, as a file named `name
 
 In `src/blocks/page-viewer/`.
 
-The button in the bottom-right corner of every page. It opens a panel listing every page, with a
+The button on the right edge of every page. It opens a panel listing every page, with a
 search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
 bestax template gallery, not part of the app's design.
 

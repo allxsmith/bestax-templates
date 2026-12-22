@@ -37,7 +37,7 @@ npm run dev
 - `src/blocks/logo-row/`: Customers' names as wordmarks beside icons, under a line saying who they are, six across on a wide screen.
 - `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
 - `src/blocks/menu/`: A restaurant's menus in Tabs: when each is served, its dishes in sections with prices and dietary marks, and filters that keep the dishes a diet allows.
-- `src/blocks/page-viewer/`: A button in the corner that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
 - `src/blocks/pricing/`: Plans side by side with the popular one on primary, priced by the month with a monthly or yearly switch or by any other unit, and a table comparing every plan.
 - `src/blocks/reservation-form/`: A table reservation: the party, a day and an open time, where to sit and the occasion, then the guest's details, beside a summary that fills in.
 - `src/blocks/site-footer/`: A site's footer: the brand and a line, columns of links and contact details, the copyright and the color scheme switch.
@@ -177,7 +177,7 @@ allows, with a count and an empty state when none is left.
 
 In `src/blocks/page-viewer/`.
 
-The button in the bottom-right corner of every page. It opens a panel listing every page, with a
+The button on the right edge of every page. It opens a panel listing every page, with a
 search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
 bestax template gallery, not part of the app's design.
 

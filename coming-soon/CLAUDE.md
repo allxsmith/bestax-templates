@@ -23,7 +23,7 @@ npm run dev
 
 - `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
-- `src/blocks/page-viewer/`: A button in the corner that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
 - `src/scenes/building-site/`: A building site: a tower crane lifting a beam beside a half-built tower in scaffolding, a far skyline, clouds, and stacked beams and a work light on the ground.
 - `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
 - `public/`: its images, each drawn for it, and how in `image-provenance.json`.
@@ -95,7 +95,7 @@ keeps every control and every open tab in step.
 
 In `src/blocks/page-viewer/`.
 
-The button in the bottom-right corner of every page. It opens a panel listing every page, with a
+The button on the right edge of every page. It opens a panel listing every page, with a
 search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
 bestax template gallery, not part of the app's design.
 

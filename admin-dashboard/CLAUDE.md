@@ -38,7 +38,7 @@ npm run dev
 - `src/blocks/file-save/`: Hands the visitor a file the app made, such as an export, a calendar file or a set of recovery codes, through a link in the page.
 - `src/blocks/kpi-tile/`: One key figure in a box: its label, the figure, its change and a note, an icon or a Live tag, and room for a sparkline.
 - `src/blocks/live-data/`: Seeded numbers that tick on a timer, so a dashboard looks live in a demo, with the switch that pauses them.
-- `src/blocks/page-viewer/`: A button in the corner that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
 - `src/blocks/section-box/`: The box a dashboard's panels sit in: an icon, a title, a short note and controls in a heading, over padded or flush content.
 - `src/scenes/key-shield/`: A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.
 - `src/scenes/ops-sky/`: A sky with a constellation of linked lights in its upper corners, over a glowing grid that runs to the horizon, where two signal lines cross.
@@ -99,6 +99,11 @@ column is a drawer.
   composer. `aside` puts an `AppFrame.Aside`, or a component that renders one, beside it.
 - The fold is the shell's own unless you pass `collapsed` with `onCollapsedChange`, as an app
   that folds the column to make room for a side panel does.
+- `resizable` puts a handle on the column's edge, which a drag moves, and the arrow keys, Home and
+  End once it has focus. A double click puts the width back, and Enter, or a drag most of the way
+  in, folds the column. The column takes at most 30% of the window, worked out again as the window's
+  size changes, and the browser remembers the width a visitor picks. The rail and the drawer keep
+  their own widths. It's off unless you ask for it, and `ResizableNav.tsx` holds the limits.
 
 ## Auth kit
 
@@ -296,7 +301,7 @@ first render is the same on every load, and a clock moves it on every few second
 
 In `src/blocks/page-viewer/`.
 
-The button in the bottom-right corner of every page. It opens a panel listing every page, with a
+The button on the right edge of every page. It opens a panel listing every page, with a
 search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
 bestax template gallery, not part of the app's design.
 

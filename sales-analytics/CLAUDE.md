@@ -41,7 +41,7 @@ npm run dev
 - `src/blocks/kpi-tile/`: One key figure in a box: its label, the figure, its change and a note, an icon or a Live tag, and room for a sparkline.
 - `src/blocks/leaderboard/`: A ranked list, best first: each entry's place, with a crown for the first, its avatar, name and a line under it, a figure, and a bar toward its goal.
 - `src/blocks/live-data/`: Seeded numbers that tick on a timer, so a dashboard looks live in a demo, with the switch that pauses them.
-- `src/blocks/page-viewer/`: A button in the corner that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
 - `src/blocks/period-bar/`: A dashboard page's heading with the dates it covers, a period to pick and filters such as a region, which fold into one Filters button on a phone.
 - `src/blocks/section-box/`: The box a dashboard's panels sit in: an icon, a title, a short note and controls in a heading, over padded or flush content.
 - `src/scenes/city-skyline/`: A city skyline by the water: towers with lit windows and a light on each mast, a moon and stars above, and the city reflected in the water.
@@ -128,6 +128,11 @@ column is a drawer.
   composer. `aside` puts an `AppFrame.Aside`, or a component that renders one, beside it.
 - The fold is the shell's own unless you pass `collapsed` with `onCollapsedChange`, as an app
   that folds the column to make room for a side panel does.
+- `resizable` puts a handle on the column's edge, which a drag moves, and the arrow keys, Home and
+  End once it has focus. A double click puts the width back, and Enter, or a drag most of the way
+  in, folds the column. The column takes at most 30% of the window, worked out again as the window's
+  size changes, and the browser remembers the width a visitor picks. The rail and the drawer keep
+  their own widths. It's off unless you ask for it, and `ResizableNav.tsx` holds the limits.
 
 ## Auth kit
 
@@ -350,7 +355,7 @@ first render is the same on every load, and a clock moves it on every few second
 
 In `src/blocks/page-viewer/`.
 
-The button in the bottom-right corner of every page. It opens a panel listing every page, with a
+The button on the right edge of every page. It opens a panel listing every page, with a
 search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
 bestax template gallery, not part of the app's design.
 

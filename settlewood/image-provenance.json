@@ -13,7 +13,7 @@
     },
     {
       "path": "src/scenes/furnishings/index.tsx",
-      "sha256": "3b2707c08f77816b4690535426ceb5d61408580c3cbf587a30687dfaca31f567",
+      "sha256": "82840c3e433d283843cda1a982829076ef6029521b0b9467110aa91bf76c3f04",
       "origin": "original",
       "made": "2026-12-21",
       "madeBy": "Alex Smith, for the bestax scene library",
@@ -23,7 +23,7 @@
     },
     {
       "path": "src/scenes/sofa/index.tsx",
-      "sha256": "6acc26dbc3a6dabeb7cb70b3bd8de1933620719e1b978ed2aac9a3f5cb0b9bff",
+      "sha256": "ae9ead92f2679ef4bb439c759edaebce7487e453a93a7aaa24d3b92fc89b0dd9",
       "origin": "original",
       "made": "2026-12-21",
       "madeBy": "Alex Smith, for the bestax scene library",

@@ -13,12 +13,12 @@
     },
     {
       "path": "src/scenes/home-front/index.tsx",
-      "sha256": "82523ff1ba80ecbaca2cf02306877bb4d964a260d4cae9521b01d9b26c163fef",
+      "sha256": "22b9fb216eba9543512998a33a32ac97efc7f0e53eee260761f80b758ba59ec0",
       "origin": "original",
-      "made": "2026-12-20",
+      "made": "2026-12-22",
       "madeBy": "Alex Smith, for the bestax scene library",
       "method": "Drawn by code: templates/_scenes/home-front/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
-      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. house: A two-storey house with a gabled roof and a chimney, its front door between windows, a path across the lawn and trees either side. cottage: A cottage with a low roof and a chimney, window boxes of flowers and a round-topped door, a path across the lawn and trees either side. townhouse: A row of three townhouses with steep roofs, each with a door at the top of its steps and windows above, behind a lawn and trees. condo: A block of flats with rows of windows and balconies over a glass entrance under a canopy, a path across the lawn and trees either side. modern: A modern home of flat roofs and broad windows, one wing clad in boards, a path across the lawn and trees either side.",
+      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. house: A two-story house with a gabled roof and a chimney, its front door between windows, a path across the lawn and trees either side. cottage: A cottage with a low roof and a chimney, window boxes of flowers and a round-topped door, a path across the lawn and trees either side. townhouse: A row of three townhouses with steep roofs, each with a door at the top of its steps and windows above, behind a lawn and trees. condo: A block of flats with rows of windows and balconies over a glass entrance under a canopy, a path across the lawn and trees either side. modern: A modern home of flat roofs and broad windows, one wing clad in boards, a path across the lawn and trees either side.",
       "license": "MIT, under the LICENSE of the bestax repository"
     },
     {

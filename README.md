@@ -110,6 +110,14 @@ An invitation where guests pick the talks they will attend from a program on a f
 - Ported from [aldi/bulma-event-participation-template](https://github.com/aldi/bulma-event-participation-template) by [aldi](https://github.com/aldi), at commit `8369345`
 - License: MIT, the upstream's, in [LICENSE](event-participation/LICENSE)
 
+### Frostmere Valley
+
+A youth hockey league's site, with teams by age group, a schedule, rinks, game sheets, standings, tournaments, news, and registration for families.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/youth-hockey-league?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](youth-hockey-league/LICENSE)
+
 ### Hemlark
 
 An invented clothing label's store, from the shop's filters to the order: colors and sizes with stock, a bag, saved pieces, reviews, a checkout and accounts.

@@ -1,0 +1,75 @@
+{
+  "template": "magazine",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "d6ffc75b3a81948f993eabf63e59e4896d0d6e196f23a65a4fbb96beb7def371",
+      "origin": "original",
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square and one path, a feather, typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A white feather on a rounded blue square, the site's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/cafe-counter/index.tsx",
+      "sha256": "2b58279530844d6cfc195e8a83379dbb6160fe2bd5cf5a3338d77e0d7f29f073",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/cafe-counter/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A cafe counter with an espresso machine and a case of pastries under pendant lamps, a menu board and shelves, and a big smiling cup steaming.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/city-skyline/index.tsx",
+      "sha256": "b792ec5d9d6c0f4206c4d58b1c7e635007a4f5d861ddb9f73063dab8ff310237",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/city-skyline/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A city skyline by the water: towers with lit windows and a light on each mast, a moon and stars above, and the city reflected in the water.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/hearth-dining/index.tsx",
+      "sha256": "ed28ef2ac0e1f3903d68dab4edbf25b74a112651aafa3684934db6b7d0ce5d2a",
+      "origin": "original",
+      "made": "2026-12-16",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/hearth-dining/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A dining room around an open hearth, with a table for two by a tall window, a copper pan over the flames, pendant lamps and a wall of wine.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/lighthouse/index.tsx",
+      "sha256": "116bba7a423ee0278398c35954afd98b4a0ea948170acb29bdb3e32e54a1ee4e",
+      "origin": "original",
+      "made": "2026-12-16",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/lighthouse/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A lighthouse on a headland above the sea, its beam reaching across pages and chat bubbles that float under the stars.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/ops-sky/index.tsx",
+      "sha256": "7536607f8a7f13e9b5fb7f38b791933f2ad0273649f7bb99ad10488bf069289d",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/ops-sky/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A sky with a constellation of linked lights in its upper corners, over a glowing grid that runs to the horizon, where two signal lines cross.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/stargazer/index.tsx",
+      "sha256": "54007db2404445ebadcac5f631f33e4fc00cc311f84ba0c03d437610086dfd6a",
+      "origin": "original",
+      "made": "2026-12-16",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/stargazer/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A sleek telescope on an engineered tripod on a hilltop, its glowing lens aimed at a rising constellation of linked stars, by a ringed planet and a comet.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

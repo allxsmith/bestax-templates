@@ -22,6 +22,14 @@ The admin of an invented SaaS: live KPI tiles and charts, a customers table with
 - By bestax
 - License: MIT in [LICENSE](admin-dashboard/LICENSE)
 
+### Agency
+
+A design studio's site, with its work filtered by kind, a case study with charts, services with ways to hire it, the team, and a project brief form.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/agency?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](agency/LICENSE)
+
 ### AI Assistant
 
 A launch site for an AI assistant, with a live chat demo that streams answers with their sources and asks before it acts, plus how it works and pricing.
@@ -45,6 +53,14 @@ Keyfold, an invented account kit, showing every page it has: passkeys, sign-up, 
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/auth-kit-showcase?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](auth-kit-showcase/LICENSE)
+
+### Book club
+
+Halfleaf, an invented book club: this month's read, the meeting schedule, past picks, discussion questions, member notes, a vote on the next book, and members.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/book-club?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](book-club/LICENSE)
 
 ### Coming Soon
 
@@ -93,6 +109,14 @@ A sign-in page on a frosted glass card, with social login buttons and a language
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/login?file=src/App.tsx)
 - Ported from [aldi/bulma-login-template](https://github.com/aldi/bulma-login-template) by [aldi](https://github.com/aldi), at commit `4f6c099`
 - License: MIT, the upstream's, in [LICENSE](login/LICENSE)
+
+### Magazine
+
+An online magazine of essays and fiction, with a front page, sections, long reads with charts, writers' pages, a search and a subscribe page.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/magazine?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](magazine/LICENSE)
 
 ### Rent
 

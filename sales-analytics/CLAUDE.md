@@ -119,6 +119,14 @@ column is a drawer.
   none and grows: `flexGrow="1"` with a `width` and `minWidth` of 0, and its line clipped.
 - A page renders its content straight into the frame, which pads it and centers it in a
   `Container`.
+- An app that is one long page, such as a dashboard's rows of panels, gives `rows` in place of
+  `nav`: a link per row, each with the `id` of the row's element, an `icon`, and a `count` or an
+  `alert`. They're in-page links, so the browser scrolls the row under the header and the address
+  keeps its `#id`. The current one is the row at the top of the window, marked
+  `aria-current="location"`. An `alert`, such as "1 firing", shows in the danger color in place of
+  the count and puts a dot on the row's icon, which the rail keeps. `rowsLabel` is the heading over
+  them. The current row follows the document's scroll, through the library's `useScrollSpy`, so
+  `rows` is for a page that scrolls as a whole and not for a `fill` page.
 - An app whose column holds something else, such as a chat's conversations, gives it as
   `navContent` in place of `nav`, with `navLabel` naming the column. That content draws its own
   rail: while the column is folded on a wide screen, it renders a `Menu` whose items each have an
@@ -260,7 +268,7 @@ under it.
   filters: an `EmptyState` with a way out, such as a button that clears the filters.
 - `loading` shows skeleton rows while the rows are on their way.
 - On a phone, keep fewer columns: pick the `columns` you pass `useDataTable` by the window's
-  width.
+  width. The pager there shows fewer page numbers round the current page, so they keep to one row.
 
 ## File save
 
@@ -343,6 +351,7 @@ first render is the same on every load, and a clock moves it on every few second
 - `LiveProvider` holds the clock, near the top of the app. `useLive()` reads its tick count and
   whether it's paused, `useLiveValue` keeps one figure moving and `useLiveSeries` a window of
   values for a chart.
+- `useLive().advance()` ticks the clock once by hand, paused or not, as a Refresh button does.
 - `LiveToggle` pauses and restarts the clock. Content that changes on its own needs a way to stop
   it, so keep one wherever live numbers show.
 - `seeded(seed)` gives a stream of numbers, and `walk` and `series` turn it into a random walk.

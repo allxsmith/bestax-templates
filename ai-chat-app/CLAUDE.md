@@ -180,6 +180,8 @@ script's types and helpers carry that:
   with: the user's turns with their files, the replies with their parts, a reply that failed
   partway (`error`), and, as the last turn, one whose action still waits for a decision. Offer
   that action in the script the conversation runs, so the decision finds its words.
+- `replyEnded(messages)` words how the last reply ended, for ChatThread's
+  `labels.replyFinished`: without it, a reply the user stopped is announced as finished.
 - `ChatDemo` opens on such a history with `history`, and draws data parts with `renderData`. An
   app with a layout of its own uses the helpers with `useChat` directly.
 
@@ -242,6 +244,11 @@ In `src/blocks/chat-sidebar/`.
   and the project filter likewise. Ctrl+K or ⌘K takes focus there, opening the column first when
   it's folded or a drawer, and the arrow keys move down the results. Beside app-shell's
   SearchButton, which takes the same keys, pass `shortcut={false}`.
+- A project with a `to` links to its page. One without is a button that holds the list to its
+  chats, pressed while it does, and shows them all again when it's pressed a second time or a chat
+  outside the project opens. It's the
+  search's project filter, so `projectFilter` and `onProjectFilterChange` hold it too.
+- `workspaceMenu` is padded by the Popover it opens in, so hand it the menu alone.
 - The days are calendar days in the visitor's own time zone, so a clock change moves nothing
   between groups. `locale` writes the times and days, and `labels` every word the column draws.
 - Folded to the rail, it's the workspace's tile, New chat, and a Menu of icons, each named by its

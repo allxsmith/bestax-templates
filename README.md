@@ -302,6 +302,14 @@ The sales analytics of an invented payments company: bookings against target, th
 - By bestax
 - License: MIT in [LICENSE](sales-analytics/LICENSE)
 
+### School PTA
+
+The Thimbleberry PTA, an invented parent and teacher group: events, volunteer shifts, membership, fundraisers with a gift form, and minutes.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/elementary-pta?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](elementary-pta/LICENSE)
+
 ### Server metrics
 
 A live monitoring dashboard for one server at a time: CPU, memory, disk, network, processes and logs, in rows that fold and panels you can rearrange.

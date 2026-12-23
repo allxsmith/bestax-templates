@@ -1,0 +1,259 @@
+# School PTA
+
+The Thimbleberry PTA, an invented parent and teacher group: events, volunteer shifts, membership, fundraisers with a gift form, and minutes.
+
+It's a React app on Vite and TypeScript, built with
+[bestax](https://bestax.io), React components for Bulma v1. The code is yours:
+change anything, and keep what you need.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes the site to `dist/`, and `npm run preview` serves that build.
+
+## Pages
+
+- `/`: Home
+- `/events`: Events
+- `/volunteer`: Volunteer
+- `/join`: Join the PTA
+- `/fundraisers`: Fundraisers
+- `/meetings`: Meetings and minutes
+- `/about`: About us
+
+## Where things are
+
+- `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
+- `src/blocks/campaign-progress/`: How a fund drive is going: its title, what's raised of its goal on a bar, a few facts such as donors and days left, and a button to give.
+- `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
+- `src/blocks/doc-list/`: A list of documents to download or open: a tile for the kind of file, its name, a line about it, a status and one button a row.
+- `src/blocks/event-list/`: Events by date as rows, cards or short lines, each with a date tile, a tag, the spots left and a sign-up, and the dialog the sign-up opens.
+- `src/blocks/faq/`: Questions in Collapses that keep one open at a time, beside a head and a box for whatever the list leaves out.
+- `src/blocks/feature-grid/`: Cards of features or services, each an icon on a soft tile, a heading, a line and an optional footer, three across.
+- `src/blocks/file-save/`: Hands the visitor a file the app made, such as an export, a calendar file or a set of recovery codes, through a link in the page.
+- `src/blocks/hero/`: Two heroes: words beside a scene, stacked on a phone, or a dark one with a scene behind its words and the navbar in its head.
+- `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
+- `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/site-footer/`: A site's footer: the brand and a line, columns of links and contact details, the copyright and the color scheme switch.
+- `src/blocks/site-navbar/`: A marketing site's navbar: the brand, the pages as router links with the current one marked, and actions, folding into a burger menu.
+- `src/blocks/stats-band/`: A band of big figures, each under its icon, on primary or on its soft shade.
+- `src/blocks/steps/`: How something works, in order: numbered cards in a row, each with a heading, a line and room for a small picture, stacked on a phone.
+- `src/blocks/team-grid/`: A group of people as initials Avatars with names and roles, in full cards, stacked tiles or one compact box, with optional tags, bio and actions.
+- `src/scenes/fair-tent/`: A striped fair tent strung with bunting over a table of a pie, cupcakes, lemonade and books, with balloons and kites.
+- `src/scenes/meadow-kit/`: What the scenes on a green hill share: a kite on its string and a berry bramble.
+- `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
+- `public/`: its images, each drawn for it, and how in `image-provenance.json`.
+
+## Working with bestax
+
+Reach for a bestax component before a raw Bulma class: each one renders
+Bulma's markup and takes its options as props. Every component has a page under
+https://bestax.io/docs/api, and https://bestax.io/llms.txt indexes the docs for
+an agent. The bestax plugin (https://github.com/allxsmith/bestax-skills) adds
+skills and an MCP server that answer questions about components, props and
+examples.
+
+The project is built from bestax components alone, with no Tailwind CSS and no
+shadcn, so keep it that way: compose bestax components and use their helper
+props before writing any CSS, and don't add Tailwind, shadcn, their class names
+or code copied from them. Write CSS only where no component or helper prop does
+the job, with colors from Bulma's variables (`var(--bulma-text)` and the rest),
+which follow light and dark mode, never a hard-coded color.
+
+## Campaign progress
+
+In `src/blocks/campaign-progress/`.
+
+### A fund drive's progress: campaign-progress
+
+`src/blocks/campaign-progress/` shows what a drive has raised of its goal.
+
+- `CampaignProgress` takes `title`, `amount` and `goal`. `verb` says what the money has been, such as
+  "pledged". `currency` is an ISO code, or `null` to count things, such as trees.
+- `facts` are short lines under the bar: donors, days left. The percent joins them, rounded down, so
+  only a goal that's met says 100%. A drive past its goal shows the true amount over a full bar.
+- `asTag` draws the title as a tag with the percent across from it, for a card in a hero. It's a
+  heading all the same, at `level`.
+- `layout="wide"` sets the title, the bar and the action side by side. `compact` fits a sidebar.
+  `framed={false}` drops the Box.
+- `action` is the page's own button. The block takes no money.
+
+## Color scheme
+
+In `src/blocks/color-scheme/`.
+
+### Color scheme
+
+`src/blocks/color-scheme/` keeps the visitor's light, dark or system choice between visits, and
+keeps every control and every open tab in step.
+
+- `store.ts` holds the mode with no React: `getMode()`, `getScheme()` (the scheme on screen),
+  `setMode(mode)` and `subscribe(listener)`. It saves the mode in `localStorage` under `theme`
+  (`SCHEME_KEY`), follows the `storage` event from other tabs and the OS's own scheme, and
+  writes Bulma's `data-theme` on `<html>` the way `Theme colorMode` does with no class prefix:
+  `light` or `dark`, and no attribute for `system`, so Bulma follows the OS. Its first
+  subscriber writes a saved `light` or `dark` too, so a page with no `Theme` gets it after a
+  reload, and leaves the attribute alone when nothing is saved, so a page that pins one scheme
+  in its `index.html` keeps it. `getScheme()` reads the scheme on screen the way Bulma does:
+  the attribute when the page has one, else the OS's.
+- `useColorMode()` is the hook on that store. Hand its `mode` to the root `Theme`:
+  `<Theme isRoot colorMode={mode}>`, and keep that `Theme` mounted for the life of the app: a
+  `Theme` that unmounts puts back the attribute it found. A template that pins one scheme
+  leaves `colorMode` off its `Theme` and shows neither control, since `Theme colorMode="system"`
+  takes the pin away.
+- `SchemeToggle` is the navbar's one button (a moon, or a sun in dark mode), and `SchemeSwitch`
+  the footer's light, dark and system segments. Both read and write the same store.
+- The script in `index.html`'s `<head>` writes the saved mode on `<html>` before the first paint,
+  so the page never flashes the other scheme. It reads the same key, so keep the two in step,
+  and keep it a plain inline script, never `type="module"`:
+
+  ```html
+  <script>
+    // Bulma's scheme before the first paint: the saved mode, or no
+    // attribute, so Bulma follows the OS.
+    (() => {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch {
+        // Storage is blocked, so Bulma follows the OS.
+      }
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+  ```
+
+## Document list
+
+In `src/blocks/doc-list/`.
+
+### A list of documents: doc-list
+
+`src/blocks/doc-list/` lists files to download and pages to open, one a row.
+
+- `DocList` takes `documents`. `kind` picks the tile's icon and what the button does: a `link` opens,
+  and the rest download.
+- The button is named after its document, "Download Budget for the year", so give each its own name.
+- `href` is a file in `public/` or an address. A browser downloads only from the site's own address,
+  so a file on another site opens unless its server sends it as an attachment. For a file the page makes itself, give `onOpen`
+  instead.
+- `status` is a small tag, such as Draft or Approved.
+- `surface` is `box`, `bordered` or `bare`, for a list inside a box of the page's own. Without a
+  `heading`, give the list a `label`.
+
+## Event list
+
+In `src/blocks/event-list/`.
+
+### Events by date: event-list
+
+`src/blocks/event-list/` lists what's coming up, and holds the dialog a sign-up opens.
+
+- `EventList` takes `items`, or `groups` of them under headings, such as months, or the shifts of one
+  event. A day is written `2026-12-17`, and an event that runs on takes an `end`.
+- `layout` is `rows`, a Box each, `cards`, a grid, or `lines`, short ones for a sidebar. `boxed` puts
+  each group of lines in a Box. `tile={false}` leaves the date tile out, for shifts of one day.
+- `tag` is the kind of event, and its color is the date tile's too. `note` is a second mark, such as
+  "Volunteers needed". Lines show neither.
+- `spots` draws how many are left. `signUp` adds the button. A full event says Full, or offers what
+  `whenFull` names, such as a waitlist. `for` says which events take a sign-up, for ones that count
+  no spots. With a `signUp` and no `whenFull`, the list reads as shifts to fill, and a full one says
+  All filled.
+- `actions` returns buttons of the page's own for an event, such as one that adds it to a calendar.
+  Name each after its event.
+- `SignUpDialog` opens while it has an `event`. The page holds its fields as children, checks them in
+  `onSubmit`, and hands back `error` or `sent`. The dialog moves focus to either.
+- `to` links an event's title to its page, by the router.
+
+## File save
+
+In `src/blocks/file-save/`.
+
+`saveFile(name, data, type)` hands the visitor a file the app made, such as an export, a calendar
+file or a set of recovery codes: `data`, text or a `Blob`, as a file named `name` of the media type
+`type`.
+
+- `saveFile('orders.csv', csv, 'text/csv')` saves a CSV.
+- Save every file the app makes through it, rather than with a link and `URL.createObjectURL` of
+  your own. It puts the link in the page for the click, since some browsers download only from a
+  link there, and keeps the file's address a minute after, since some read the file only once the
+  click has returned.
+
+## Page viewer
+
+In `src/blocks/page-viewer/`.
+
+The button on the right edge of every page, a slim tab on a phone. It opens a panel listing every page, with a
+search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
+bestax template gallery, not part of the app's design.
+
+- `src/main.tsx` starts it with one line, once the app has started:
+
+  ```tsx
+  void import('./blocks/page-viewer').then(viewer => viewer.showPageViewer());
+  ```
+
+  An app on React Router hands it the router, `viewer.showPageViewer({ router })`, and the viewer
+  lists the router's pages. Delete the line to turn the viewer off. The folder can go too once
+  nothing imports `page()` from it, so take the routes' `page()` spreads and their import out
+  first.
+
+- It loads as a chunk of its own after the app has rendered, and mounts in a root of its own, so it
+  never sits in the app's tree.
+- Give every page's route a handle with `page(title, group)` from `./blocks/page-viewer`:
+  `{ path: 'team', Component: Team, ...page('Team', 'App') }`. The groups are `Public`, `App`,
+  `Account` and `Errors`. A third argument says who may open it, `'signed-in'` or
+  `{ role: ['owner'] }`, and a route that guards the pages under it can say so once in its own
+  `handle: { access }`. A route with no title in its handle isn't listed, and nor is one whose
+  path has an optional segment (`:lang?`) or a splat inside it (`files/*`).
+- A route whose path takes a parameter (`customers/:id`) names no one page, so the viewer lists
+  it at each of the template's pages in `template.ts` that fits it
+  (`/app/customers/cedar-analytics`), under the route's title. Where none fits, it isn't listed,
+  and the viewer says so in the browser's console, naming the route: add a page at a real
+  address of it to fix that.
+- `template.ts` beside it is written from the template when the project is made: its name, where
+  its source opens in StackBlitz, its color schemes, its pages (the list for a template without a
+  router, and the addresses of the routes that take a parameter for one with), whether its mock
+  API answers the demo paths, and whether the viewer may switch the scheme. It offers a switch
+  only where the template keeps its scheme in `./blocks/color-scheme`'s store, so it never falls
+  out of step with a switch of the template's own.
+- It reads the demo accounts and the messages from `/api/demo/*` with `fetch`, and shows them only
+  when a mock answers there, so a real backend needs none of those paths. A mock with
+  messages and no accounts, whose `/api/demo/accounts` answers an empty list, gets the inbox
+  alone.
+
+## Team grid
+
+In `src/blocks/team-grid/`.
+
+### People as initials: team-grid
+
+`src/blocks/team-grid/` holds `TeamGrid`, a group of people, each an initials `Avatar` with a name
+and a role. It shows no photos: the Avatar draws the initials from the name.
+
+- `layout` sets the density. `full` puts the Avatar beside the name in a card, with everything
+  else under it. `stacked` puts the Avatar above the name, `align` start or center. `compact` is
+  one bordered box of small rows, with `heading` as its label, and shows the Avatar, name and
+  role only.
+- `surface` is what each person sits on: `bare`, `card` (shadowed) or `bordered`. `columns` says
+  how many across on a phone, a tablet and a desktop, counted by the grid's own width as Bulma's
+  fixed grid does, and `avatarSize` is 40, 64 or 96.
+- A page with several groups, such as staff and then a board, renders `TeamGrid` once per group,
+  each with its own `heading` and layout. A search or a filter over the people is the page's: it
+  hands each `TeamGrid` the people left. Give two people of one name an `id` each.
+- A person's `avatar` sets its color, a `shade` of it such as `soft`, the initials' color and
+  shade, and a round or square shape. Left out, the Avatar picks a color from the name.
+- Each of the rest is optional and shows in full and stacked alike: `roleColor` for the role
+  line, `meta` (a small line under it), `tags` (each with a color and an icon), `bio`, `groups`
+  (labeled rows of Tags), `detail` (under a thin rule, two rows at most), `footer` (pinned to the
+  foot, so the feet along a row line up) and `end` (the head's far end, for a Tag or a small
+  action).
+- `to` makes the name a router link to the person's page. The link is the name alone, never the
+  whole card, so a `detail` or a `footer` can hold links of its own.
+- Fonts are the template's: `className` lands on the block's root for a rule of the template's.

@@ -150,6 +150,14 @@ An invitation where guests pick the talks they will attend from a program on a f
 - Ported from [aldi/bulma-event-participation-template](https://github.com/aldi/bulma-event-participation-template) by [aldi](https://github.com/aldi), at commit `8369345`
 - License: MIT, the upstream's, in [LICENSE](event-participation/LICENSE)
 
+### Family portal
+
+An elementary school's portal for families: two children's day, timetable, homework, progress, messages, calendar and forms, behind a sign-in.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/family-portal?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](family-portal/LICENSE)
+
 ### Frostmere Valley
 
 A youth hockey league's site, with teams by age group, a schedule, rinks, game sheets, standings, tournaments, news, and registration for families.

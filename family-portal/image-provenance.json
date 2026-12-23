@@ -1,0 +1,35 @@
+{
+  "template": "family-portal",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "e319f48acf7db4ee9da97af225faa2d4ac927a3313692221fc1cccbeaa11c4da",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square, two paths for the leaf and its veins, one for the berry with a gradient, and circles for its drupelets, typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A red berry under a green leaf on a cream tile, the school's mark and the site's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/key-shield/index.tsx",
+      "sha256": "53f5eaec56182581138a5f64069c65cbda2e410784ee84134ae38d63648ea830",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/key-shield/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/schoolhouse-hill/index.tsx",
+      "sha256": "4822d8f614335a489dd5fe4a7fb5fac9372bc881c27f8f4b87bed203110bc047",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/schoolhouse-hill/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A schoolhouse with a bell tower on a hill under a sky of kites, with a berry bramble in front of it.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

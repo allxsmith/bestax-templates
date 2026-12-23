@@ -17,9 +17,9 @@ npm run dev
 
 ## Pages
 
-- `/`: Sign in
+- `/`: Home
+- `/sign-in`: Sign in
 - `/sign-up`: Sign up
-- `/app`: Home
 - `/app/pipeline`: Pipeline
 - `/app/pipeline/warehouse-network`: A deal
 - `/app/contacts`: Contacts

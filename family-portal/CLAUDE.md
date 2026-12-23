@@ -17,9 +17,9 @@ npm run dev
 
 ## Pages
 
-- `/`: Sign in
+- `/`: Today
+- `/sign-in`: Sign in
 - `/sign-up`: Sign up
-- `/app`: Today
 - `/app/timetable`: Timetable
 - `/app/homework`: Homework
 - `/app/homework/diorama`: Assignment

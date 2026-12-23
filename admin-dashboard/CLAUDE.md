@@ -17,9 +17,9 @@ npm run dev
 
 ## Pages
 
-- `/`: Sign in
+- `/`: Dashboard
+- `/sign-in`: Sign in
 - `/sign-up`: Sign up
-- `/app`: Dashboard
 - `/app/customers`: Customers
 - `/app/customers/cedar-analytics`: A customer
 - `/app/settings`: Settings

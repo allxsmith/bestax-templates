@@ -12,15 +12,15 @@ export const template: TemplateInfo = {
   "pages": [
     {
       "path": "/",
+      "title": "Home"
+    },
+    {
+      "path": "/sign-in",
       "title": "Sign in"
     },
     {
       "path": "/sign-up",
       "title": "Sign up"
-    },
-    {
-      "path": "/app",
-      "title": "Home"
     },
     {
       "path": "/app/pipeline",

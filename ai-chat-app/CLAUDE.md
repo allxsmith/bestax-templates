@@ -17,9 +17,9 @@ npm run dev
 
 ## Pages
 
-- `/`: Sign in
+- `/`: New chat
+- `/sign-in`: Sign in
 - `/sign-up`: Sign up
-- `/app`: New chat
 - `/app/chats/refactor-group-orders`: A chat
 - `/app/chats/usage-meter`: A chat with a preview
 - `/app/chats/webhook-retries`: A chat waiting on you

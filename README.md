@@ -390,6 +390,14 @@ A fruit shop with home, fruits, services and contact pages, a welcome carousel a
 - Ported from [restylianos/bulma-tropico-template](https://github.com/restylianos/bulma-tropico-template) by [restylianos](https://github.com/restylianos), at commit `0f019f6`
 - License: MIT, the upstream's, in [LICENSE](tropico/LICENSE)
 
+### Vanecrest
+
+An invented prediction market on live mock prices: charts, an order book, a Yes or No ticket, limit orders, a leaderboard and a play-money portfolio.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/vanecrest?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](vanecrest/LICENSE)
+
 ### Waitlist
 
 A developer tool's page before its launch: a sign-up for the waitlist, a countdown to the next invites, a place in line with an invite link, and a build log.

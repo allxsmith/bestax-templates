@@ -29,9 +29,12 @@ npm run dev
 - `/app/account/two-factor`: Two-factor sign-in
 - `/app/team`: Team
 - `/sign-in/locked`: Account locked
+- `/account-deleted`: Account deleted
 - `/errors/401`: Sign in to continue
 - `/errors/403`: No access
+- `/nowhere`: Page not found
 - `/legal/terms`: Terms of service
+- `/legal/privacy`: Privacy policy
 
 ## Where things are
 

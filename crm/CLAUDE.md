@@ -27,7 +27,6 @@ npm run dev
 - `/app/companies`: Companies
 - `/app/tasks`: Tasks
 - `/app/account/security`: Security
-- `/app/account/two-factor`: Two-factor sign-in
 
 ## Where things are
 

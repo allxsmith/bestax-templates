@@ -25,7 +25,6 @@ npm run dev
 - `/app/settings`: Settings
 - `/app/settings/team`: Team
 - `/app/account/security`: Security
-- `/app/account/two-factor`: Two-factor sign-in
 
 ## Where things are
 

@@ -59,6 +59,10 @@ export const template: TemplateInfo = {
       "title": "Account locked"
     },
     {
+      "path": "/account-deleted",
+      "title": "Account deleted"
+    },
+    {
       "path": "/errors/401",
       "title": "Sign in to continue"
     },
@@ -67,8 +71,16 @@ export const template: TemplateInfo = {
       "title": "No access"
     },
     {
+      "path": "/nowhere",
+      "title": "Page not found"
+    },
+    {
       "path": "/legal/terms",
       "title": "Terms of service"
+    },
+    {
+      "path": "/legal/privacy",
+      "title": "Privacy policy"
     }
   ],
   "demo": true,

@@ -29,7 +29,6 @@ npm run dev
 - `/app/forms`: Forms
 - `/app/forms/science-center`: Permission slip
 - `/app/account/security`: Security
-- `/app/account/two-factor`: Two-factor sign-in
 
 ## Where things are
 

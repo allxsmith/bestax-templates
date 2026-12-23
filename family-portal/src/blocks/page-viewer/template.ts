@@ -57,10 +57,6 @@ export const template: TemplateInfo = {
     {
       "path": "/app/account/security",
       "title": "Security"
-    },
-    {
-      "path": "/app/account/two-factor",
-      "title": "Two-factor sign-in"
     }
   ],
   "demo": true,

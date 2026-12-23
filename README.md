@@ -358,6 +358,14 @@ A live monitoring dashboard for one server at a time: CPU, memory, disk, network
 - By bestax
 - License: MIT in [LICENSE](server-metrics/LICENSE)
 
+### Service health
+
+A live dashboard for a set of services: requests, errors and p95 latency, a heat map of every request, the failures a release caused, and what calls what.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/service-health?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](service-health/LICENSE)
+
 ### Settlewood
 
 A one-product furniture store: a sofa drawn in the size, fabric and legs you pick, with reviews, free swatches, a cart, and a checkout with a delivery day.

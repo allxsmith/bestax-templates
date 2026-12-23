@@ -199,7 +199,7 @@ panel's menu says so.
   ring that fills to a value. Both take the tone their `thresholds` give: `toneOf(value,
 thresholds)` is success, then warning, then danger, with `below` for figures where low is bad.
 - `TimeSeries` draws series over time on bestax-charts' `ComposedChart`: lines, areas or bars,
-  stacked by `stackId`, with a `threshold` line and `marks` such as a deploy. Its rows keep
+  stacked by `stackId`, with a `threshold` line and `marks` such as a deploy, whose labels are left out where they'd overlap. Its rows keep
   the time under `time`. `height` is the least it takes: it fills a panel made taller by the one
   beside it. Under it sits a table of each series' mean, highest and latest value.
   `stacked(id, lines)` stacks lines as areas, and `mirrored` draws one below the zero line, as
@@ -236,6 +236,8 @@ panels draw. A page wraps itself in `Dashboard`, then renders a `DashBar` and it
 - `signal(seed, options)` makes up a figure as a function of time, so every range shows the same
   past, and `useMoments()` gives the range's moments to draw it at, with their labels for a
   chart's x-axis. The last moment is the clock's latest tick, which is what moves on a live page.
+- `percentile(spreads, share)` and `quickerThan(spreads, ms)` read made-up latencies: each spread
+  is a rate, a median and how long its tail is, so a p95 and a heat map of buckets agree.
 - Times are written in UTC by `formatClock`, `formatMoment` and `formatWindow`, and
   `windowTimes(from, to, points)` gives a chart its x-axis. A range that ends in the past stops
   the clock, and Resume brings it back to now.

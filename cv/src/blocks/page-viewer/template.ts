@@ -16,5 +16,5 @@ export const template: TemplateInfo = {
     }
   ],
   "demo": false,
-  "schemeSwitch": false
+  "schemeSwitch": true
 };

@@ -1,0 +1,25 @@
+{
+  "template": "help-center",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "cb9da1cdbcb0f6764e961d8de9f6e61a6ca071a9daff6b9941d32c1568eb24c7",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a circle and one path, an airliner seen from above, typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A white airliner climbing on a blue circle, the site's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/jet-dawn/index.tsx",
+      "sha256": "414e56a974f8bdd614a7b5b75824a58a0f5494fe2a1093ae28d46ab047d68ec6",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/jet-dawn/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "An airliner climbing over a sea of clouds toward a low sun, trailing a long soft contrail, with a dotted line of runway lights far below.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

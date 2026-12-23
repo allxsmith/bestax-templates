@@ -47,8 +47,40 @@ export const template: TemplateInfo = {
       "title": "Orders"
     },
     {
+      "path": "/account/addresses",
+      "title": "Addresses"
+    },
+    {
+      "path": "/order/HL-23960/return",
+      "title": "Return or exchange"
+    },
+    {
+      "path": "/gift-cards",
+      "title": "Gift cards"
+    },
+    {
+      "path": "/repairs",
+      "title": "Repairs"
+    },
+    {
+      "path": "/repairs/book",
+      "title": "Book a repair"
+    },
+    {
+      "path": "/repairs/M-3106",
+      "title": "Repair"
+    },
+    {
+      "path": "/track",
+      "title": "Track an order"
+    },
+    {
       "path": "/help",
       "title": "Help"
+    },
+    {
+      "path": "/about",
+      "title": "About"
     },
     {
       "path": "/sign-in",

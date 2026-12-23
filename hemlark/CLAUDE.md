@@ -26,7 +26,15 @@ npm run dev
 - `/order/HL-23960`: Order
 - `/saved`: Saved
 - `/account/orders`: Orders
+- `/account/addresses`: Addresses
+- `/order/HL-23960/return`: Return or exchange
+- `/gift-cards`: Gift cards
+- `/repairs`: Repairs
+- `/repairs/book`: Book a repair
+- `/repairs/M-3106`: Repair
+- `/track`: Track an order
 - `/help`: Help
+- `/about`: About
 - `/sign-in`: Sign in
 - `/sign-up`: Sign up
 - `/account/security`: Security

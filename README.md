@@ -70,6 +70,14 @@ Halfleaf, an invented book club: this month's read, the meeting schedule, past p
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](book-club/LICENSE)
 
+### Changelog
+
+A product's changelog: releases on a timeline with filters, a page of notes for each, a roadmap people vote on, and updates by email or feed.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/changelog?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](changelog/LICENSE)
+
 ### Clovermead Cornhole
 
 A cornhole league's site, with standings, a schedule, matches frame by frame, player stats, a playoff bracket, team sign-up, and score entry for its admin.
@@ -197,6 +205,14 @@ A gym's site, with a week's timetable you filter and book from, waitlists, membe
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/gym?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](gym/LICENSE)
+
+### Help center
+
+An airline's help center: topics, articles with the answer first, a search with results by topic, today's flights, and a contact form with a case number.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/help-center?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](help-center/LICENSE)
 
 ### Hemlark
 

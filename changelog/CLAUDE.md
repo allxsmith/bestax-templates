@@ -1,0 +1,256 @@
+# Changelog
+
+A product's changelog: releases on a timeline with filters, a page of notes for each, a roadmap people vote on, and updates by email or feed.
+
+It's a React app on Vite and TypeScript, built with
+[bestax](https://bestax.io), React components for Bulma v1. The code is yours:
+change anything, and keep what you need.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes the site to `dist/`, and `npm run preview` serves that build.
+
+## Pages
+
+- `/`: Changelog
+- `/releases/4-12`: A release
+- `/roadmap`: Roadmap
+
+## Where things are
+
+- `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
+- `src/blocks/chart-panel/`: A chart from bestax-charts in a section box, with a headline figure over it, and the sparkline a tile draws under its figure.
+- `src/blocks/code-highlight/`: Syntax colors for every CodeBlock in an app: Prism tokenizes the code, and CodeBlock colors each token from Bulma's own colors.
+- `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
+- `src/blocks/doc-parts/`: What a page of docs or help is made of: callouts, code in several languages, linked headings, tables, page feedback, and the links around it.
+- `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
+- `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/scroll-memory/`: Back and Forward return to where each page was left, and a link to a section goes to it each time it's followed.
+- `src/blocks/section-box/`: The box a dashboard's panels sit in: an icon, a title, a short note and controls in a heading, over padded or flush content.
+- `src/blocks/site-footer/`: A site's footer: the brand and a line, columns of links and contact details, the copyright and the color scheme switch.
+- `src/blocks/site-navbar/`: A marketing site's navbar: the brand, the pages as router links with the current one marked, and actions, folding into a burger menu.
+- `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
+- `src/scenes/stepping-stones/`: A path of round stones across a stream, each one glowing a little more than the last, leading up to a small flag on a hill under the first stars.
+- `public/`: its images, each drawn for it, and how in `image-provenance.json`.
+
+## Working with bestax
+
+Reach for a bestax component before a raw Bulma class: each one renders
+Bulma's markup and takes its options as props. Every component has a page under
+https://bestax.io/docs/api, and https://bestax.io/llms.txt indexes the docs for
+an agent. The bestax plugin (https://github.com/allxsmith/bestax-skills) adds
+skills and an MCP server that answer questions about components, props and
+examples.
+
+The project is built from bestax components alone, with no Tailwind CSS and no
+shadcn, so keep it that way: compose bestax components and use their helper
+props before writing any CSS, and don't add Tailwind, shadcn, their class names
+or code copied from them. Write CSS only where no component or helper prop does
+the job, with colors from Bulma's variables (`var(--bulma-text)` and the rest),
+which follow light and dark mode, never a hard-coded color.
+
+## Chart panel
+
+In `src/blocks/chart-panel/`.
+
+### Charts: chart-panel
+
+`src/blocks/chart-panel/` puts charts from `@allxsmith/bestax-charts` on the page.
+
+- `ChartPanel` is a section box with the chart as its child, and an optional `figure` over it with
+  its `figureLabel`, such as the latest value of what the chart draws. The figure keeps whole, and
+  its label goes under it in a card too narrow for both. Every chart takes a
+  `label`, which a screen reader announces, and keeps a data table for it.
+- `Sparkline` draws a line with no axes, for a KPI tile or a panel's figure: give it a `label`
+  and the `values`, oldest first.
+- The charts take Bulma's colors by name (`primary`, `link`, `info`), so they follow light and
+  dark mode. The Charts guide (https://bestax.io/docs/guides/library/charts) and its gallery show
+  every chart.
+- `react-is` must stay on the same major as `react`, since Recharts reads elements through it.
+
+## Code highlight
+
+In `src/blocks/code-highlight/`.
+
+`src/blocks/code-highlight/` holds `prismHighlighter`, the syntax highlighter for every CodeBlock
+in the app. Set it once, at the app's root:
+
+```tsx
+<ConfigProvider codeHighlighter={prismHighlighter}>{app}</ConfigProvider>
+```
+
+- Prism tokenizes the code, and the adapter maps its token names to CodeBlock's token types. The
+  colors are CodeBlock's own, from Bulma's colors in both schemes, so there is no theme
+  stylesheet. Change one through CodeBlock's `--bulma-code-block-token-<type>-color` variables.
+- The block loads a fixed set of languages: markup, css, clike, javascript, jsx, typescript, tsx,
+  json, bash, sql, python, go, yaml and diff. A fence's short names (`ts`, `js`, `sh`, `py`,
+  `yml`, `html`) map to those. For another, import its component from `prismjs/components/` in
+  your own code; the highlighter reads Prism's languages as it tokenizes. Some components build
+  on another and throw when it isn't loaded yet, so import those first, in order: `prism-c`
+  before `prism-cpp`, for one. Prism's `components.json` lists what each one requires.
+- A language Prism doesn't know renders plain, with its label still showing.
+- Code always renders as text, highlighted or not, never as HTML.
+- Prism also highlights by itself once the page loads: any `code` with a `language-` or `lang-`
+  class, or inside an element with one. CodeBlock and bestax-ai's Markdown render no such class,
+  so it touches nothing of theirs. Give no element React renders such a class, or Prism rewrites
+  it under React.
+
+## Color scheme
+
+In `src/blocks/color-scheme/`.
+
+### Color scheme
+
+`src/blocks/color-scheme/` keeps the visitor's light, dark or system choice between visits, and
+keeps every control and every open tab in step.
+
+- `store.ts` holds the mode with no React: `getMode()`, `getScheme()` (the scheme on screen),
+  `setMode(mode)` and `subscribe(listener)`. It saves the mode in `localStorage` under `theme`
+  (`SCHEME_KEY`), follows the `storage` event from other tabs and the OS's own scheme, and
+  writes Bulma's `data-theme` on `<html>` the way `Theme colorMode` does with no class prefix:
+  `light` or `dark`, and no attribute for `system`, so Bulma follows the OS. Its first
+  subscriber writes a saved `light` or `dark` too, so a page with no `Theme` gets it after a
+  reload, and leaves the attribute alone when nothing is saved, so a page that pins one scheme
+  in its `index.html` keeps it. `getScheme()` reads the scheme on screen the way Bulma does:
+  the attribute when the page has one, else the OS's.
+- `useColorMode()` is the hook on that store. Hand its `mode` to the root `Theme`:
+  `<Theme isRoot colorMode={mode}>`, and keep that `Theme` mounted for the life of the app: a
+  `Theme` that unmounts puts back the attribute it found. A template that pins one scheme
+  leaves `colorMode` off its `Theme` and shows neither control, since `Theme colorMode="system"`
+  takes the pin away.
+- `SchemeToggle` is the navbar's one button (a moon, or a sun in dark mode), and `SchemeSwitch`
+  the footer's light, dark and system segments. Both read and write the same store.
+- The script in `index.html`'s `<head>` writes the saved mode on `<html>` before the first paint,
+  so the page never flashes the other scheme. It reads the same key, so keep the two in step,
+  and keep it a plain inline script, never `type="module"`:
+
+  ```html
+  <script>
+    // Bulma's scheme before the first paint: the saved mode, or no
+    // attribute, so Bulma follows the OS.
+    (() => {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch {
+        // Storage is blocked, so Bulma follows the OS.
+      }
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+  ```
+
+## Doc parts
+
+In `src/blocks/doc-parts/`.
+
+### A page of docs: doc-parts
+
+`src/blocks/doc-parts/` holds the parts a page of docs, help or release notes is made of. Each is on
+its own, and a page takes the ones it needs.
+
+- `Callout` is something to know before going on: `kind` is `note`, `tip`, `warning` or `danger`,
+  and `title` replaces the kind's own word.
+- `CodeTabs` is one piece of code in each language it comes in, over bestax's `CodeBlock`. The
+  language a reader picks is kept and used by every `CodeTabs` on the site. Set the highlighter
+  once, on `ConfigProvider`.
+- `DocHeading` is an `h2`, or an `h3` with `level={3}`, with an `id` and a link to itself. Pass the
+  same ids to `OnThisPage`, which lists them beside the page and marks the one being read.
+- `DocTable` is a small table in a panel, and `FieldList` a function's parameters or an object's
+  fields, each with its type.
+- `Feedback` asks whether the page helped, and what was missing when it didn't. It sends nothing:
+  `onAnswer` gets the answer. Give it the page's address as its `key`.
+- `PageNav` is the previous and next pages. `previousLabel` and `nextLabel` word it for a
+  changelog.
+- `doc-parts.css` holds what no component sets: the hairline panel (`doc-panel`), the heading's
+  link, and the sticky column.
+
+## Page viewer
+
+In `src/blocks/page-viewer/`.
+
+The button on the right edge of every page, a slim tab on a phone. It opens a panel listing every page, with a
+search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
+bestax template gallery, not part of the app's design.
+
+- `src/main.tsx` starts it with one line, once the app has started:
+
+  ```tsx
+  void import('./blocks/page-viewer').then(viewer => viewer.showPageViewer());
+  ```
+
+  An app on React Router hands it the router, `viewer.showPageViewer({ router })`, and the viewer
+  lists the router's pages. Delete the line to turn the viewer off. The folder can go too once
+  nothing imports `page()` from it, so take the routes' `page()` spreads and their import out
+  first.
+
+- It loads as a chunk of its own after the app has rendered, and mounts in a root of its own, so it
+  never sits in the app's tree.
+- Give every page's route a handle with `page(title, group)` from `./blocks/page-viewer`:
+  `{ path: 'team', Component: Team, ...page('Team', 'App') }`. The groups are `Public`, `App`,
+  `Account` and `Errors`. A third argument says who may open it, `'signed-in'` or
+  `{ role: ['owner'] }`, and a route that guards the pages under it can say so once in its own
+  `handle: { access }`. A route with no title in its handle isn't listed, and nor is one whose
+  path has an optional segment (`:lang?`) or a splat inside it (`files/*`).
+- A route whose path takes a parameter (`customers/:id`) names no one page, so the viewer lists
+  it at each of the template's pages in `template.ts` that fits it
+  (`/app/customers/cedar-analytics`), under the route's title. Where none fits, it isn't listed,
+  and the viewer says so in the browser's console, naming the route: add a page at a real
+  address of it to fix that.
+- `template.ts` beside it is written from the template when the project is made: its name, where
+  its source opens in StackBlitz, its color schemes, its pages (the list for a template without a
+  router, and the addresses of the routes that take a parameter for one with), whether its mock
+  API answers the demo paths, and whether the viewer may switch the scheme. It offers a switch
+  only where the template keeps its scheme in `./blocks/color-scheme`'s store, so it never falls
+  out of step with a switch of the template's own.
+- It reads the demo accounts and the messages from `/api/demo/*` with `fetch`, and shows them only
+  when a mock answers there, so a real backend needs none of those paths. A mock with
+  messages and no accounts, whose `/api/demo/accounts` answers an empty list, gets the inbox
+  alone.
+
+## Scroll memory
+
+In `src/blocks/scroll-memory/`.
+
+### Back, Forward and links to a section: scroll-memory
+
+`src/blocks/scroll-memory/` holds `ScrollMemory`, which draws nothing. It takes the place of React
+Router's `ScrollRestoration`, which mixes up the page a tab opened at with the ones a plain
+`<a href="#pricing">` leads to, so Back could open a page at another one's place.
+
+- A new page opens at its top, and Back and Forward return to where each one was left.
+- A link to a section goes there each time it's followed, whether it's a plain `#pricing` or a
+  router `Link` to `/plans#pricing`. The browser follows a plain one itself, so a link that skips
+  to the page's content still moves the keyboard's focus.
+- Render it once, in the layout every page shares, and don't render `ScrollRestoration` as well.
+  In a layout that some pages leave, it forgets every place when it goes.
+- It keeps the window's place. A panel that scrolls on its own keeps its own only while it stays
+  on the page.
+- To stay put when a choice on the page changes its address, such as a filter, use the router's own
+  `preventScrollReset` on that link or navigation.
+- A link to the top is `#top`. A bare `#` isn't a section, and may open the page at an old place.
+- A plain link's page is kept by its address, so one address reached twice that way has one
+  place: the last.
+
+## Section box
+
+In `src/blocks/section-box/`.
+
+### Panels: section-box
+
+`src/blocks/section-box/` holds `SectionBox`, the box each panel of a page sits in: a `Box` with a
+heading (an `icon`, a `title`, a one-line `note` and `actions` at the end) over its content.
+
+- The title is an `h2` under the page's `h1`. Pass `level="h3"` for a box inside a section that
+  has its own `h2`.
+- Content is padded to the box's edges. A table or a list that runs edge to edge takes `flush`,
+  and pads its own first and last columns.
+- Every other `Box` prop and helper passes through, so a tinted box is `bgColor` with
+  `backgroundColorShade="soft"` and `hasShadow={false}`.

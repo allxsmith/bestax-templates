@@ -46,6 +46,14 @@ An AI coding assistant as a web app: chats by project and day, replies that stre
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](ai-chat-app/LICENSE)
 
+### App landing
+
+A mobile app's site: its screens on phones, a tour of what it does, plans with a yearly switch, release notes, a help center and a download page.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/app-landing?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](app-landing/LICENSE)
+
 ### Auth kit showcase
 
 Keyfold, an invented account kit, showing every page it has: passkeys, sign-up, two-factor, recovery and a security center, with demo accounts to sign in as.

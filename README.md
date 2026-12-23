@@ -110,6 +110,14 @@ A developer's site: projects to filter and search, each with a case study, a blo
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](developer-portfolio/LICENSE)
 
+### Elementary school
+
+Thimbleberry, an invented elementary school: news, a month calendar, the lunch menu, care, family resources, the staff directory and enrollment.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/elementary-school?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](elementary-school/LICENSE)
+
 ### Event Participation
 
 An invitation where guests pick the talks they will attend from a program on a frosted gold panel, with a light and dark toggle.

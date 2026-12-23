@@ -171,7 +171,7 @@ React beyond the hook, and `index.tsx` draws them.
 
 In `src/blocks/page-viewer/`.
 
-The button on the right edge of every page. It opens a panel listing every page, with a
+The button on the right edge of every page, a slim tab on a phone. It opens a panel listing every page, with a
 search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
 bestax template gallery, not part of the app's design.
 

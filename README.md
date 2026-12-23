@@ -214,6 +214,14 @@ A wood-fired restaurant's site, with menus in tabs and dietary filters, a table 
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](restaurant/LICENSE)
 
+### Rolestead
+
+A job board for three invented towns: search with filters, jobs that show their pay, saved jobs and alerts, and a four-step application.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/rolestead?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](rolestead/LICENSE)
+
 ### SaaS Launch
 
 A launch site for a cookie-free analytics product, with a live dashboard preview, features, pricing with a comparison table, and a trial sign-up.
@@ -229,6 +237,14 @@ The sales analytics of an invented payments company: bookings against target, th
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/sales-analytics?file=src/App.tsx)
 - By bestax
 - License: MIT in [LICENSE](sales-analytics/LICENSE)
+
+### Server metrics
+
+A live monitoring dashboard for one server at a time: CPU, memory, disk, network, processes and logs, in rows that fold and panels you can rearrange.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/server-metrics?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](server-metrics/LICENSE)
 
 ### Settlewood
 

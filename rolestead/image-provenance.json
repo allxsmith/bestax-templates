@@ -1,0 +1,45 @@
+{
+  "template": "rolestead",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "d0beaebcb3f29d15b922c171eb6d22887ef1e382b25c9a0e1d15bb15461a0868",
+      "origin": "original",
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square and three paths, a post and two pointed boards, typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A white signpost with two boards on a rounded blue square, Rolestead's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/city-skyline/index.tsx",
+      "sha256": "b792ec5d9d6c0f4206c4d58b1c7e635007a4f5d861ddb9f73063dab8ff310237",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/city-skyline/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A city skyline by the water: towers with lit windows and a light on each mast, a moon and stars above, and the city reflected in the water.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/key-shield/index.tsx",
+      "sha256": "53f5eaec56182581138a5f64069c65cbda2e410784ee84134ae38d63648ea830",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/key-shield/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/town-map/index.tsx",
+      "sha256": "26299cfa0096c1c4e8a41d6a75b64a23cf363688dc1eba2e91094660bc753a22",
+      "origin": "original",
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/town-map/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A map of a town: streets in blocks either side of a river that winds to the shore, piers and boats, a park and main roads crossing on bridges.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

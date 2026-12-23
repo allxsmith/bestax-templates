@@ -230,6 +230,14 @@ A one-page hotel site with rooms and a details modal, a gallery carousel, and a 
 - Ported from [aldi/bulma-hotel-template](https://github.com/aldi/bulma-hotel-template) by [aldi](https://github.com/aldi), at commit `2f7a1cf`
 - License: MIT, the upstream's, in [LICENSE](hotel/LICENSE)
 
+### Kubernetes cluster
+
+A live Kubernetes dashboard: nodes, pods, deployments, restarts and volumes, narrowed to a namespace or a node, in rows that fold and panels you can rearrange.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/kubernetes-cluster?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](kubernetes-cluster/LICENSE)
+
 ### Law Firm
 
 A law firm's site, with its practice areas and fees, its attorneys searched by name, area and office, articles, and a consultation request in three steps.

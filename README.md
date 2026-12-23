@@ -70,6 +70,14 @@ A cornhole league's site, with standings, a schedule, matches frame by frame, pl
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](cornhole-league/LICENSE)
 
+### Comettrail
+
+An invented exchange for invented coins, on live mock prices: a public site, and an app with a candlestick chart, an order book and orders that fill.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/comettrail?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](comettrail/LICENSE)
+
 ### Coming Soon
 
 A full-screen launch page over a building going up, with round social buttons and an email signup.
@@ -85,6 +93,14 @@ A web conference's site, with a schedule by room that folds to a list on a phone
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/conference?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](conference/LICENSE)
+
+### CRM
+
+The CRM of an invented consulting firm: a pipeline board, deals, contacts with a timeline and calls to log, companies and tasks, behind a sign-in.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/crm?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](crm/LICENSE)
 
 ### CV
 
@@ -213,6 +229,14 @@ A nonprofit's site, with a campaign and its progress, a donation form and receip
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/nonprofit?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](nonprofit/LICENSE)
+
+### Oakfurrow
+
+An invented brokerage on live mock prices: a public site, and an app with a portfolio, stock pages, a trade ticket and a card whose rewards buy shares.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/oakfurrow?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](oakfurrow/LICENSE)
 
 ### Photographer
 

@@ -1,0 +1,52 @@
+// What the page viewer knows about the template this project was made
+// from: its name, where its source opens in StackBlitz, the color
+// schemes it shows, its pages, whether its mock API answers the demo
+// paths, and whether the viewer may switch its scheme. Written from the
+// template's manifest when the project was made.
+import type { TemplateInfo } from './info.ts';
+
+export const template: TemplateInfo = {
+  "title": "Oakfurrow",
+  "stackblitz": "https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/oakfurrow",
+  "scheme": "both",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Home"
+    },
+    {
+      "path": "/sign-in",
+      "title": "Sign in"
+    },
+    {
+      "path": "/sign-up",
+      "title": "Sign up"
+    },
+    {
+      "path": "/app",
+      "title": "Portfolio"
+    },
+    {
+      "path": "/app/stocks",
+      "title": "Stocks"
+    },
+    {
+      "path": "/app/stocks/HRWG",
+      "title": "A stock"
+    },
+    {
+      "path": "/app/activity",
+      "title": "Activity"
+    },
+    {
+      "path": "/app/card",
+      "title": "Card"
+    },
+    {
+      "path": "/app/account/security",
+      "title": "Security"
+    }
+  ],
+  "demo": true,
+  "schemeSwitch": true
+};

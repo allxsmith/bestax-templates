@@ -1,0 +1,45 @@
+{
+  "template": "comettrail",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "f8140082174d5a88c5a954415e0f4724735e0eb731a41b1c4212df6e5af5573a",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square, two circles and three lines, written as code. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Comettrail's mark: a comet on a rounded square.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/card-art/index.tsx",
+      "sha256": "07f2ba3b06e79bb2926ca5abdddfcb7ce7c0e8efa8e5b4e340a19b7f3fdab614",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/card-art/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "The face of an invented payment card: a chip, a contactless mark, its issuer's name, a sparkle mark of its own and the words that say it is a demo.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/comet-coin/index.tsx",
+      "sha256": "a803afa69372ce06d0f3e9a1528be066f19dabeb5d4fa93652cba5085a5be5d4",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/comet-coin/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A glowing coin with a ring round it like a planet, trailing a long tail of sparks across a sky hung with curtains of light.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/key-shield/index.tsx",
+      "sha256": "53f5eaec56182581138a5f64069c65cbda2e410784ee84134ae38d63648ea830",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/key-shield/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

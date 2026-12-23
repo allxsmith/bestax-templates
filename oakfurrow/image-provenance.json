@@ -1,0 +1,45 @@
+{
+  "template": "oakfurrow",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "ef4140a26fcf1e4111c36a555c8e506e7b2824b9c06127a08921372a445def5a",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square, a stem and two leaves, written as code. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Oakfurrow's mark: a seedling on a rounded square.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/card-art/index.tsx",
+      "sha256": "07f2ba3b06e79bb2926ca5abdddfcb7ce7c0e8efa8e5b4e340a19b7f3fdab614",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/card-art/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "The face of an invented payment card: a chip, a contactless mark, its issuer's name, a sparkle mark of its own and the words that say it is a demo.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/key-shield/index.tsx",
+      "sha256": "53f5eaec56182581138a5f64069c65cbda2e410784ee84134ae38d63648ea830",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/key-shield/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/sapling-on-a-chart/index.tsx",
+      "sha256": "c270f873faefb21678866bced5ae82aed700c4f42dc7f489f86b702ef357cf8e",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/sapling-on-a-chart/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A young tree growing from a stack of coins, its trunk climbing in straight runs and turns like a rising line on a chart, with leaves at every turn.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

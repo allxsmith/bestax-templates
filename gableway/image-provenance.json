@@ -1,0 +1,55 @@
+{
+  "template": "gableway",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "22758cadea22e58512dda6adb45b3e29c640abc226a0dde4b01c1880c448369f",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square and two paths, a gabled roof and the house under it, typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A white house with a gabled roof on a rounded blue square, Gableway's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/home-front/index.tsx",
+      "sha256": "22b9fb216eba9543512998a33a32ac97efc7f0e53eee260761f80b758ba59ec0",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/home-front/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. house: A two-story house with a gabled roof and a chimney, its front door between windows, a path across the lawn and trees either side. cottage: A cottage with a low roof and a chimney, window boxes of flowers and a round-topped door, a path across the lawn and trees either side. townhouse: A row of three townhouses with steep roofs, each with a door at the top of its steps and windows above, behind a lawn and trees. condo: A block of flats with rows of windows and balconies over a glass entrance under a canopy, a path across the lawn and trees either side. modern: A modern home of flat roofs and broad windows, one wing clad in boards, a path across the lawn and trees either side.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/home-room/index.tsx",
+      "sha256": "9dcbfe8132e0350b02c3f67a7b870306555b091d8fe9056b62383843c6ea523c",
+      "origin": "original",
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/home-room/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. living: A living room: a sofa with cushions under a framed picture, a tall window, a floor lamp, a potted plant and a rug on a wooden floor. kitchen: A kitchen: an island with stools under pendant lamps, cabinets either side of a window, a counter along the wall and a bowl of fruit. bedroom: A bedroom: a made bed between two bedside lamps, a framed picture over the headboard, a window with curtains and a rug.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/home-street/index.tsx",
+      "sha256": "1a21e129d39d6213c5e51e7baf613a0d531688764c6b825c5e815ad5b4a5e7c1",
+      "origin": "original",
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/home-street/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Homes along a street that curves away between low hills, the nearest one with its door aglow and a key sign hanging by it, among trees and street lamps.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/town-map/index.tsx",
+      "sha256": "26299cfa0096c1c4e8a41d6a75b64a23cf363688dc1eba2e91094660bc753a22",
+      "origin": "original",
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/town-map/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A map of a town: streets in blocks either side of a river that winds to the shore, piers and boats, a park and main roads crossing on bridges.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

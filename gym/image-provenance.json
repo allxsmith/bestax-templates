@@ -1,0 +1,25 @@
+{
+  "template": "gym",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "215680e4be8a70be0124b663a99e7b544cfef05d705dd826ef7027e8092ced78",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: six rounded rectangles typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A white dumbbell on a blue tile, the site's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/training-floor/index.tsx",
+      "sha256": "cdead8527f736c3ba588076f5d540ca22c0f96090d1d371172b7d8afcc24bfab",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/training-floor/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A gym floor in an old rail shed: a kettlebell on a wooden box under a hanging lamp, a barbell on its rack, dumbbells and a coiled rope, below arched windows.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

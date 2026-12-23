@@ -118,6 +118,14 @@ Thimbleberry, an invented elementary school: news, a month calendar, the lunch m
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](elementary-school/LICENSE)
 
+### Error and Status Pages
+
+A service's status page with incidents and history, and its pages for 404, 403, 500, planned maintenance and no connection.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/error-pages?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](error-pages/LICENSE)
+
 ### Event Participation
 
 An invitation where guests pick the talks they will attend from a program on a frosted gold panel, with a light and dark toggle.
@@ -141,6 +149,14 @@ A small real estate agency: homes to buy and rent beside a map, a page for each,
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/gableway?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](gableway/LICENSE)
+
+### Gym
+
+A gym's site, with a week's timetable you filter and book from, waitlists, memberships, coaches, and a join form that books an intro.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/gym?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](gym/LICENSE)
 
 ### Hemlark
 

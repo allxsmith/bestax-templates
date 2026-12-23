@@ -1,0 +1,254 @@
+# Podcast
+
+A podcast's site: a player that keeps playing from page to page, episodes with chapters, notes and a transcript, supporter plans and a pitch form.
+
+It's a React app on Vite and TypeScript, built with
+[bestax](https://bestax.io), React components for Bulma v1. The code is yours:
+change anything, and keep what you need.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes the site to `dist/`, and `npm run preview` serves that build.
+
+## Pages
+
+- `/`: Home
+- `/episodes`: Episodes
+- `/episodes/14`: An episode
+- `/about`: About
+- `/support`: Support the show
+- `/pitch`: Pitch us
+
+## Where things are
+
+- `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
+- `src/blocks/audio-player/`: A player for an episode or a song: the position on a slider, skip, speed and chapters, and a bar that keeps playing while the visitor browses.
+- `src/blocks/call-to-action/`: A rounded band on primary with a heading, a line and the actions beside it, or centered over a form.
+- `src/blocks/chart-panel/`: A chart from bestax-charts in a section box, with a headline figure over it, and the sparkline a tile draws under its figure.
+- `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
+- `src/blocks/faq/`: Questions in Collapses that keep one open at a time, beside a head and a box for whatever the list leaves out.
+- `src/blocks/file-save/`: Hands the visitor a file the app made, such as an export, a calendar file or a set of recovery codes, through a link in the page.
+- `src/blocks/hero/`: Two heroes: words beside a scene, stacked on a phone, or a dark one with a scene behind its words and the navbar in its head.
+- `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
+- `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/pricing/`: Plans side by side with the popular one on primary, priced by the month with a monthly or yearly switch or by any other unit, and a table comparing every plan.
+- `src/blocks/scroll-memory/`: Back and Forward return to where each page was left, and a link to a section goes to it each time it's followed.
+- `src/blocks/section-box/`: The box a dashboard's panels sit in: an icon, a title, a short note and controls in a heading, over padded or flush content.
+- `src/blocks/site-footer/`: A site's footer: the brand and a line, columns of links and contact details, the copyright and the color scheme switch.
+- `src/blocks/site-navbar/`: A marketing site's navbar: the brand, the pages as router links with the current one marked, and actions, folding into a burger menu.
+- `src/blocks/stats-band/`: A band of big figures, each under its icon, on primary or on its soft shade.
+- `src/blocks/steps/`: How something works, in order: numbered cards in a row, each with a heading, a line and room for a small picture, stacked on a phone.
+- `src/scenes/night-studio/`: A home studio with a microphone on a boom arm, headphones hung on it, a lit ON AIR lamp, and a window where a sound wave rises among the stars.
+- `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
+- `public/`: its images, each drawn for it, and how in `image-provenance.json`.
+
+## Working with bestax
+
+Reach for a bestax component before a raw Bulma class: each one renders
+Bulma's markup and takes its options as props. Every component has a page under
+https://bestax.io/docs/api, and https://bestax.io/llms.txt indexes the docs for
+an agent. The bestax plugin (https://github.com/allxsmith/bestax-skills) adds
+skills and an MCP server that answer questions about components, props and
+examples.
+
+The project is built from bestax components alone, with no Tailwind CSS and no
+shadcn, so keep it that way: compose bestax components and use their helper
+props before writing any CSS, and don't add Tailwind, shadcn, their class names
+or code copied from them. Write CSS only where no component or helper prop does
+the job, with colors from Bulma's variables (`var(--bulma-text)` and the rest),
+which follow light and dark mode, never a hard-coded color.
+
+## Audio player
+
+In `src/blocks/audio-player/`.
+
+### Playing audio: audio-player
+
+`src/blocks/audio-player/` plays an episode or a song. Its three components read one store, so
+they agree on what is playing, and a change of page doesn't stop it.
+
+- A `Track` is `{ id, title, subtitle, duration, src, chapters, art }`, with `duration` and each
+  chapter's `at` in seconds. Give it a `src` and it plays through an `<audio>` element. Without
+  one it makes no sound and a clock stands in, which is how the demo moves with no audio files:
+  add each episode's file as its `src`.
+- `AudioPlayer` is the full player for one track: the position on a `Slider`, the time gone and
+  the time left, speed, back 15 seconds, play, forward 30, and with `chapters` the track's
+  chapters as buttons. `line` shows over the title at rest, `aside` beside it from a tablet up,
+  and `tools` at the controls' right, for a share button.
+- `MiniPlayer` is the bar at the foot of the window while a track is loaded. Put it last in the
+  layout every page shares: it leaves a gap of its own height so the footer stays in reach. `end`
+  goes after its close button, for a spacer under anything else fixed in that corner.
+- `PlayButton` plays a track from a list, and pauses it while it plays.
+- `usePlayer()` gives `{ track, playing, position, duration, rate }`, and `toggle`, `play`,
+  `pause`, `seek`, `skip`, `setRate`, `load` and `close` change it from anywhere. `formatTime`
+  writes seconds as a clock does, and `RATES` holds the speeds the speed button steps through.
+- `audio-player.css` holds what no helper sets: the bar is fixed to the window's foot, and a
+  chapter's row starts at its left edge with the times in a column and a long title wrapping.
+
+## Chart panel
+
+In `src/blocks/chart-panel/`.
+
+### Charts: chart-panel
+
+`src/blocks/chart-panel/` puts charts from `@allxsmith/bestax-charts` on the page.
+
+- `ChartPanel` is a section box with the chart as its child, and an optional `figure` over it with
+  its `figureLabel`, such as the latest value of what the chart draws. The figure keeps whole, and
+  its label goes under it in a card too narrow for both. Every chart takes a
+  `label`, which a screen reader announces, and keeps a data table for it.
+- `Sparkline` draws a line with no axes, for a KPI tile or a panel's figure: give it a `label`
+  and the `values`, oldest first.
+- The charts take Bulma's colors by name (`primary`, `link`, `info`), so they follow light and
+  dark mode. The Charts guide (https://bestax.io/docs/guides/library/charts) and its gallery show
+  every chart.
+- `react-is` must stay on the same major as `react`, since Recharts reads elements through it.
+
+## Color scheme
+
+In `src/blocks/color-scheme/`.
+
+### Color scheme
+
+`src/blocks/color-scheme/` keeps the visitor's light, dark or system choice between visits, and
+keeps every control and every open tab in step.
+
+- `store.ts` holds the mode with no React: `getMode()`, `getScheme()` (the scheme on screen),
+  `setMode(mode)` and `subscribe(listener)`. It saves the mode in `localStorage` under `theme`
+  (`SCHEME_KEY`), follows the `storage` event from other tabs and the OS's own scheme, and
+  writes Bulma's `data-theme` on `<html>` the way `Theme colorMode` does with no class prefix:
+  `light` or `dark`, and no attribute for `system`, so Bulma follows the OS. Its first
+  subscriber writes a saved `light` or `dark` too, so a page with no `Theme` gets it after a
+  reload, and leaves the attribute alone when nothing is saved, so a page that pins one scheme
+  in its `index.html` keeps it. `getScheme()` reads the scheme on screen the way Bulma does:
+  the attribute when the page has one, else the OS's.
+- `useColorMode()` is the hook on that store. Hand its `mode` to the root `Theme`:
+  `<Theme isRoot colorMode={mode}>`, and keep that `Theme` mounted for the life of the app: a
+  `Theme` that unmounts puts back the attribute it found. A template that pins one scheme
+  leaves `colorMode` off its `Theme` and shows neither control, since `Theme colorMode="system"`
+  takes the pin away.
+- `SchemeToggle` is the navbar's one button (a moon, or a sun in dark mode), and `SchemeSwitch`
+  the footer's light, dark and system segments. Both read and write the same store.
+- The script in `index.html`'s `<head>` writes the saved mode on `<html>` before the first paint,
+  so the page never flashes the other scheme. It reads the same key, so keep the two in step,
+  and keep it a plain inline script, never `type="module"`:
+
+  ```html
+  <script>
+    // Bulma's scheme before the first paint: the saved mode, or no
+    // attribute, so Bulma follows the OS.
+    (() => {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch {
+        // Storage is blocked, so Bulma follows the OS.
+      }
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+  ```
+
+## File save
+
+In `src/blocks/file-save/`.
+
+`saveFile(name, data, type)` hands the visitor a file the app made, such as an export, a calendar
+file or a set of recovery codes: `data`, text or a `Blob`, as a file named `name` of the media type
+`type`.
+
+- `saveFile('orders.csv', csv, 'text/csv')` saves a CSV.
+- Save every file the app makes through it, rather than with a link and `URL.createObjectURL` of
+  your own. It puts the link in the page for the click, since some browsers download only from a
+  link there, and keeps the file's address a minute after, since some read the file only once the
+  click has returned.
+
+## Page viewer
+
+In `src/blocks/page-viewer/`.
+
+The button on the right edge of every page, a slim tab on a phone. It opens a panel listing every page, with a
+search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
+bestax template gallery, not part of the app's design.
+
+- `src/main.tsx` starts it with one line, once the app has started:
+
+  ```tsx
+  void import('./blocks/page-viewer').then(viewer => viewer.showPageViewer());
+  ```
+
+  An app on React Router hands it the router, `viewer.showPageViewer({ router })`, and the viewer
+  lists the router's pages. Delete the line to turn the viewer off. The folder can go too once
+  nothing imports `page()` from it, so take the routes' `page()` spreads and their import out
+  first.
+
+- It loads as a chunk of its own after the app has rendered, and mounts in a root of its own, so it
+  never sits in the app's tree.
+- Give every page's route a handle with `page(title, group)` from `./blocks/page-viewer`:
+  `{ path: 'team', Component: Team, ...page('Team', 'App') }`. The groups are `Public`, `App`,
+  `Account` and `Errors`. A third argument says who may open it, `'signed-in'` or
+  `{ role: ['owner'] }`, and a route that guards the pages under it can say so once in its own
+  `handle: { access }`. A route with no title in its handle isn't listed, and nor is one whose
+  path has an optional segment (`:lang?`) or a splat inside it (`files/*`).
+- A route whose path takes a parameter (`customers/:id`) names no one page, so the viewer lists
+  it at each of the template's pages in `template.ts` that fits it
+  (`/app/customers/cedar-analytics`), under the route's title. Where none fits, it isn't listed,
+  and the viewer says so in the browser's console, naming the route: add a page at a real
+  address of it to fix that.
+- `template.ts` beside it is written from the template when the project is made: its name, where
+  its source opens in StackBlitz, its color schemes, its pages (the list for a template without a
+  router, and the addresses of the routes that take a parameter for one with), whether its mock
+  API answers the demo paths, and whether the viewer may switch the scheme. It offers a switch
+  only where the template keeps its scheme in `./blocks/color-scheme`'s store, so it never falls
+  out of step with a switch of the template's own.
+- It reads the demo accounts and the messages from `/api/demo/*` with `fetch`, and shows them only
+  when a mock answers there, so a real backend needs none of those paths. A mock with
+  messages and no accounts, whose `/api/demo/accounts` answers an empty list, gets the inbox
+  alone.
+
+## Scroll memory
+
+In `src/blocks/scroll-memory/`.
+
+### Back, Forward and links to a section: scroll-memory
+
+`src/blocks/scroll-memory/` holds `ScrollMemory`, which draws nothing. It takes the place of React
+Router's `ScrollRestoration`, which mixes up the page a tab opened at with the ones a plain
+`<a href="#pricing">` leads to, so Back could open a page at another one's place.
+
+- A new page opens at its top, and Back and Forward return to where each one was left.
+- A link to a section goes there each time it's followed, whether it's a plain `#pricing` or a
+  router `Link` to `/plans#pricing`. The browser follows a plain one itself, so a link that skips
+  to the page's content still moves the keyboard's focus.
+- Render it once, in the layout every page shares, and don't render `ScrollRestoration` as well.
+  In a layout that some pages leave, it forgets every place when it goes.
+- It keeps the window's place. A panel that scrolls on its own keeps its own only while it stays
+  on the page.
+- To stay put when a choice on the page changes its address, such as a filter, use the router's own
+  `preventScrollReset` on that link or navigation.
+- A link to the top is `#top`. A bare `#` isn't a section, and may open the page at an old place.
+- A plain link's page is kept by its address, so one address reached twice that way has one
+  place: the last.
+
+## Section box
+
+In `src/blocks/section-box/`.
+
+### Panels: section-box
+
+`src/blocks/section-box/` holds `SectionBox`, the box each panel of a page sits in: a `Box` with a
+heading (an `icon`, a `title`, a one-line `note` and `actions` at the end) over its content.
+
+- The title is an `h2` under the page's `h1`. Pass `level="h3"` for a box inside a section that
+  has its own `h2`.
+- Content is padded to the box's edges. A table or a list that runs edge to edge takes `flush`,
+  and pads its own first and last columns.
+- Every other `Box` prop and helper passes through, so a tinted box is `bgColor` with
+  `backgroundColorShade="soft"` and `hasShadow={false}`.

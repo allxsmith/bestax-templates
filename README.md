@@ -134,6 +134,14 @@ A developer's site: projects to filter and search, each with a case study, a blo
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](developer-portfolio/LICENSE)
 
+### Docs site
+
+The docs of a developer tool: guides and an API reference with a sidebar, search, code in several languages, page feedback, examples and release notes.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/docs-site?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](docs-site/LICENSE)
+
 ### Elementary school
 
 Thimbleberry, an invented elementary school: news, a month calendar, the lunch menu, care, family resources, the staff directory and enrollment.
@@ -261,6 +269,14 @@ A photographer's site: a wall of pictures that open large, a page for each serie
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/photographer?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](photographer/LICENSE)
+
+### Podcast
+
+A podcast's site: a player that keeps playing from page to page, episodes with chapters, notes and a transcript, supporter plans and a pitch form.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/podcast?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](podcast/LICENSE)
 
 ### Rent
 

@@ -18,6 +18,9 @@ npm run dev
 ## Pages
 
 - `/`: Home
+- `/stocks`: Stocks, for a visitor
+- `/funds`: Funds
+- `/card`: The card
 - `/sign-in`: Sign in
 - `/sign-up`: Sign up
 - `/app`: Portfolio

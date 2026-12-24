@@ -214,7 +214,7 @@ its holder is going and when, and `NumberDialog`, its number to copy.
 - The API calls stay in the template: `onSave(limits)` and `onReplace({ reason, speed })` return
   its promise, and an `Error` it rejects with is what the dialog says went wrong.
 - `LimitsDialog` asks for cash a day only when the saved `limits` have `cashDay`, and for kinds of
-  shop to turn down only when `kinds` has any. `most` is the highest a month or a purchase may go,
+  shop to turn down only when `kinds` has any. A kind's `note` says what else holds for it now. `most` is the highest a month or a purchase may go,
   and `monthly`, `perPurchase` and `cashDay` give a field its own label, hint and range. A field with its own `min` takes any whole dollar
   unless you give its `step` too.
 - Give `overMonthly` the words for a purchase limit that's over the month's, to say it under the
@@ -225,7 +225,8 @@ its holder is going and when, and `NumberDialog`, its number to copy.
 - `TravelDialog` hands `onSave` the countries and the first and last day, as `YYYY-MM-DD`. A
   notice names 12 countries at most, each in 40 letters, and the field says so at the twelfth. Give it the saved `notice` to change that one, and `onRemove` to offer to take it back. `covers` is the
   line that says which cards it's for. The page's own row says what the notice does, and the API
-  checks the days again.
+  checks the days again, with `readNotice` in the mocks. `onRemoved` stands in for `onSaved` when a
+  notice is taken back. `useToday` gives the visitor's day, for a row that goes once the trip is over.
 - `NumberDialog` shows a number for a minute, each part with a copy button, and then calls
   `onClose`. Ask who it is first, as auth-kit's `withStepUp` does, and drop the number from the
   page's state in `onClose`, so it leaves the page with the dialog. Its children are the card's
@@ -394,6 +395,9 @@ In `src/blocks/fintech-kit/`.
   time, so the newest pick is what's kept. `SavedSwitch` is a switch built on it, and
   `FreezeSwitch` the one that freezes a card. `ResetButton` puts the seed back, and `ChoiceGrid`
   sets the radio cards of a `Radios` in even columns.
+- `useAnswer` is React Router's `useActionData`, kept until the page calls `drop`. The router forgets
+  an answer as the page loads again, which `useChange` or an order that fills makes any page do. Draw
+  a dialog from this one, and it stays until it's closed.
 - A form that takes a card uses the test-card-field block, which takes only the demo's own test
   numbers.
 

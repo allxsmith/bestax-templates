@@ -350,6 +350,14 @@ A wood-fired restaurant's site, with menus in tabs and dietary filters, a table 
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](restaurant/LICENSE)
 
+### Ribbonfern
+
+A salon and day spa with live booking by person and time, a client's own visits to move or cancel, gift cards, and the front desk's day.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/salon?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](salon/LICENSE)
+
 ### Rolestead
 
 A job board for three invented towns: search with filters, jobs that show their pay, saved jobs and alerts, and a four-step application.

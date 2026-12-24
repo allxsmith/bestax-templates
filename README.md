@@ -126,6 +126,14 @@ A one-page CV with a full-height illustration, social profile buttons and a ligh
 - Ported from [aldi/bulma-cv-template](https://github.com/aldi/bulma-cv-template) by [aldi](https://github.com/aldi), at commit `29108eb`
 - License: MIT, the upstream's, in [LICENSE](cv/LICENSE)
 
+### Database
+
+A dashboard for one database: queries by kind, connections, replica lag, the slowest statements, and each table's size and dead rows.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/database?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](database/LICENSE)
+
 ### Dental Clinic
 
 A family dental practice's site, with its services and prices, its team and hours, and a booking form with a calendar and open times.

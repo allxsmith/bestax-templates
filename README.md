@@ -416,7 +416,7 @@ A one-product furniture store: a sofa drawn in the size, fabric and legs you pic
 
 ### Thistlebrook
 
-An invented bank: a public site with rates and a branch finder, a card application in steps, and an app with card controls, rewards, statements and autopay.
+An invented bank: a public site with rates and a branch finder, a card application, and an app with transfers, bill pay, card controls, rewards and autopay.
 
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/thistlebrook?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)

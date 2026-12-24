@@ -67,6 +67,18 @@ export const template: TemplateInfo = {
       "title": "The bank's home"
     },
     {
+      "path": "/app/accounts/checking",
+      "title": "An account"
+    },
+    {
+      "path": "/app/move",
+      "title": "Move money"
+    },
+    {
+      "path": "/app/bills",
+      "title": "Pay bills"
+    },
+    {
       "path": "/app/cards",
       "title": "Cards"
     },

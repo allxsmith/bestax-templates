@@ -1,6 +1,6 @@
 # Thistlebrook
 
-An invented bank: a public site with rates and a branch finder, a card application in steps, and an app with card controls, rewards, statements and autopay.
+An invented bank: a public site with rates and a branch finder, a card application, and an app with transfers, bill pay, card controls, rewards and autopay.
 
 It's a React app on Vite and TypeScript, built with
 [bestax](https://bestax.io), React components for Bulma v1. The code is yours:
@@ -31,6 +31,9 @@ npm run dev
 - `/sign-in`: Sign in
 - `/sign-up`: Sign up
 - `/app`: The bank's home
+- `/app/accounts/checking`: An account
+- `/app/move`: Move money
+- `/app/bills`: Pay bills
 - `/app/cards`: Cards
 - `/app/cards/autopay`: Autopay
 - `/app/rewards`: Rewards
@@ -46,6 +49,7 @@ npm run dev
 - `src/blocks/card-dialogs/`: Two dialogs for looking after a card: spending limits with kinds of shop to turn down, and a replacement for one that's lost, stolen or damaged.
 - `src/blocks/chart-panel/`: A chart from bestax-charts in a section box, with a headline figure over it, and the sparkline a tile draws under its figure.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
+- `src/blocks/data-table-panel/`: A DataTable in a section box, with view tabs and their counts, a search and filters, a bar for the selected rows and the range shown.
 - `src/blocks/doc-parts/`: What a page of docs or help is made of: callouts, code in several languages, linked headings, tables, page feedback, and the links around it.
 - `src/blocks/faq/`: Questions in Collapses that keep one open at a time, beside a head and a box for whatever the list leaves out.
 - `src/blocks/feature-grid/`: Cards of features or services, each an icon on a soft tile, a heading, a line and an optional footer, three across.
@@ -285,6 +289,31 @@ keeps every control and every open tab in step.
     })();
   </script>
   ```
+
+## Data table panel
+
+In `src/blocks/data-table-panel/`.
+
+### Lists: data-table-panel
+
+`src/blocks/data-table-panel/` holds `DataTablePanel`, the list page of an admin: bestax's
+`DataTable` in a section box, with a search field and `filters` over it, `views` as tabs above it
+with their counts, a bar of `bulkActions` once rows are selected, and the range of rows shown
+under it.
+
+- Make the table with bestax's `useDataTable` (columns, rows, sort, selection, paging) and pass
+  it as `table`. The panel reads its state, so a count, a filter or the selection can sit
+  anywhere on the page too.
+- A filter is a `Select` that calls `table.setFilter(columnId, value)`. A view is usually a
+  filter too: kept in state, the tabs call `onViewChange`; kept in the address, each tab is a
+  link (`renderViewLink`), such as a router's `Link` with `aria-current="page"` on the current
+  one. A new view clears the selection, so a bulk action only reaches rows on show; a filter of
+  the page's own that swaps the rows should call `table.setSelected([])` too.
+- `empty` and `noResults` are what the table shows with no rows, and with none through the
+  filters: an `EmptyState` with a way out, such as a button that clears the filters.
+- `loading` shows skeleton rows while the rows are on their way.
+- On a phone, keep fewer columns: pick the `columns` you pass `useDataTable` by the window's
+  width. The pager there shows fewer page numbers round the current page, so they keep to one row.
 
 ## Doc parts
 

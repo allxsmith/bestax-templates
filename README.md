@@ -422,6 +422,14 @@ A one-product furniture store: a sofa drawn in the size, fabric and legs you pic
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](settlewood/LICENSE)
 
+### Tallypost
+
+A shared team inbox for an invented canoe outfitter: conversations with team notes, drafts, search, labels, rules and keyboard shortcuts, behind a sign-in.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/tallypost?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](tallypost/LICENSE)
+
 ### Thistlebrook
 
 An invented bank: a public site with rates and a branch finder, a card application, and an app with transfers, bill pay, card controls, rewards and autopay.

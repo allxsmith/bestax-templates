@@ -1,0 +1,35 @@
+{
+  "template": "tallypost",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "cd0a8c571fb575859b9c98421c487cf2b28f29632c09dff82656cff16585f8c5",
+      "origin": "original",
+      "made": "2026-12-23",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square and five strokes, written as code. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Tallypost's mark: a tally of five on a rounded square.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/key-shield/index.tsx",
+      "sha256": "53f5eaec56182581138a5f64069c65cbda2e410784ee84134ae38d63648ea830",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/key-shield/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/skim-lake/index.tsx",
+      "sha256": "dca4d53b5da66f9dff9431caa4fd576a0c961be44b9d3dff4f91f357f5903ff7",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/skim-lake/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A flat stone skipping across a still lake, rings spreading where it touched, with a moon over far hills.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

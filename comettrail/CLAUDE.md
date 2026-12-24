@@ -30,6 +30,10 @@ npm run dev
 - `/app/markets`: Markets
 - `/app/trade/BMTH`: Trade
 - `/app/orders`: Orders
+- `/app/wallets`: Wallets
+- `/app/deposit`: Deposit
+- `/app/withdraw`: Withdraw
+- `/app/history`: History
 - `/app/card`: Card
 - `/app/account/security`: Account security
 

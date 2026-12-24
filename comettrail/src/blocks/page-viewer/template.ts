@@ -63,6 +63,22 @@ export const template: TemplateInfo = {
       "title": "Orders"
     },
     {
+      "path": "/app/wallets",
+      "title": "Wallets"
+    },
+    {
+      "path": "/app/deposit",
+      "title": "Deposit"
+    },
+    {
+      "path": "/app/withdraw",
+      "title": "Withdraw"
+    },
+    {
+      "path": "/app/history",
+      "title": "History"
+    },
+    {
       "path": "/app/card",
       "title": "Card"
     },

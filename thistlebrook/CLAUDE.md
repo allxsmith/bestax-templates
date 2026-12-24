@@ -38,6 +38,8 @@ npm run dev
 - `/app/cards/autopay`: Autopay
 - `/app/rewards`: Rewards
 - `/app/statements`: Statements
+- `/app/budgets`: Budgets
+- `/app/alerts`: Alerts
 - `/app/account/security`: Security
 
 ## Where things are

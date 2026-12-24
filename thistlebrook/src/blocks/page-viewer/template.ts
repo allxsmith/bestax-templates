@@ -95,6 +95,14 @@ export const template: TemplateInfo = {
       "title": "Statements"
     },
     {
+      "path": "/app/budgets",
+      "title": "Budgets"
+    },
+    {
+      "path": "/app/alerts",
+      "title": "Alerts"
+    },
+    {
       "path": "/app/account/security",
       "title": "Security"
     }

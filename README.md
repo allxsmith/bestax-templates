@@ -62,6 +62,14 @@ Keyfold, an invented account kit, showing every page it has: passkeys, sign-up, 
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](auth-kit-showcase/LICENSE)
 
+### Blockchain node
+
+A live dashboard for one node of a blockchain: whether it's in sync, the blocks it takes in, the peers it talks to and the machine under it.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/blockchain-node?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](blockchain-node/LICENSE)
+
 ### Book club
 
 Halfleaf, an invented book club: this month's read, the meeting schedule, past picks, discussion questions, member notes, a vote on the next book, and members.
@@ -69,6 +77,14 @@ Halfleaf, an invented book club: this month's read, the meeting schedule, past p
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/book-club?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](book-club/LICENSE)
+
+### Business KPIs
+
+A live dashboard for a shop: orders and revenue against the same time yesterday, where checkouts stop, what's selling and what's about to run out.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/business-kpis?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](business-kpis/LICENSE)
 
 ### Changelog
 

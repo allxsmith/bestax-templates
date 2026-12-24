@@ -286,6 +286,14 @@ A sign-in page on a frosted glass card, with social login buttons and a language
 - Ported from [aldi/bulma-login-template](https://github.com/aldi/bulma-login-template) by [aldi](https://github.com/aldi), at commit `4f6c099`
 - License: MIT, the upstream's, in [LICENSE](login/LICENSE)
 
+### Logs explorer
+
+Every service's log lines in one place: search them with a query, narrow them by field, follow new ones as they land and see which ones repeat.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/logs-explorer?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](logs-explorer/LICENSE)
+
 ### Magazine
 
 An online magazine of essays and fiction, with a front page, sections, long reads with charts, writers' pages, a search and a subscribe page.

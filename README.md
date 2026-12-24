@@ -318,6 +318,14 @@ An invented brokerage on live mock prices: a public site, and an app with a port
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](oakfurrow/LICENSE)
 
+### Online course
+
+A course's site and its student area, with video lessons and notes, practice marked a step at a time, a calendar of live classes and a certificate.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/online-course?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](online-course/LICENSE)
+
 ### Photographer
 
 A photographer's site: a wall of pictures that open large, a page for each series, prints in three sizes, workshops with places to book, and a contact form.

@@ -38,6 +38,7 @@ npm run dev
 - `src/blocks/filter-panel/`: A page's filters with counts, as a column that turns into a sheet on small screens or a bar with More filters, and the hook that narrows a list by them.
 - `src/blocks/hero/`: Two heroes: words beside a scene, stacked on a phone, or a dark one with a scene behind its words and the navbar in its head.
 - `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
+- `src/blocks/newsletter/`: An email and a button for a mailing list, stacked in a card or joined in one row, with a word of thanks in its place once it's sent.
 - `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
 - `src/blocks/results-bar/`: The line over a list of results with its count, a sort, a view switch and actions, and the empty state and pager that go under it.
 - `src/blocks/scroll-memory/`: Back and Forward return to where each page was left, and a link to a section goes to it each time it's followed.
@@ -230,6 +231,21 @@ React beyond the hook, and `index.tsx` draws them.
   values read from an address need no checking first.
 - `filter-panel.css` holds what no prop sets: the legend's row, the wider sheet, and the search
   box's width.
+
+## Newsletter sign-up
+
+In `src/blocks/newsletter/`.
+
+### Newsletter sign-up: newsletter
+
+`src/blocks/newsletter/` holds `NewsletterForm`, an email and a button for a mailing list.
+
+- `onJoin(email)` is where the address goes to your list. The button waits on it, and a throw says
+  the address wasn't added. Until you write one, the form thanks the visitor and sends nothing.
+- `thanks(email)` gives the words that take the form's place. They take the keyboard's focus too.
+- The heading and the box or band round the form are the page's own. In a card, leave
+  `layout` alone. Where a line has room for both, `layout="row"` joins the button to the field.
+- Two forms on one page need a `label` each, so a screen reader can tell their fields apart.
 
 ## Page viewer
 

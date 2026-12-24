@@ -376,7 +376,7 @@ A one-product furniture store: a sofa drawn in the size, fabric and legs you pic
 
 ### Thistlebrook
 
-An invented bank: a public site, a card application in steps with a mock decision, and an app with card controls, rewards, statements and autopay.
+An invented bank: a public site with rates and a branch finder, a card application in steps, and an app with card controls, rewards, statements and autopay.
 
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/thistlebrook?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
@@ -405,6 +405,14 @@ A developer tool's page before its launch: a sign-up for the waitlist, a countdo
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/waitlist?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](waitlist/LICENSE)
+
+### Web traffic and CDN
+
+A dashboard for a site's traffic: requests by status and region, what the edge answers from its cache, the top paths and what reaches the origin.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/web-traffic?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](web-traffic/LICENSE)
 
 ### Wedding Planner
 

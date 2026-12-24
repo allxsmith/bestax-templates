@@ -1,6 +1,6 @@
 # Thistlebrook
 
-An invented bank: a public site, a card application in steps with a mock decision, and an app with card controls, rewards, statements and autopay.
+An invented bank: a public site with rates and a branch finder, a card application in steps, and an app with card controls, rewards, statements and autopay.
 
 It's a React app on Vite and TypeScript, built with
 [bestax](https://bestax.io), React components for Bulma v1. The code is yours:
@@ -18,9 +18,16 @@ npm run dev
 ## Pages
 
 - `/`: Home
+- `/checking`: Checking
+- `/savings`: Savings
+- `/rates`: Rates and fees
 - `/card`: The Everyday card
 - `/apply`: Apply for a card
 - `/apply/form`: The application
+- `/branches`: Branches and ATMs
+- `/security`: How the bank keeps you safe
+- `/help`: Help
+- `/legal/account-agreement`: Account agreement
 - `/sign-in`: Sign in
 - `/sign-up`: Sign up
 - `/app`: The bank's home
@@ -38,15 +45,20 @@ npm run dev
 - `src/blocks/call-to-action/`: A rounded band on primary with a heading, a line and the actions beside it, or centered over a form.
 - `src/blocks/chart-panel/`: A chart from bestax-charts in a section box, with a headline figure over it, and the sparkline a tile draws under its figure.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
+- `src/blocks/doc-parts/`: What a page of docs or help is made of: callouts, code in several languages, linked headings, tables, page feedback, and the links around it.
 - `src/blocks/faq/`: Questions in Collapses that keep one open at a time, beside a head and a box for whatever the list leaves out.
 - `src/blocks/feature-grid/`: Cards of features or services, each an icon on a soft tile, a heading, a line and an optional footer, three across.
 - `src/blocks/file-save/`: Hands the visitor a file the app made, such as an export, a calendar file or a set of recovery codes, through a link in the page.
 - `src/blocks/fintech-kit/`: What a money demo's pages share: the notices that say no money is real, a brand mark, money written out, a row for a payment, and a store for its made-up data.
 - `src/blocks/hero/`: Two heroes: words beside a scene, stacked on a phone, or a dark one with a scene behind its words and the navbar in its head.
 - `src/blocks/kpi-tile/`: One key figure in a box: its label, the figure, its change and a note, an icon or a Live tag, and room for a sparkline.
+- `src/blocks/listing-map/`: A drawn town with a pin for each listing, close pins gathered into one that zooms in, zoom buttons and a card for the listing that is picked.
 - `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
 - `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/pale-tones/`: A tag and a notice in a color's pale tint that turn to a dark tint on a dark page, where isLight alone stays pale.
+- `src/blocks/results-bar/`: The line over a list of results with its count, a sort, a view switch and actions, and the empty state and pager that go under it.
 - `src/blocks/scroll-memory/`: Back and Forward return to where each page was left, and a link to a section goes to it each time it's followed.
+- `src/blocks/search-bar/`: The search a listing site opens with, fields with their icons and a button, as a card for a hero or a band over results that folds to one line on a phone.
 - `src/blocks/section-box/`: The box a dashboard's panels sit in: an icon, a title, a short note and controls in a heading, over padded or flush content.
 - `src/blocks/site-footer/`: A site's footer: the brand and a line, columns of links and contact details, the copyright and the color scheme switch.
 - `src/blocks/site-navbar/`: A marketing site's navbar: the brand, the pages as router links with the current one marked, and actions, folding into a burger menu.
@@ -57,6 +69,7 @@ npm run dev
 - `src/scenes/key-shield/`: A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.
 - `src/scenes/scene-kit/`: What every scene draws with: seeded scatters, smooth paths, palettes, gradient fills, a glow, the scene frame and the mascot button.
 - `src/scenes/shine-card/`: An invented payment card with a chip, a sparkle mark of its own and a band of light across its face, tilted over a soft glow among sparkles.
+- `src/scenes/town-map/`: A map of a town: streets in blocks either side of a river that winds to the shore, piers and boats, a park and main roads crossing on bridges.
 - `public/`: its images, each drawn for it, and how in `image-provenance.json`.
 
 ## Working with bestax
@@ -244,6 +257,31 @@ keeps every control and every open tab in step.
   </script>
   ```
 
+## Doc parts
+
+In `src/blocks/doc-parts/`.
+
+### A page of docs: doc-parts
+
+`src/blocks/doc-parts/` holds the parts a page of docs, help or release notes is made of. Each is on
+its own, and a page takes the ones it needs.
+
+- `Callout` is something to know before going on: `kind` is `note`, `tip`, `warning` or `danger`,
+  and `title` replaces the kind's own word.
+- `CodeTabs` is one piece of code in each language it comes in, over bestax's `CodeBlock`. The
+  language a reader picks is kept and used by every `CodeTabs` on the site. Set the highlighter
+  once, on `ConfigProvider`.
+- `DocHeading` is an `h2`, or an `h3` with `level={3}`, with an `id` and a link to itself. Pass the
+  same ids to `OnThisPage`, which lists them beside the page and marks the one being read.
+- `DocTable` is a small table in a panel, and `FieldList` a function's parameters or an object's
+  fields, each with its type.
+- `Feedback` asks whether the page helped, and what was missing when it didn't. It sends nothing:
+  `onAnswer` gets the answer. Give it the page's address as its `key`.
+- `PageNav` is the previous and next pages. `previousLabel` and `nextLabel` word it for a
+  changelog.
+- `doc-parts.css` holds what no component sets: the hairline panel (`doc-panel`), the heading's
+  link, and the sticky column.
+
 ## File save
 
 In `src/blocks/file-save/`.
@@ -320,6 +358,28 @@ the sign's color, a `description` such as "vs November", and an `icon` on a tint
   the figure, so the label keeps to one line. Keep a note to a few words, or it wraps beside a
   neighbor that doesn't.
 
+## Listing map
+
+In `src/blocks/listing-map/`.
+
+### Listings on a map: listing-map
+
+`src/blocks/listing-map/` holds `ListingMap`, a page's listings as pins on a drawn town.
+
+- `pins` each have an `id`, a `label` such as "$649k", a `name` for a screen reader, and `x` and
+  `y`, how far across and down the map they lie, in percent. `labels` writes the neighborhoods'
+  names on it the same way.
+- `selected` and `onSelect` hold the picked pin, which the page keeps, so a card in its list can
+  pick one too and the map brings it to the middle. `children` is what the card over the map's
+  foot shows for it, on the side away from the pin. Escape lets it go, and focus goes back to
+  its place on the map.
+- Pins too close to tell apart gather into one that says how many, and pressing it zooms in. At the
+  closest zoom, where they can't part, each press picks the next of them, and its name says which. `gatherPins` in
+  `gather.ts` does the gathering.
+- The town is the `town-map` scene, a picture of no real place, and `seed` varies it. On
+  the dark scheme, from the `color-scheme` block, it is painted at dusk. A site with
+  real addresses puts its map service's component in place of the scene and keeps the rest.
+
 ## Page viewer
 
 In `src/blocks/page-viewer/`.
@@ -363,6 +423,48 @@ bestax template gallery, not part of the app's design.
   messages and no accounts, whose `/api/demo/accounts` answers an empty list, gets the inbox
   alone.
 
+## Pale tones
+
+In `src/blocks/pale-tones/`.
+
+### Pale tags and notices: pale-tones
+
+`src/blocks/pale-tones/` holds `PaleTag` and `PaleNotice`, bestax's `Tag` and `Notification` in a
+color's pale tint. On a light page they look as `isLight` does. On a dark page `isLight` stays
+pale, and these turn to a dark tint of the same color with light text.
+
+- Use them in place of `<Tag isLight>` and `<Notification isLight>`. They take the same props,
+  without `isLight`.
+- `color` is `primary`, `link`, `info`, `success`, `warning` or `danger`. Without one they are
+  Bulma's light grey.
+- For a solid color, use `Tag` or `Notification` itself. A `Message` turns dark on its own.
+
+## Results bar
+
+In `src/blocks/results-bar/`.
+
+### Round a list of results: results-bar
+
+`src/blocks/results-bar/` holds what goes round a list of results. The list itself is the page's.
+
+- **`ResultsBar`** is the line over it. `count` and `noun` give "38 jobs", with the count in bold
+  and `context` after it ("for designer near Sablewater"); with `total` the line reads "Showing 2
+  of 8 projects" instead. `noun` is one word, or `['job', 'jobs']` for one and many. The count is
+  a status, so a screen reader hears it change.
+  - `sort` is a select (`value`, `options`, `onChange`), and `views` a switch between ways to
+    show the results, such as a list and a map. The switch stays off a phone, where a page that
+    needs one gives its own, such as a Map button over the list.
+  - `filters` takes the button that opens the filters where they aren't on the page, such as the
+    filter-panel block's `FiltersButton`. `actions` go at the end, such as Save search, and stay
+    off a phone.
+- **`ResultsEmpty`** stands where the results would when nothing matches: a `title`, a line on
+  what to try, a clear button when it gets `onClear`, and children for more ways on. `boxed`
+  draws it in a box. Clearing takes the button away with the rest of it, so `onClear` also moves
+  focus, to the search box or the heading over the results.
+- **`ResultsPager`** is the pages under the list, and draws nothing for a single page.
+  `usePages(items, perPage)` cuts a list into pages and goes back to the first when the list
+  changes length.
+
 ## Scroll memory
 
 In `src/blocks/scroll-memory/`.
@@ -401,6 +503,27 @@ Router's `ScrollRestoration`, which mixes up the page a tab opened at with the o
   place: the last.
 - In Firefox, typing another section into the address bar loses the place on the page before it,
   so Back stays where the page is. Following a link to the section keeps it.
+
+## Search bar
+
+In `src/blocks/search-bar/`.
+
+### A listing site's search: search-bar
+
+`src/blocks/search-bar/` holds `SearchBar`, the search a listing site opens with: a few fields
+side by side and a button, in a `form` with the `search` role.
+
+- `fields` are the page's: each has an `id`, a `label`, an `icon`, its `value` and `onChange`.
+  One with `options` is a select, and any other a text box, which offers its `suggestions` as
+  the visitor types. `grow` gives a field a bigger share of the row.
+- `onSearch` gets every field's value by its id when the visitor searches. Keep the values in
+  the page's state or its address, and run the search there.
+- `variant="card"` is for a hero: a box, with each field's label showing, `head` over the fields
+  (tabs for Buy and Rent, say) and `foot` under them. The default, `band`, lies over the results
+  and names its controls for a screen reader only.
+- A band with a `summary`, what was searched for and a line under it, folds to one button on a
+  phone, which opens the fields in a dialog. Write it from the values `onSearch` last handed over,
+  not from the fields, which a visitor can change and then close without searching.
 
 ## Section box
 

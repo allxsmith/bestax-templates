@@ -15,6 +15,18 @@ export const template: TemplateInfo = {
       "title": "Home"
     },
     {
+      "path": "/checking",
+      "title": "Checking"
+    },
+    {
+      "path": "/savings",
+      "title": "Savings"
+    },
+    {
+      "path": "/rates",
+      "title": "Rates and fees"
+    },
+    {
       "path": "/card",
       "title": "The Everyday card"
     },
@@ -25,6 +37,22 @@ export const template: TemplateInfo = {
     {
       "path": "/apply/form",
       "title": "The application"
+    },
+    {
+      "path": "/branches",
+      "title": "Branches and ATMs"
+    },
+    {
+      "path": "/security",
+      "title": "How the bank keeps you safe"
+    },
+    {
+      "path": "/help",
+      "title": "Help"
+    },
+    {
+      "path": "/legal/account-agreement",
+      "title": "Account agreement"
     },
     {
       "path": "/sign-in",

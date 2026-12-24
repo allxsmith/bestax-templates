@@ -47,6 +47,7 @@ npm run dev
 - `src/blocks/order-book/`: An order book: asks over bids with the last price and the spread between them, each level's depth drawn as a bar behind its row.
 - `src/blocks/order-ticket/`: A ticket that places an order: buy or sell, an order type, an amount with quick values and a slider, what it comes to, and a notice that no money moves.
 - `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/pale-tones/`: A tag and a notice in a color's pale tint that turn to a dark tint on a dark page, where isLight alone stays pale.
 - `src/blocks/scroll-memory/`: Back and Forward return to where each page was left, and a link to a section goes to it each time it's followed.
 - `src/blocks/section-box/`: The box a dashboard's panels sit in: an icon, a title, a short note and controls in a heading, over padded or flush content.
 - `src/blocks/site-footer/`: A site's footer: the brand and a line, columns of links and contact details, the copyright and the color scheme switch.
@@ -452,6 +453,22 @@ bestax template gallery, not part of the app's design.
   when a mock answers there, so a real backend needs none of those paths. A mock with
   messages and no accounts, whose `/api/demo/accounts` answers an empty list, gets the inbox
   alone.
+
+## Pale tones
+
+In `src/blocks/pale-tones/`.
+
+### Pale tags and notices: pale-tones
+
+`src/blocks/pale-tones/` holds `PaleTag` and `PaleNotice`, bestax's `Tag` and `Notification` in a
+color's pale tint. On a light page they look as `isLight` does. On a dark page `isLight` stays
+pale, and these turn to a dark tint of the same color with light text.
+
+- Use them in place of `<Tag isLight>` and `<Notification isLight>`. They take the same props,
+  without `isLight`.
+- `color` is `primary`, `link`, `info`, `success`, `warning` or `danger`. Without one they are
+  Bulma's light grey.
+- For a solid color, use `Tag` or `Notification` itself. A `Message` turns dark on its own.
 
 ## Scroll memory
 

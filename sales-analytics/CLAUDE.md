@@ -42,6 +42,7 @@ npm run dev
 - `src/blocks/leaderboard/`: A ranked list, best first: each entry's place, with a crown for the first, its avatar, name and a line under it, a figure, and a bar toward its goal.
 - `src/blocks/live-data/`: Seeded numbers that tick on a timer, so a dashboard looks live in a demo, with the switch that pauses them.
 - `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/pale-tones/`: A tag and a notice in a color's pale tint that turn to a dark tint on a dark page, where isLight alone stays pale.
 - `src/blocks/period-bar/`: A dashboard page's heading with the dates it covers, a period to pick and filters such as a region, which fold into one Filters button on a phone.
 - `src/blocks/scroll-memory/`: Back and Forward return to where each page was left, and a link to a section goes to it each time it's followed.
 - `src/blocks/section-box/`: The box a dashboard's panels sit in: an icon, a title, a short note and controls in a heading, over padded or flush content.
@@ -422,6 +423,22 @@ bestax template gallery, not part of the app's design.
   when a mock answers there, so a real backend needs none of those paths. A mock with
   messages and no accounts, whose `/api/demo/accounts` answers an empty list, gets the inbox
   alone.
+
+## Pale tones
+
+In `src/blocks/pale-tones/`.
+
+### Pale tags and notices: pale-tones
+
+`src/blocks/pale-tones/` holds `PaleTag` and `PaleNotice`, bestax's `Tag` and `Notification` in a
+color's pale tint. On a light page they look as `isLight` does. On a dark page `isLight` stays
+pale, and these turn to a dark tint of the same color with light text.
+
+- Use them in place of `<Tag isLight>` and `<Notification isLight>`. They take the same props,
+  without `isLight`.
+- `color` is `primary`, `link`, `info`, `success`, `warning` or `danger`. Without one they are
+  Bulma's light grey.
+- For a solid color, use `Tag` or `Notification` itself. A `Message` turns dark on its own.
 
 ## Period bar
 

@@ -22,6 +22,11 @@ npm run dev
 - `/funds`: Funds
 - `/pricing`: Pricing
 - `/card`: The card
+- `/research`: Research
+- `/research/how-harrowgate-sells-an-arm`: A note
+- `/help`: Help
+- `/help/buying-and-selling`: A help topic
+- `/agreements`: Agreements
 - `/apply`: Open an account
 - `/sign-in`: Sign in
 - `/sign-up`: Sign up
@@ -40,6 +45,7 @@ npm run dev
 
 - `src/`: its own code. `src/main.tsx` starts it and `src/App.tsx` draws it.
 - `src/blocks/app-shell/`: An admin's frame on AppFrame: a header with search, the bell and the account, and a nav column that folds to a rail.
+- `src/blocks/article/`: A story or a news post: its section, title and standfirst, the byline with its actions, a cover, the words, and columns beside them.
 - `src/blocks/auth-kit/`: Accounts on React Router 8: sign-up, passwords, passkeys, emailed links, SSO, two-factor, resets, recovery and error pages, on an MSW mock API.
 - `src/blocks/chart-panel/`: A chart from bestax-charts in a section box, with a headline figure over it, and the sparkline a tile draws under its figure.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
@@ -58,6 +64,7 @@ npm run dev
 - `src/blocks/section-box/`: The box a dashboard's panels sit in: an icon, a title, a short note and controls in a heading, over padded or flush content.
 - `src/blocks/site-footer/`: A site's footer: the brand and a line, columns of links and contact details, the copyright and the color scheme switch.
 - `src/blocks/site-navbar/`: A marketing site's navbar: the brand, the pages as router links with the current one marked, and actions, folding into a burger menu.
+- `src/blocks/site-search/`: A search over a site's own pages: a button with its shortcut, a dialog of grouped results with the match marked, and the search for a results page.
 - `src/blocks/step-form/`: A form in steps: one step's fields at a time, a summary of what's wrong, an optional review of every answer, and a draft kept in the browser.
 - `src/scenes/card-art/`: The face of an invented payment card: a chip, a contactless mark, its issuer's name, a sparkle mark of its own and the words that say it is a demo.
 - `src/scenes/key-shield/`: A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.
@@ -132,6 +139,32 @@ column is a drawer.
   in, folds the column. The column takes at most 30% of the window, worked out again as the window's
   size changes, and the browser remembers the width a visitor picks. The rail and the drawer keep
   their own widths. It's off unless you ask for it, and `ResizableNav.tsx` holds the limits.
+
+## Article
+
+In `src/blocks/article/`.
+
+### A story's page: article
+
+`src/blocks/article/` holds `Article`, a story or a news post from its section down to its last
+word, and the pieces its words and its end are made of.
+
+- The head is `kicker` (use `Kicker`, and wrap it in a router link to make it one), `meta` beside
+  it, `title`, `dek`, then `byline` with `actions`, the IconButtons at its right. `align="start"`
+  sets the head at the page's edge, as a news post has it.
+- `cover` is any picture, drawn at the head's full width with rounded corners, and `caption` the
+  line under it. Give the cover a box of the shape you want, such as a scene with `fit="cover"`.
+- The words are the children, in bestax's `Content`: plain `<p>`, `<h2>` and lists. `size="medium"`
+  is a long read, `dropCap` draws the first letter large, and `PullQuote` sets a line apart.
+- `rail` is the column before the words on a desktop, hidden below it, for a `TableOfContents` of
+  the story's headings. `aside` is the column after them, which drops under the words on a phone.
+- `family="secondary"` sets the title, the standfirst and the words in Bulma's second family, with
+  the family helper. bestax.css fixes that helper's font when it is built, so to use a font of your
+  own, load it and give the helper one rule in your CSS:
+  `.is-family-secondary { font-family: 'Your Font', serif !important; }`.
+- `footer` goes under the words at their width: `ArticleTags` and `AuthorBox`.
+- `article.css` holds the three rules no component sets: the long read's line height, the drop
+  cap, and the pull quote's bar.
 
 ## Auth kit
 
@@ -483,6 +516,30 @@ heading (an `icon`, a `title`, a one-line `note` and `actions` at the end) over 
   and pads its own first and last columns.
 - Every other `Box` prop and helper passes through, so a tinted box is `bgColor` with
   `backgroundColorShade="soft"` and `hasShadow={false}`.
+
+## Site search
+
+In `src/blocks/site-search/`.
+
+### Searching the site: site-search
+
+`src/blocks/site-search/` holds `SiteSearch`, a search over the site's own pages in a dialog, the
+`SearchButton` that opens it, and the search itself.
+
+- Wrap the site in `SiteSearch` once, inside the router, with its `entries`: each has `to`, `title`
+  and `group`, and may have a `text` line, the page's `body`, `keywords` it is found by, an `icon`
+  and a `hint`. An address may end in a heading's `#id`.
+- ⌘K and Ctrl K open it from anywhere but a field. `useSiteSearch().open('retries')` opens it with
+  a search in place, for a link such as "Popular".
+- `suggested` lists the addresses it shows before anything is typed. `tries` are the searches it
+  offers when nothing matches, and `help` goes under them.
+- `SearchButton` is drawn as a field, with `size="medium"` for a page's main search, and `compact`
+  is an icon for a phone.
+- For a page of results, call `searchEntries(entries, query)` and mark each line with
+  `<Marked text={...} query={...} />`. To use a search service, replace `searchEntries`.
+- A search can be a question. It leaves out the small words in `SMALL_WORDS` in `search.ts`, which
+  are English, and where no entry has every other word, those with the most come first.
+- `site-search.css` sets the highlighted result to primary and draws the match's mark.
 
 ## Step form
 

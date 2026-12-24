@@ -31,6 +31,26 @@ export const template: TemplateInfo = {
       "title": "The card"
     },
     {
+      "path": "/research",
+      "title": "Research"
+    },
+    {
+      "path": "/research/how-harrowgate-sells-an-arm",
+      "title": "A note"
+    },
+    {
+      "path": "/help",
+      "title": "Help"
+    },
+    {
+      "path": "/help/buying-and-selling",
+      "title": "A help topic"
+    },
+    {
+      "path": "/agreements",
+      "title": "Agreements"
+    },
+    {
       "path": "/apply",
       "title": "Open an account"
     },

@@ -20,14 +20,17 @@ npm run dev
 - `/`: Home
 - `/stocks`: Stocks, for a visitor
 - `/funds`: Funds
+- `/pricing`: Pricing
 - `/card`: The card
 - `/sign-in`: Sign in
 - `/sign-up`: Sign up
 - `/app`: Portfolio
 - `/app/stocks`: Stocks
 - `/app/stocks/HRWG`: A stock
+- `/app/watchlists`: Watchlists
 - `/app/activity`: Activity
 - `/app/card`: Card
+- `/app/plan`: Plan
 - `/app/account/security`: Security
 
 ## Where things are
@@ -37,6 +40,7 @@ npm run dev
 - `src/blocks/auth-kit/`: Accounts on React Router 8: sign-up, passwords, passkeys, emailed links, SSO, two-factor, resets, recovery and error pages, on an MSW mock API.
 - `src/blocks/chart-panel/`: A chart from bestax-charts in a section box, with a headline figure over it, and the sparkline a tile draws under its figure.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
+- `src/blocks/faq/`: Questions in Collapses that keep one open at a time, beside a head and a box for whatever the list leaves out.
 - `src/blocks/file-save/`: Hands the visitor a file the app made, such as an export, a calendar file or a set of recovery codes, through a link in the page.
 - `src/blocks/fintech-kit/`: What a money demo's pages share: the notices that say no money is real, a brand mark, money written out, a row for a payment, and a store for its made-up data.
 - `src/blocks/hero/`: Two heroes: words beside a scene, stacked on a phone, or a dark one with a scene behind its words and the navbar in its head.
@@ -45,6 +49,7 @@ npm run dev
 - `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
 - `src/blocks/order-ticket/`: A ticket that places an order: buy or sell, an order type, an amount with quick values and a slider, what it comes to, and a notice that no money moves.
 - `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/pricing/`: Plans side by side with the popular one on primary, priced by the month with a monthly or yearly switch or by any other unit, and a table comparing every plan.
 - `src/blocks/scroll-memory/`: Back and Forward return to where each page was left, and a link to a section goes to it each time it's followed.
 - `src/blocks/section-box/`: The box a dashboard's panels sit in: an icon, a title, a short note and controls in a heading, over padded or flush content.
 - `src/blocks/site-footer/`: A site's footer: the brand and a line, columns of links and contact details, the copyright and the color scheme switch.

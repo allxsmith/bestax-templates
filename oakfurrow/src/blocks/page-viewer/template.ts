@@ -23,6 +23,10 @@ export const template: TemplateInfo = {
       "title": "Funds"
     },
     {
+      "path": "/pricing",
+      "title": "Pricing"
+    },
+    {
       "path": "/card",
       "title": "The card"
     },
@@ -47,12 +51,20 @@ export const template: TemplateInfo = {
       "title": "A stock"
     },
     {
+      "path": "/app/watchlists",
+      "title": "Watchlists"
+    },
+    {
       "path": "/app/activity",
       "title": "Activity"
     },
     {
       "path": "/app/card",
       "title": "Card"
+    },
+    {
+      "path": "/app/plan",
+      "title": "Plan"
     },
     {
       "path": "/app/account/security",

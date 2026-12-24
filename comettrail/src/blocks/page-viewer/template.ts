@@ -23,6 +23,18 @@ export const template: TemplateInfo = {
       "title": "Fees"
     },
     {
+      "path": "/card",
+      "title": "The card"
+    },
+    {
+      "path": "/card/compare",
+      "title": "Compare the cards"
+    },
+    {
+      "path": "/card/apply",
+      "title": "Apply for a card"
+    },
+    {
       "path": "/security",
       "title": "Security"
     },

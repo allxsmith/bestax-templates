@@ -20,6 +20,9 @@ npm run dev
 - `/`: Home
 - `/coins/BMTH`: A coin
 - `/fees`: Fees
+- `/card`: The card
+- `/card/compare`: Compare the cards
+- `/card/apply`: Apply for a card
 - `/security`: Security
 - `/help`: Help center
 - `/help/market-and-limit-orders`: A help page
@@ -43,6 +46,7 @@ npm run dev
 - `src/blocks/app-shell/`: An admin's frame on AppFrame: a header with search, the bell and the account, and a nav column that folds to a rail.
 - `src/blocks/auth-kit/`: Accounts on React Router 8: sign-up, passwords, passkeys, emailed links, SSO, two-factor, resets, recovery and error pages, on an MSW mock API.
 - `src/blocks/call-to-action/`: A rounded band on primary with a heading, a line and the actions beside it, or centered over a form.
+- `src/blocks/card-dialogs/`: Two dialogs for looking after a card: spending limits with kinds of shop to turn down, and a replacement for one that's lost, stolen or damaged.
 - `src/blocks/chart-panel/`: A chart from bestax-charts in a section box, with a headline figure over it, and the sparkline a tile draws under its figure.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
 - `src/blocks/doc-parts/`: What a page of docs or help is made of: callouts, code in several languages, linked headings, tables, page feedback, and the links around it.
@@ -65,6 +69,7 @@ npm run dev
 - `src/blocks/site-footer/`: A site's footer: the brand and a line, columns of links and contact details, the copyright and the color scheme switch.
 - `src/blocks/site-navbar/`: A marketing site's navbar: the brand, the pages as router links with the current one marked, and actions, folding into a burger menu.
 - `src/blocks/site-search/`: A search over a site's own pages: a button with its shortcut, a dialog of grouped results with the match marked, and the search for a results page.
+- `src/blocks/step-form/`: A form in steps: one step's fields at a time, a summary of what's wrong, an optional review of every answer, and a draft kept in the browser.
 - `src/blocks/steps/`: How something works, in order: numbered cards in a row, each with a heading, a line and room for a small picture, stacked on a phone.
 - `src/scenes/card-art/`: The face of an invented payment card: a chip, a contactless mark, its issuer's name, a sparkle mark of its own and the words that say it is a demo.
 - `src/scenes/comet-coin/`: A glowing coin with a ring round it like a planet, trailing a long tail of sparks across a sky hung with curtains of light.
@@ -190,6 +195,34 @@ says how to move to a real backend.
   `mockHandlers`.
 - Test a passkey flow with a virtual authenticator (Chrome DevTools, WebAuthn panel), never a
   real one.
+
+## Card dialogs
+
+In `src/blocks/card-dialogs/`.
+
+### Looking after a card: card-dialogs
+
+`src/blocks/card-dialogs/` holds the two dialogs a page opens for a card: `LimitsDialog`, what it
+may spend, and `ReplaceDialog`, a new card for one that's lost, stolen or damaged.
+
+- The page renders a dialog while it's open, and takes it away in `onClose` and `onSaved`. Both
+  need a React Router data router, since a save loads the page's figures again before `onSaved`
+  runs. A new card's last four digits come to the page that way, from its own API.
+- The API calls stay in the template: `onSave(limits)` and `onReplace({ reason, speed })` return
+  its promise, and an `Error` it rejects with is what the dialog says went wrong.
+- `LimitsDialog` asks for cash a day only when the saved `limits` have `cashDay`, and for kinds of
+  shop to turn down only when `kinds` has any. `most` is the highest a month or a purchase may go,
+  and `monthly`, `perPurchase` and `cashDay` give a field its own label, hint and range. A field with its own `min` takes any whole dollar
+  unless you give its `step` too.
+- Give `overMonthly` the words for a purchase limit that's over the month's, to say it under the
+  field and hold the save. The API checks it either way.
+- `ReplaceDialog` comes with a bank's three reasons and two speeds. Give `reasons` or `speeds` to
+  change them, each with at least one. With one speed it doesn't ask how fast. `newNumber` says
+  the old number stops, which shows the warning and `moves`, the line on what else follows.
+- Every line has a bank's words to start with. The row that says a card is on its way is the
+  page's own.
+- Both render outside the page, at the end of the document, so put the project's colors on a
+  `Theme` with `isRoot`, or the dialogs miss them.
 
 ## Chart panel
 
@@ -609,3 +642,39 @@ In `src/blocks/site-search/`.
 - A search can be a question. It leaves out the small words in `SMALL_WORDS` in `search.ts`, which
   are English, and where no entry has every other word, those with the most come first.
 - `site-search.css` sets the highlighted result to primary and draws the match's mark.
+
+## Step form
+
+In `src/blocks/step-form/`.
+
+### A form in steps: step-form
+
+`src/blocks/step-form/` holds `StepForm`: a row of steps, one step's fields at a time with Back and
+Continue, and the answers handed back in `onSubmit`. It brings no section or container, so it drops
+into any page.
+
+- A step is an `id`, a `label` for the row of steps, a `title`, and `render`, which draws its
+  fields from the step it's handed: `answers` holds every answer so far, earlier steps' included,
+  `set(name, value)` changes one, and `field(name)` gives a bestax control its `id` and its
+  problem. Spread it on the control itself (`<Input label="First name" {...field('firstName')} />`),
+  never on a `Field` around it, and give a control that takes no message `field(name).id` as its
+  `id`, so the summary's links reach it.
+- `validate` returns a problem per answer, in words that say what to do ("Enter your first name"):
+  the summary lists those words as links, and nothing else names the field.
+- `onNext` runs when a valid step is left, for a step that asks a server. What it returns joins the
+  answers. Changing an earlier answer sends the visitor back through that step's button, so its
+  answer is never stale.
+- `actions: false` is for a step that draws its own way on with `next()` and `back()`. `when`
+  leaves a step out, and `next` and `nextIcon` word its button.
+- `review` ends the form in a list of each step's `summary`, with a Change button back to it, and
+  `acknowledgement` there is a box the visitor has to tick.
+- `draft` keeps a half-filled form: `session` for this tab, `local` until it's sent. Name answers
+  that must never be kept, such as a signature, in its `omit`, with any JSON can't hold, such as a
+  file. A draft comes back at the step it was left on, or at the first step that has to be gone
+  through again: one missing an answer, or one with `onNext`, whose answer may have changed.
+  Sending clears it, and `clearDraft` does for a page that resets its data.
+- `onSubmit` may be async. What it resolves to goes to `sent`, which draws what replaces the form,
+  and what it throws is shown above the fields with the visitor's answers kept.
+- For a page that puts the row of steps somewhere else, such as a band under its navbar, call
+  `useStepForm` and place `StepFormSteps` and `StepFormBody` yourself. `step` and `onStepChange`
+  let a router keep the current step in the address.

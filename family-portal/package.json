@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@allxsmith/bestax-bulma": "^5.90.0",
+    "@allxsmith/bestax-bulma": "^5.95.0",
     "@allxsmith/bestax-charts": "^1.8.0",
     "@fontsource-variable/lexend": "^5.3.1",
     "@fortawesome/fontawesome-free": "^7.2.0",

@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@allxsmith/bestax-ai": "^1.6.0",
-    "@allxsmith/bestax-bulma": "^5.88.0",
+    "@allxsmith/bestax-bulma": "^5.94.0",
     "@allxsmith/bestax-charts": "^1.8.0",
     "@fortawesome/fontawesome-free": "^7.2.0",
     "@mswjs/interceptors": "^0.45.15",

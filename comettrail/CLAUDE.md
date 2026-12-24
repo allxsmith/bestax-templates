@@ -20,6 +20,10 @@ npm run dev
 - `/`: Home
 - `/coins/BMTH`: A coin
 - `/fees`: Fees
+- `/security`: Security
+- `/help`: Help center
+- `/help/market-and-limit-orders`: A help page
+- `/legal/card`: Card terms
 - `/sign-in`: Sign in
 - `/sign-up`: Sign up
 - `/app`: Dashboard
@@ -27,7 +31,7 @@ npm run dev
 - `/app/trade/BMTH`: Trade
 - `/app/orders`: Orders
 - `/app/card`: Card
-- `/app/account/security`: Security
+- `/app/account/security`: Account security
 
 ## Where things are
 
@@ -37,7 +41,9 @@ npm run dev
 - `src/blocks/call-to-action/`: A rounded band on primary with a heading, a line and the actions beside it, or centered over a form.
 - `src/blocks/chart-panel/`: A chart from bestax-charts in a section box, with a headline figure over it, and the sparkline a tile draws under its figure.
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
+- `src/blocks/doc-parts/`: What a page of docs or help is made of: callouts, code in several languages, linked headings, tables, page feedback, and the links around it.
 - `src/blocks/faq/`: Questions in Collapses that keep one open at a time, beside a head and a box for whatever the list leaves out.
+- `src/blocks/feature-grid/`: Cards of features or services, each an icon on a soft tile, a heading, a line and an optional footer, three across.
 - `src/blocks/file-save/`: Hands the visitor a file the app made, such as an export, a calendar file or a set of recovery codes, through a link in the page.
 - `src/blocks/fintech-kit/`: What a money demo's pages share: the notices that say no money is real, a brand mark, money written out, a row for a payment, and a store for its made-up data.
 - `src/blocks/hero/`: Two heroes: words beside a scene, stacked on a phone, or a dark one with a scene behind its words and the navbar in its head.
@@ -53,6 +59,8 @@ npm run dev
 - `src/blocks/section-box/`: The box a dashboard's panels sit in: an icon, a title, a short note and controls in a heading, over padded or flush content.
 - `src/blocks/site-footer/`: A site's footer: the brand and a line, columns of links and contact details, the copyright and the color scheme switch.
 - `src/blocks/site-navbar/`: A marketing site's navbar: the brand, the pages as router links with the current one marked, and actions, folding into a burger menu.
+- `src/blocks/site-search/`: A search over a site's own pages: a button with its shortcut, a dialog of grouped results with the match marked, and the search for a results page.
+- `src/blocks/steps/`: How something works, in order: numbered cards in a row, each with a heading, a line and room for a small picture, stacked on a phone.
 - `src/scenes/card-art/`: The face of an invented payment card: a chip, a contactless mark, its issuer's name, a sparkle mark of its own and the words that say it is a demo.
 - `src/scenes/comet-coin/`: A glowing coin with a ring round it like a planet, trailing a long tail of sparks across a sky hung with curtains of light.
 - `src/scenes/key-shield/`: A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.
@@ -243,6 +251,31 @@ keeps every control and every open tab in step.
     })();
   </script>
   ```
+
+## Doc parts
+
+In `src/blocks/doc-parts/`.
+
+### A page of docs: doc-parts
+
+`src/blocks/doc-parts/` holds the parts a page of docs, help or release notes is made of. Each is on
+its own, and a page takes the ones it needs.
+
+- `Callout` is something to know before going on: `kind` is `note`, `tip`, `warning` or `danger`,
+  and `title` replaces the kind's own word.
+- `CodeTabs` is one piece of code in each language it comes in, over bestax's `CodeBlock`. The
+  language a reader picks is kept and used by every `CodeTabs` on the site. Set the highlighter
+  once, on `ConfigProvider`.
+- `DocHeading` is an `h2`, or an `h3` with `level={3}`, with an `id` and a link to itself. Pass the
+  same ids to `OnThisPage`, which lists them beside the page and marks the one being read.
+- `DocTable` is a small table in a panel, and `FieldList` a function's parameters or an object's
+  fields, each with its type.
+- `Feedback` asks whether the page helped, and what was missing when it didn't. It sends nothing:
+  `onAnswer` gets the answer. Give it the page's address as its `key`.
+- `PageNav` is the previous and next pages. `previousLabel` and `nextLabel` word it for a
+  changelog.
+- `doc-parts.css` holds what no component sets: the hairline panel (`doc-panel`), the heading's
+  link, and the sticky column.
 
 ## File save
 
@@ -531,3 +564,27 @@ heading (an `icon`, a `title`, a one-line `note` and `actions` at the end) over 
   and pads its own first and last columns.
 - Every other `Box` prop and helper passes through, so a tinted box is `bgColor` with
   `backgroundColorShade="soft"` and `hasShadow={false}`.
+
+## Site search
+
+In `src/blocks/site-search/`.
+
+### Searching the site: site-search
+
+`src/blocks/site-search/` holds `SiteSearch`, a search over the site's own pages in a dialog, the
+`SearchButton` that opens it, and the search itself.
+
+- Wrap the site in `SiteSearch` once, inside the router, with its `entries`: each has `to`, `title`
+  and `group`, and may have a `text` line, the page's `body`, `keywords` it is found by, an `icon`
+  and a `hint`. An address may end in a heading's `#id`.
+- ⌘K and Ctrl K open it from anywhere but a field. `useSiteSearch().open('retries')` opens it with
+  a search in place, for a link such as "Popular".
+- `suggested` lists the addresses it shows before anything is typed. `tries` are the searches it
+  offers when nothing matches, and `help` goes under them.
+- `SearchButton` is drawn as a field, with `size="medium"` for a page's main search, and `compact`
+  is an icon for a phone.
+- For a page of results, call `searchEntries(entries, query)` and mark each line with
+  `<Marked text={...} query={...} />`. To use a search service, replace `searchEntries`.
+- A search can be a question. It leaves out the small words in `SMALL_WORDS` in `search.ts`, which
+  are English, and where no entry has every other word, those with the most come first.
+- `site-search.css` sets the highlighted result to primary and draws the match's mark.

@@ -23,6 +23,22 @@ export const template: TemplateInfo = {
       "title": "Fees"
     },
     {
+      "path": "/security",
+      "title": "Security"
+    },
+    {
+      "path": "/help",
+      "title": "Help center"
+    },
+    {
+      "path": "/help/market-and-limit-orders",
+      "title": "A help page"
+    },
+    {
+      "path": "/legal/card",
+      "title": "Card terms"
+    },
+    {
       "path": "/sign-in",
       "title": "Sign in"
     },
@@ -52,7 +68,7 @@ export const template: TemplateInfo = {
     },
     {
       "path": "/app/account/security",
-      "title": "Security"
+      "title": "Account security"
     }
   ],
   "demo": true,

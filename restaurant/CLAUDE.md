@@ -38,6 +38,7 @@ npm run dev
 - `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
 - `src/blocks/menu/`: A restaurant's menus in Tabs: when each is served, its dishes in sections with prices and dietary marks, and filters that keep the dishes a diet allows.
 - `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/pale-tones/`: A tag and a notice in a color's pale tint that turn to a dark tint on a dark page, where isLight alone stays pale.
 - `src/blocks/pricing/`: Plans side by side with the popular one on primary, priced by the month with a monthly or yearly switch or by any other unit, and a table comparing every plan.
 - `src/blocks/reservation-form/`: A table reservation: the party, a day and an open time, where to sit and the occasion, then the guest's details, beside a summary that fills in.
 - `src/blocks/scroll-memory/`: Back and Forward return to where each page was left, and a link to a section goes to it each time it's followed.
@@ -216,6 +217,22 @@ bestax template gallery, not part of the app's design.
   when a mock answers there, so a real backend needs none of those paths. A mock with
   messages and no accounts, whose `/api/demo/accounts` answers an empty list, gets the inbox
   alone.
+
+## Pale tones
+
+In `src/blocks/pale-tones/`.
+
+### Pale tags and notices: pale-tones
+
+`src/blocks/pale-tones/` holds `PaleTag` and `PaleNotice`, bestax's `Tag` and `Notification` in a
+color's pale tint. On a light page they look as `isLight` does. On a dark page `isLight` stays
+pale, and these turn to a dark tint of the same color with light text.
+
+- Use them in place of `<Tag isLight>` and `<Notification isLight>`. They take the same props,
+  without `isLight`.
+- `color` is `primary`, `link`, `info`, `success`, `warning` or `danger`. Without one they are
+  Bulma's light grey.
+- For a solid color, use `Tag` or `Notification` itself. A `Message` turns dark on its own.
 
 ## Reservation form
 

@@ -31,6 +31,10 @@ export const template: TemplateInfo = {
       "title": "The card"
     },
     {
+      "path": "/apply",
+      "title": "Open an account"
+    },
+    {
       "path": "/sign-in",
       "title": "Sign in"
     },

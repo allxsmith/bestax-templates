@@ -15,6 +15,14 @@ export const template: TemplateInfo = {
       "title": "Home"
     },
     {
+      "path": "/coins/BMTH",
+      "title": "A coin"
+    },
+    {
+      "path": "/fees",
+      "title": "Fees"
+    },
+    {
       "path": "/sign-in",
       "title": "Sign in"
     },

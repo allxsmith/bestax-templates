@@ -29,6 +29,8 @@ npm run dev
 - `/app/stocks/HRWG`: A stock
 - `/app/watchlists`: Watchlists
 - `/app/activity`: Activity
+- `/app/transfers`: Transfers
+- `/app/tax`: Tax documents
 - `/app/card`: Card
 - `/app/plan`: Plan
 - `/app/account/security`: Security

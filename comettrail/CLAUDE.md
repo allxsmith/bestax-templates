@@ -57,6 +57,7 @@ npm run dev
 - `src/blocks/hero/`: Two heroes: words beside a scene, stacked on a phone, or a dark one with a scene behind its words and the navbar in its head.
 - `src/blocks/kpi-tile/`: One key figure in a box: its label, the figure, its change and a note, an icon or a Live tag, and room for a sparkline.
 - `src/blocks/live-data/`: Seeded numbers that tick on a timer, so a dashboard looks live in a demo, with the switch that pauses them.
+- `src/blocks/lost-focus/`: Gives the keyboard's focus a place to go when a change takes away the button that had it, and leaves it alone when the visitor has moved on.
 - `src/blocks/market-data/`: An invented market from seeds: prices that tick with the live clock, the candles behind them, and an order book round the last price.
 - `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
 - `src/blocks/order-book/`: An order book: asks over bids with the last price and the spread between them, each level's depth drawn as a bar behind its row.
@@ -430,6 +431,22 @@ first render is the same on every load, and a clock moves it on every few second
   sees the same page twice.
 - With a real backend, drop the provider's ticks and load fresh figures instead: the components
   that read `useLive()` keep working with the clock paused.
+
+## Lost focus
+
+In `src/blocks/lost-focus/`.
+
+`focusIfLost(place)` moves the keyboard's focus to `place`, an element, when a change took away the
+button that had it. It does nothing when the visitor is in a field, on a button or in a dialog.
+
+- Call it once the page has changed, as from an effect that follows the new data, for a row that was
+  removed, a dialog that closed or a view that took another's place.
+- Use it in place of `document.activeElement === document.body`. Safari doesn't focus a button that
+  is clicked. The focus goes to an element around it that only code can focus, such as `AppFrame`'s
+  main, and that check then never holds.
+- For the same reason `document.activeElement` isn't the button that was just clicked. To go back to
+  it later, keep the click's `event.currentTarget`.
+- `place` needs a `tabIndex={-1}` when it's no control, as a heading or a list isn't.
 
 ## Market data
 

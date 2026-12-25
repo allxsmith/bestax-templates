@@ -44,6 +44,7 @@ npm run dev
 - `src/blocks/hero/`: Two heroes: words beside a scene, stacked on a phone, or a dark one with a scene behind its words and the navbar in its head.
 - `src/blocks/inquiry-form/`: The ends of a form that asks a business something: a summary of what to fix that links to each field, and a sent card with what happens next.
 - `src/blocks/logo-row/`: Customers' names as wordmarks beside icons, under a line saying who they are, six across on a wide screen.
+- `src/blocks/lost-focus/`: Gives the keyboard's focus a place to go when a change takes away the button that had it, and leaves it alone when the visitor has moved on.
 - `src/blocks/marketing-kit/`: What the marketing blocks are built with: a page band, the head each section opens with, its eyebrow tag and the icon tile.
 - `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
 - `src/blocks/results-bar/`: The line over a list of results with its count, a sort, a view switch and actions, and the empty state and pager that go under it.
@@ -270,6 +271,22 @@ an application, a tour request or a valuation. The fields between them are the p
   takes the card away with its focus, so move focus to the form's first field.
 - Nothing here sends anything. A template's form is a demo until its `onSubmit` posts to a
   server of your own.
+
+## Lost focus
+
+In `src/blocks/lost-focus/`.
+
+`focusIfLost(place)` moves the keyboard's focus to `place`, an element, when a change took away the
+button that had it. It does nothing when the visitor is in a field, on a button or in a dialog.
+
+- Call it once the page has changed, as from an effect that follows the new data, for a row that was
+  removed, a dialog that closed or a view that took another's place.
+- Use it in place of `document.activeElement === document.body`. Safari doesn't focus a button that
+  is clicked. The focus goes to an element around it that only code can focus, such as `AppFrame`'s
+  main, and that check then never holds.
+- For the same reason `document.activeElement` isn't the button that was just clicked. To go back to
+  it later, keep the click's `event.currentTarget`.
+- `place` needs a `tabIndex={-1}` when it's no control, as a heading or a list isn't.
 
 ## Page viewer
 

@@ -43,6 +43,7 @@ npm run dev
 - `src/blocks/event-list/`: Events by date as rows, cards or short lines, each with a date tile, a tag, the spots left and a sign-up, and the dialog the sign-up opens.
 - `src/blocks/file-save/`: Hands the visitor a file the app made, such as an export, a calendar file or a set of recovery codes, through a link in the page.
 - `src/blocks/kpi-tile/`: One key figure in a box: its label, the figure, its change and a note, an icon or a Live tag, and room for a sparkline.
+- `src/blocks/lost-focus/`: Gives the keyboard's focus a place to go when a change takes away the button that had it, and leaves it alone when the visitor has moved on.
 - `src/blocks/month-calendar/`: A month of events to read: a grid of days with a bar across the ones an event runs, chips that filter by kind, and dots over a list on a phone.
 - `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
 - `src/blocks/pale-tones/`: A tag and a notice in a color's pale tint that turn to a dark tint on a dark page, where isLight alone stays pale.
@@ -386,6 +387,22 @@ the sign's color, a `description` such as "vs November", and an `icon` on a tint
   with `size="small"`. There the icon steps aside and the Live tag takes a line of its own under
   the figure, so the label keeps to one line. Keep a note to a few words, or it wraps beside a
   neighbor that doesn't.
+
+## Lost focus
+
+In `src/blocks/lost-focus/`.
+
+`focusIfLost(place)` moves the keyboard's focus to `place`, an element, when a change took away the
+button that had it. It does nothing when the visitor is in a field, on a button or in a dialog.
+
+- Call it once the page has changed, as from an effect that follows the new data, for a row that was
+  removed, a dialog that closed or a view that took another's place.
+- Use it in place of `document.activeElement === document.body`. Safari doesn't focus a button that
+  is clicked. The focus goes to an element around it that only code can focus, such as `AppFrame`'s
+  main, and that check then never holds.
+- For the same reason `document.activeElement` isn't the button that was just clicked. To go back to
+  it later, keep the click's `event.currentTarget`.
+- `place` needs a `tabIndex={-1}` when it's no control, as a heading or a list isn't.
 
 ## Month calendar
 

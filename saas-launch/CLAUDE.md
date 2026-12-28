@@ -43,6 +43,12 @@ npm run dev
 - `public/`: its images, each drawn for it, and how in `image-provenance.json`.
 - `design/`: the SVG sources its PNG images are rendered from. Change a source, then render its PNG again at the width and height its root `<svg>` declares, times the `exportOf.scale` its PNG's entry in `image-provenance.json` gives.
 
+To put the app in a folder of a site, `example.com/portal/`, build it with
+`npm run build -- --base=/portal/`, or set `base` in `vite.config.ts`. The code
+takes the folder from `import.meta.env.BASE_URL`, so write a path without it for
+the router (`Link`, `redirect`, `navigate`), and with it, through `useHref`,
+wherever the browser opens an address by itself.
+
 ## Working with bestax
 
 Reach for a bestax component before a raw Bulma class: each one renders

@@ -31,6 +31,12 @@ npm run dev
 - `src/scenes/wedding-spots/`: A wedding plan on a clipboard, its list ticked and sealed with a heart, with a pen and two rings beside it, on a soft glow among sparkles. Its `kind` prop picks the picture: `plan` (the default), `gown`, `album`, `toast`, `cake`, `rings`, `bouquet`, `mailbox`.
 - `public/`: its images, each drawn for it, and how in `image-provenance.json`.
 
+To put the app in a folder of a site, `example.com/portal/`, build it with
+`npm run build -- --base=/portal/`, or set `base` in `vite.config.ts`. The code
+takes the folder from `import.meta.env.BASE_URL`, so write a path without it for
+the router (`Link`, `redirect`, `navigate`), and with it, through `useHref`,
+wherever the browser opens an address by itself.
+
 ## Working with bestax
 
 Reach for a bestax component before a raw Bulma class: each one renders

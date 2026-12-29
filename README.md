@@ -430,6 +430,14 @@ A shared team inbox for an invented canoe outfitter: conversations with team not
 - By bestax
 - License: MIT in [LICENSE](tallypost/LICENSE)
 
+### Team chat
+
+A team's chat as a web app: channels, direct messages, replies and a call you can read as it's said, with a scripted team that answers, behind a sign-in.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/humbrook?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](humbrook/LICENSE)
+
 ### Thistlebrook
 
 An invented bank: a public site with rates and a branch finder, a card application, and an app with transfers, bill pay, card controls, rewards and autopay.

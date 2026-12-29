@@ -1,0 +1,45 @@
+{
+  "template": "humbrook",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "c9644268c073a788926404bead7d8327552f843e28ac2f1d643553445febcbe8",
+      "origin": "original",
+      "made": "2026-12-28",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Written by hand as SVG: two round-ended strokes on a rounded tile. No logo, photograph, stock image or other image was used as an input or as a tracing reference.",
+      "depicts": "Humbrook's mark: a small letter h whose arch runs on into a ripple, on a rounded tile.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/key-shield/index.tsx",
+      "sha256": "53f5eaec56182581138a5f64069c65cbda2e410784ee84134ae38d63648ea830",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/key-shield/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/team-face/index.tsx",
+      "sha256": "4d7d88ad84bbf1d3069cccb248a0c0a60800e795fe76b6a94025e792167ec01a",
+      "origin": "original",
+      "made": "2026-12-28",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/team-face/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. goggles: A person with short hair and goggles pushed up on their forehead. curls: A person with short curly hair. headphones: A person with long hair and headphones. beanie: A person in a knitted hat with a bobble. bob: A person with chin-length hair. headscarf: A person in a headscarf. buns: A person with two buns and a headband. cap: A person with a ponytail and a cap.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/team-room/index.tsx",
+      "sha256": "4f0a108b560a6fbbfc6403a2b1fb931daf826dd2943bbf72d0ddcf05d2b4a1fd",
+      "origin": "original",
+      "made": "2026-12-28",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/team-room/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. workbench: A person in goggles and an apron at a workbench, with a wheel, a bike frame and hand tools on the pegboard behind them. kitchen: A person with curly hair and a cardigan at a kitchen table, with a window, a kettle and shelves of jars and mugs behind them. train: A person in headphones and a scarf in a train seat, with hills outside the wide window behind them. shed: A person in a knitted hat in a garden shed, with a string of lights, a small window, potted plants and hand tools behind them. studio: A person with chin-length hair at a studio desk, with a pinboard of sketches, a desk lamp and paint jars behind them. meeting: A person in a headscarf and a blazer at a meeting table, with a chart on a whiteboard, a clock and a tall plant behind them.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

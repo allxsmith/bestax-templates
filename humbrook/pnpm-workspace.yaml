@@ -1,0 +1,3 @@
+# The overrides in package.json, for pnpm, which reads them from here.
+overrides:
+  '@levischuck/tiny-cbor': '0.4.2'

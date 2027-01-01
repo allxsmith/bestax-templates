@@ -78,6 +78,14 @@ Halfleaf, an invented book club: this month's read, the meeting schedule, past p
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](book-club/LICENSE)
 
+### Building energy
+
+A building's solar roof, battery and grid power: tonight's plan, every half hour of the day, where the power went, what it cost, and a page per circuit.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/daylarder?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](daylarder/LICENSE)
+
 ### Business KPIs
 
 A live dashboard for a shop: orders and revenue against the same time yesterday, where checkouts stop, what's selling and what's about to run out.
@@ -86,6 +94,14 @@ A live dashboard for a shop: orders and revenue against the same time yesterday,
 - By bestax
 - License: MIT in [LICENSE](business-kpis/LICENSE)
 
+### Campaign spending
+
+What each marketing campaign of a cabin rental company cost and brought in, week by week, and where to put the budget that's left, with a page per campaign.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/pennantry?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](pennantry/LICENSE)
+
 ### Changelog
 
 A product's changelog: releases on a timeline with filters, a page of notes for each, a roadmap people vote on, and updates by email or feed.
@@ -93,6 +109,14 @@ A product's changelog: releases on a timeline with filters, a page of notes for 
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/changelog?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](changelog/LICENSE)
+
+### Clinic day
+
+A clinic's day on one page: who runs behind, who sits in the waiting room, how the rooms are used, and whom to ask to come later, with an undo.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/fennelgate?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](fennelgate/LICENSE)
 
 ### Clovermead Cornhole
 

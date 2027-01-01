@@ -150,6 +150,14 @@ A dashboard for one database: queries by kind, connections, replica lag, the slo
 - By bestax
 - License: MIT in [LICENSE](database/LICENSE)
 
+### Delivery vans
+
+How late each of a depot's vans runs through the day, which stops may miss their promised hour, and a move that saves some, with an undo.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/wainmoor?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](wainmoor/LICENSE)
+
 ### Dental Clinic
 
 A family dental practice's site, with its services and prices, its team and hours, and a booking form with a calendar and open times.

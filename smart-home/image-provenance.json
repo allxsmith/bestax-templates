@@ -1,0 +1,35 @@
+{
+  "template": "smart-home",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "926c01d2c0a2854ba3a3e10993ec29ae0c2f6cf9e4cf8a809572e35b76b855b9",
+      "origin": "original",
+      "made": "2027-01-01",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square, a house and a bird's outline, written as code. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Candlewren's mark: a wren in a lit window, shaped like a house.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/cutaway-house/index.tsx",
+      "sha256": "43af7d689c12ce405fb563236a32a69097a472307560cff5790aa8ca8e03da61",
+      "origin": "original",
+      "made": "2027-01-02",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/cutaway-house/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A house with its front wall off, among trees and low hills: a study in the attic, three rooms upstairs, three below and a garage beside them.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/home-cameras/index.tsx",
+      "sha256": "6bd90037b9f0363ae2bf8fdc08d931908a533937d1f4f92e392e7d75c1cb9d00",
+      "origin": "original",
+      "made": "2027-01-02",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/home-cameras/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. porch: A porch camera's picture: the front step with its mat and a potted plant, and a path that runs to a gap in a picket fence between two trees. drive: A drive camera's picture: a garage at the end of a wide drive, with a tree at either side. garden: A garden camera's picture: a round table with two chairs on the lawn, and lights strung over it from a tree to a shed.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

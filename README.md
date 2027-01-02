@@ -102,6 +102,14 @@ What each marketing campaign of a cabin rental company cost and brought in, week
 - By bestax
 - License: MIT in [LICENSE](pennantry/LICENSE)
 
+### Candlewren
+
+A smart home on a drawing of the house: its lamps, heat, doors and cameras, routines tried before they run, a day to rewind, and a board of widgets to arrange.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/smart-home?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](smart-home/LICENSE)
+
 ### Changelog
 
 A product's changelog: releases on a timeline with filters, a page of notes for each, a roadmap people vote on, and updates by email or feed.
@@ -142,6 +150,14 @@ A full-screen launch page over a building going up, with round social buttons an
 - Ported from [aldi/bulma-coming-soon-template](https://github.com/aldi/bulma-coming-soon-template) by [aldi](https://github.com/aldi), at commit `7a9d786`
 - License: MIT, the upstream's, in [LICENSE](coming-soon/LICENSE)
 
+### Company portal
+
+A company's own site for the people who work there: a live floor to find a person, a desk or a room, with a handbook, requests, time off, pay and news.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/company-portal?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](company-portal/LICENSE)
+
 ### Conference
 
 A web conference's site, with a schedule by room that folds to a list on a phone, speakers, tickets with a demo checkout, and a call for proposals.
@@ -157,6 +173,14 @@ The CRM of an invented consulting firm: a pipeline board, deals, contacts with a
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/crm?file=src/App.tsx)
 - By bestax
 - License: MIT in [LICENSE](crm/LICENSE)
+
+### Crypto wallet
+
+A wallet and its browser extension from one build: who can take your coins without asking, and a slip that says what will happen before you press.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/crypto-wallet?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](crypto-wallet/LICENSE)
 
 ### CV
 
@@ -222,6 +246,14 @@ A service's status page with incidents and history, and its pages for 404, 403, 
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](error-pages/LICENSE)
 
+### Ethereum test faucet
+
+A faucet for test ETH: three valves open along a pipe as you sign in, pass a human check and give an address, each part behind one interface.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/eth-faucet?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](eth-faucet/LICENSE)
+
 ### Event Participation
 
 An invitation where guests pick the talks they will attend from a program on a frosted gold panel, with a light and dark toggle.
@@ -237,6 +269,14 @@ An elementary school's portal for families: two children's day, timetable, homew
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/family-portal?file=src/App.tsx)
 - By bestax
 - License: MIT in [LICENSE](family-portal/LICENSE)
+
+### Financial planner
+
+A planner that plays a plan a thousand times and draws the runs as hills, with goals, what-ifs, a budget and debts.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/hedgestile?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](hedgestile/LICENSE)
 
 ### Frostmere Valley
 
@@ -366,6 +406,14 @@ A course's site and its student area, with video lessons and notes, practice mar
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](online-course/LICENSE)
 
+### Password manager
+
+A vault where every password is cut as a key, with a checkup board, a password maker, sharing and a lock screen.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/brasspeg?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](brasspeg/LICENSE)
+
 ### Photographer
 
 A photographer's site: a wall of pictures that open large, a page for each series, prints in three sizes, workshops with places to book, and a contact form.
@@ -472,11 +520,19 @@ A shared team inbox for an invented canoe outfitter: conversations with team not
 
 ### Team chat
 
-A team's chat as a web app: channels, direct messages, replies and a call you can read as it's said, with a scripted team that answers, behind a sign-in.
+A team's chat as a web app: channels, direct messages, and calls you can read, with a record of what they decided, and a scripted team that answers.
 
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/humbrook?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](humbrook/LICENSE)
+
+### Thawmark
+
+A thermostat's app: a target with up and down, holds, a weekly schedule, each room, what the heat costs and why, and the house's week drawn on a roll of paper.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/thermostat?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](thermostat/LICENSE)
 
 ### Thistlebrook
 

@@ -36,7 +36,7 @@ npm run dev
 - `src/blocks/error-page/`: A whole page for an error or a pause: a scene in a panel beside a tag, a heading and a line, with a page's own help and its ways out.
 - `src/blocks/file-save/`: Hands the visitor a file the app made, such as an export, a calendar file or a set of recovery codes, through a link in the page.
 - `src/blocks/hero/`: Two heroes: words beside a scene, stacked on a phone, or a dark one with a scene behind its words and the navbar in its head.
-- `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/page-viewer/`: A tab on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
 - `src/blocks/scroll-memory/`: Back and Forward return to where each page was left, and a link to a section goes to it each time it's followed.
 - `src/blocks/section-box/`: The box a dashboard's panels sit in: an icon, a title, a short note and controls in a heading, over padded or flush content.
 - `src/blocks/site-navbar/`: A marketing site's navbar: the brand, the pages as router links with the current one marked, and actions, folding into a burger menu.
@@ -202,8 +202,8 @@ file or a set of recovery codes: `data`, text or a `Blob`, as a file named `name
 
 In `src/blocks/page-viewer/`.
 
-The button on the right edge of every page, a slim tab on a phone. It opens a panel listing every page, with a
-search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
+The slim tab on the right edge of every page. It opens a panel listing every page, with a search
+box, the demo accounts and the messages the app would have sent. It is a demo tool from the
 bestax template gallery, not part of the app's design.
 
 - `src/main.tsx` starts it with one line, once the app has started:
@@ -231,7 +231,7 @@ bestax template gallery, not part of the app's design.
   and the viewer says so in the browser's console, naming the route: add a page at a real
   address of it to fix that.
 - "Built with bestax", at the foot of the panel, links to the template's page on bestax.io and to
-  bestax's repository. The gallery's live demos show it under the button too, as a slim tab. A copy
+  bestax's repository. The gallery's live demos show it under the tab too, as a tab of its own. A copy
   of the project never does, wherever you deploy it (`onLiveDemo` in `src/credit.ts`).
 - `template.ts` beside it is written from the template when the project is made: its name, its page
   on bestax.io, where its source opens in StackBlitz, its color schemes, its pages (the list for a template without a

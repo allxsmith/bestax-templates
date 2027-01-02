@@ -42,7 +42,7 @@ npm run dev
 - `src/blocks/leaderboard/`: A ranked list, best first: each entry's place, with a crown for the first, its avatar, name and a line under it, a figure, and a bar toward its goal.
 - `src/blocks/live-data/`: Seeded numbers that tick on a timer, so a dashboard looks live in a demo, with the switch that pauses them.
 - `src/blocks/lost-focus/`: Gives the keyboard's focus a place to go when a change takes away the button that had it, and leaves it alone when the visitor has moved on.
-- `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/page-viewer/`: A tab on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
 - `src/blocks/pale-tones/`: A tag and a notice in a color's pale tint that turn to a dark tint on a dark page, where isLight alone stays pale.
 - `src/blocks/period-bar/`: A dashboard page's heading with the dates it covers, a period to pick and filters such as a region, which fold into one Filters button on a phone.
 - `src/blocks/scroll-memory/`: Back and Forward return to where each page was left, and a link to a section goes to it each time it's followed.
@@ -410,8 +410,8 @@ button that had it. It does nothing when the visitor is in a field, on a button 
 
 In `src/blocks/page-viewer/`.
 
-The button on the right edge of every page, a slim tab on a phone. It opens a panel listing every page, with a
-search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
+The slim tab on the right edge of every page. It opens a panel listing every page, with a search
+box, the demo accounts and the messages the app would have sent. It is a demo tool from the
 bestax template gallery, not part of the app's design.
 
 - `src/main.tsx` starts it with one line, once the app has started:
@@ -439,7 +439,7 @@ bestax template gallery, not part of the app's design.
   and the viewer says so in the browser's console, naming the route: add a page at a real
   address of it to fix that.
 - "Built with bestax", at the foot of the panel, links to the template's page on bestax.io and to
-  bestax's repository. The gallery's live demos show it under the button too, as a slim tab. A copy
+  bestax's repository. The gallery's live demos show it under the tab too, as a tab of its own. A copy
   of the project never does, wherever you deploy it (`onLiveDemo` in `src/credit.ts`).
 - `template.ts` beside it is written from the template when the project is made: its name, its page
   on bestax.io, where its source opens in StackBlitz, its color schemes, its pages (the list for a template without a

@@ -1,0 +1,55 @@
+{
+  "template": "company-portal",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "7fadb9d662ef52a6d87da0fe513687b59e8c58ab9c321bebe817334703952e54",
+      "origin": "original",
+      "made": "2027-01-01",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: four rounded squares and the arcs that cross them, typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Four glazed tiles in plum, green, amber and blue, whose curves meet in a star: the site's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/building-site/index.tsx",
+      "sha256": "3240dd5f22f9f7747b8fcb0ec4c2b21be21b383afe49e629b7e25105812519ec",
+      "origin": "original",
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/building-site/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A building site: a tower crane lifting a beam beside a half-built tower in scaffolding, a far skyline, clouds, and stacked beams and a work light on the ground.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/creek-grove/index.tsx",
+      "sha256": "586affd53d26f300745936b9e485f227110fe52f9a1afe92ea26680739d46137",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/creek-grove/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A creek bending between banks planted with young trees in guards, under a footbridge and past stepping stones and reeds, with a spade, a watering can and birds.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/fair-tent/index.tsx",
+      "sha256": "bf7688da98af31ac10219390e56ab52ea4bd40299e4364bd95d226e0cc6e5c66",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/fair-tent/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A striped fair tent strung with bunting over a table of a pie, cupcakes, lemonade and books, with balloons and kites.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/team-face/index.tsx",
+      "sha256": "4d7d88ad84bbf1d3069cccb248a0c0a60800e795fe76b6a94025e792167ec01a",
+      "origin": "original",
+      "made": "2026-12-28",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/team-face/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. goggles: A person with short hair and goggles pushed up on their forehead. curls: A person with short curly hair. headphones: A person with long hair and headphones. beanie: A person in a knitted hat with a bobble. bob: A person with chin-length hair. headscarf: A person in a headscarf. buns: A person with two buns and a headband. cap: A person with a ponytail and a cap.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

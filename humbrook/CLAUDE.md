@@ -1,6 +1,6 @@
 # Team chat
 
-A team's chat as a web app: channels, direct messages, replies and a call you can read as it's said, with a scripted team that answers, behind a sign-in.
+A team's chat as a web app: channels, direct messages, and calls you can read, with a record of what they decided, and a scripted team that answers.
 
 It's a React app on Vite and TypeScript, built with
 [bestax](https://bestax.io), React components for Bulma v1. The code is yours:
@@ -39,7 +39,7 @@ npm run dev
 - `src/blocks/live-call/`: A call's stage, lobby and knocks: tiles for drawn people, captions, a shared screen and three ways to be in it, with no camera or microphone.
 - `src/blocks/lost-focus/`: Gives the keyboard's focus a place to go when a change takes away the button that had it, and leaves it alone when the visitor has moved on.
 - `src/blocks/message-feed/`: A team chat's messages by day and person, with reactions, replies, files and what was said in a call, and a writing box with people and emoji pickers.
-- `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
+- `src/blocks/page-viewer/`: A tab on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
 - `src/blocks/scripted-team/`: Teammates who type, post, react and hold a call from a script on one clock, with answers to a visitor, a pause switch and no server.
 - `src/blocks/scroll-memory/`: Back and Forward return to where each page was left, and a link to a section goes to it each time it's followed.
 - `src/scenes/key-shield/`: A friendly shield with a smiling face holding a key in both hands, ringed by sparkles on a soft glow.
@@ -250,6 +250,12 @@ reactions, and the calls it held, with what was said and what was typed in the o
 - **`calls`** are drawn where they opened, and hold whatever was typed while they ran. `call` is
   the same for a channel with one. `callActions` is what stands on a call's card, or a function of
   the call that returns it.
+- **A call that's over folds** into one entry: how long it took, who talked and who followed along
+  (`members`), whatever `callSummary` and `callPicture` return for it, and a button that shows the
+  words again. The folded words aren't in the page, so nothing in them takes the focus. `goTo` a
+  message typed in the call opens it first. A call that ends in front of a reader stays open until
+  they hide the words. To bring a reader back to the words they had open, keep what `onCallToggle`
+  tells you and give it back as `openCalls`.
 - **A private call** the reader isn't in has `canRead: false`. Its place in the feed says who and
   for how long. Leave its title, its lines and its shares out of what you hand over, since the feed
   can't hide what the page already holds.
@@ -261,8 +267,8 @@ reactions, and the calls it held, with what was said and what was typed in the o
 
 In `src/blocks/page-viewer/`.
 
-The button on the right edge of every page, a slim tab on a phone. It opens a panel listing every page, with a
-search box, the demo accounts and the messages the app would have sent. It is a demo tool from the
+The slim tab on the right edge of every page. It opens a panel listing every page, with a search
+box, the demo accounts and the messages the app would have sent. It is a demo tool from the
 bestax template gallery, not part of the app's design.
 
 - `src/main.tsx` starts it with one line, once the app has started:
@@ -290,7 +296,7 @@ bestax template gallery, not part of the app's design.
   and the viewer says so in the browser's console, naming the route: add a page at a real
   address of it to fix that.
 - "Built with bestax", at the foot of the panel, links to the template's page on bestax.io and to
-  bestax's repository. The gallery's live demos show it under the button too, as a slim tab. A copy
+  bestax's repository. The gallery's live demos show it under the tab too, as a tab of its own. A copy
   of the project never does, wherever you deploy it (`onLiveDemo` in `src/credit.ts`).
 - `template.ts` beside it is written from the template when the project is made: its name, its page
   on bestax.io, where its source opens in StackBlitz, its color schemes, its pages (the list for a template without a
@@ -335,9 +341,19 @@ const team = createTeam({ script: marrowby, me: 'casey' });
   `thread`. A guest leaves `people` when their window closes, so look a writer's name up in
   `useTeam().script.people`.
 - **`typing`** is for the channel's typing line, so nobody answering in a thread is in it.
+- **`decisions`** in the same view is what people confirmed or declined of what a call may have
+  decided. The ids are the app's own, and `useTeam().setDecision(id, { state, owner })` settles one
+  for every window, or with `null` leaves it undecided again.
 - **`useTeam()`** gives what a visitor can do: `post`, `edit` a message of their own, `setTyping` at
   each key, `setHand`, `react`, `pause`, `play`, and `restart`, which takes the visit back to its
   start in every window.
+- **`post(channel, text, { quotes })`** answers one spoken line, by its id. It's a message of the
+  channel like any other, its `quotes` says what it hangs on, and the team's answer to it hangs there
+  too. It can be in a `thread` as well.
+- **`post(channel, text, { call })`** types something in a call, by its id. In a private call give it
+  each time: without it, the message is the channel's, for everyone in it to read. What is typed in a
+  private call, a reply to one of its lines, and what is said there too late to be heard are left out
+  of everyone else's `messages`, and so are the replies to them.
 - **`useCall()`** gives the call as it stands: the lines so far, who speaks and how loudly, the
   shared screen, the hands up, and who is down to sound only. Its `counts` are counted from its
   `people`. It renders several times a second, so read it only in the parts that show the call, and
@@ -345,7 +361,8 @@ const team = createTeam({ script: marrowby, me: 'casey' });
   word.
 - **`useCalls()`** gives every call of the visit so far: the script's own, those a knock opened and
   private ones. One the visitor isn't in and can't read has `canRead: false`, and comes with its
-  `members` and its length but no title and no lines. Never look those up in the script for a page,
+  `members` and its length but no title and no lines. A guest can read only the calls they were asked
+  into. Never look those up in the script for a page,
   a notification or anything another window reads.
 - **`useTeamTime()`** is the time in the visit, for a clock on the page. `timeIn` writes a time as a
   place's clock shows it.

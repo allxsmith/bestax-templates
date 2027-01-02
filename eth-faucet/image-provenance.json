@@ -1,0 +1,35 @@
+{
+  "template": "eth-faucet",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "57403c38579375a082054f90cd7e60d592dced3c949dffd5183c1b60a9fb684f",
+      "origin": "original",
+      "made": "2027-01-02",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Written by hand as SVG: two paths and two rounded rectangles on a rounded tile. No logo, photograph, stock image or other image was used as an input or as a tracing reference.",
+      "depicts": "Tricklewell's mark: a tap with a drop under it, on a rounded tile.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/kingfisher/index.tsx",
+      "sha256": "f3827696577dc3cc56f1f34befdfd24b6212c7d568cd143f52384c94cab62be2",
+      "origin": "original",
+      "made": "2027-01-02",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/kingfisher/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A kingfisher with a long bill, perched on a garden tap at the end of a pipe.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/water-tower/index.tsx",
+      "sha256": "21d59af0d61d727377e6a623e54c42dca7ff408b30a9d68056a39a4701df5b7a",
+      "origin": "original",
+      "made": "2027-01-02",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/water-tower/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A water tank with a domed roof on a tall braced stand, a window in its side showing how full it is beside a scale, and a pipe running down from it.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

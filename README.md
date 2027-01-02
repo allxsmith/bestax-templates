@@ -334,6 +334,14 @@ An online magazine of essays and fiction, with a front page, sections, long read
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](magazine/LICENSE)
 
+### Newspaper
+
+A town newspaper's site for news that changes through the day: a front page you can slide back, a story that marks what's new, a live page and charts.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/newspaper?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](newspaper/LICENSE)
+
 ### Nonprofit
 
 A nonprofit's site, with a campaign and its progress, a donation form and receipt, volunteer days to sign up for, and a year's impact in charts.

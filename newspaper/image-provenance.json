@@ -1,0 +1,185 @@
+{
+  "template": "newspaper",
+  "images": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "218012bb7539c7aca6c9759ca4a56b748291cbd0ac32c5c3cf9a6f592339fbcf",
+      "origin": "original",
+      "made": "2027-01-01",
+      "madeBy": "Alex Smith, for this bestax template",
+      "method": "Hand-written SVG: a rounded square and two paths, a bell and its clapper, typed as coordinates. No photograph, icon set, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A dark bell on a rounded brass square, the site's icon in a browser tab.",
+      "license": "MIT, under this template's LICENSE"
+    },
+    {
+      "path": "src/scenes/bridge-gears/index.tsx",
+      "sha256": "30d27962e0ef4315d45f1f2cff9380244f5b6a1b0eca018eb2cf923c04317111",
+      "origin": "original",
+      "made": "2027-01-02",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/bridge-gears/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A teaspoon caught between two great cog wheels under a bridge, beneath a hanging lamp.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/building-site/index.tsx",
+      "sha256": "3240dd5f22f9f7747b8fcb0ec4c2b21be21b383afe49e629b7e25105812519ec",
+      "origin": "original",
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/building-site/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A building site: a tower crane lifting a beam beside a half-built tower in scaffolding, a far skyline, clouds, and stacked beams and a work light on the ground.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/cafe-counter/index.tsx",
+      "sha256": "2b58279530844d6cfc195e8a83379dbb6160fe2bd5cf5a3338d77e0d7f29f073",
+      "origin": "original",
+      "made": "2026-12-15",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/cafe-counter/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A cafe counter with an espresso machine and a case of pastries under pendant lamps, a menu board and shelves, and a big smiling cup steaming.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/council-chamber/index.tsx",
+      "sha256": "be3d7a6199466a01ec568aad3fc690fef301e757007c332b1b43440230ea439d",
+      "origin": "original",
+      "made": "2027-01-02",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/council-chamber/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Nine members of a town council at a long curved bench below tall windows and the town's bell, seven of them with a hand up, and a full public gallery watching.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/creek-grove/index.tsx",
+      "sha256": "586affd53d26f300745936b9e485f227110fe52f9a1afe92ea26680739d46137",
+      "origin": "original",
+      "made": "2026-12-21",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/creek-grove/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A creek bending between banks planted with young trees in guards, under a footbridge and past stepping stones and reeds, with a spade, a watering can and birds.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/fair-tent/index.tsx",
+      "sha256": "bf7688da98af31ac10219390e56ab52ea4bd40299e4364bd95d226e0cc6e5c66",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/fair-tent/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A striped fair tent strung with bunting over a table of a pie, cupcakes, lemonade and books, with balloons and kites.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/ferry-crossing/index.tsx",
+      "sha256": "7ffeed4a2f46443c4efe531f61c943b0007466bbb4eb72e32a6c69f231d0038d",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/ferry-crossing/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A small ferry crossing a harbor between two piers, a lantern at its bow and glowing parcels stacked on deck, their light trailing on the water.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/front-desk/index.tsx",
+      "sha256": "a5eccb13f32f520ed0431379ac690c186871148691f9b64de9fad4c60902816a",
+      "origin": "original",
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/front-desk/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A hotel's front desk with a service bell and a guest book, room keys in pigeonholes and clocks behind it, pendant lamps above and a tall plant beside it.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/home-street/index.tsx",
+      "sha256": "1a21e129d39d6213c5e51e7baf613a0d531688764c6b825c5e815ad5b4a5e7c1",
+      "origin": "original",
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/home-street/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Homes along a street that curves away between low hills, the nearest one with its door aglow and a key sign hanging by it, among trees and street lamps.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/reading-room/index.tsx",
+      "sha256": "fdc3725f6287d1905f2453c375d3c5c3b18926aaf6e0282662b741d769bfe8e1",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/reading-room/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A reading room at a tall arched window, with a lamp and an open book on a desk, shelves of bound volumes, and a city under stars beyond the glass.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/school-story/index.tsx",
+      "sha256": "f7f08956bb5007389fbdd22f94ba547cbc74a38e869bb2683d5fdc42a7a097eb",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/school-story/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. concert: A stage between drawn curtains, five music stands in a row under two spotlights and notes rising over them. hooks: Four small backpacks on a row of coat hooks, over a bench with rain boots under it. garden: A shelf of seedlings in pots under a long grow light, with a watering can at the end. books: A table of stacked books under a string of bunting, some of them standing open. library: Two bookcases on either side of a window with a low sun in it, and a reading lamp. kites: Four kites on their strings over a field of low hills.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/swing-bridge/index.tsx",
+      "sha256": "584d5d383623f1c4832c56b1e1ae0435d86faaf885a4bff67ac9baf7b9474a02",
+      "origin": "original",
+      "made": "2027-01-02",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/swing-bridge/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. across: A steel swing bridge lying across a harbor from quay to quay, a bus crossing it and a crowd waving from the near quay. stuck: A steel swing bridge stopped halfway through its turn over a harbor, boats waiting below it and a crowd watching from the near quay. open: A steel swing bridge turned to lie along a harbor, out of the way of the boats, with a small ferry passing it.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/team-face/index.tsx",
+      "sha256": "4d7d88ad84bbf1d3069cccb248a0c0a60800e795fe76b6a94025e792167ec01a",
+      "origin": "original",
+      "made": "2026-12-28",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/team-face/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. goggles: A person with short hair and goggles pushed up on their forehead. curls: A person with short curly hair. headphones: A person with long hair and headphones. beanie: A person in a knitted hat with a bobble. bob: A person with chin-length hair. headscarf: A person in a headscarf. buns: A person with two buns and a headband. cap: A person with a ponytail and a cap.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/town-map/index.tsx",
+      "sha256": "26299cfa0096c1c4e8a41d6a75b64a23cf363688dc1eba2e91094660bc753a22",
+      "origin": "original",
+      "made": "2026-12-20",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/town-map/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A map of a town: streets in blocks either side of a river that winds to the shore, piers and boats, a park and main roads crossing on bridges.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/training-floor/index.tsx",
+      "sha256": "cdead8527f736c3ba588076f5d540ca22c0f96090d1d371172b7d8afcc24bfab",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/training-floor/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A gym floor in an old rail shed: a kettlebell on a wooden box under a hanging lamp, a barbell on its rack, dumbbells and a coiled rope, below arched windows.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/weathervane/index.tsx",
+      "sha256": "f17f067c1340b70a19a8cf8d40e98682d89234ad2b51bd91610d13f5817f46d3",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/weathervane/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "A weathervane on the crest of a hill, its arrow swung into the wind, with a few small houses on the ridge behind it and wind lines and sparks blowing past.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    },
+    {
+      "path": "src/scenes/wild-places/index.tsx",
+      "sha256": "6b233ee88759ceb710c0943272c549dd207793d4302895b405f76610c1bb9ab0",
+      "origin": "original",
+      "made": "2026-12-22",
+      "madeBy": "Alex Smith, for the bestax scene library",
+      "method": "Drawn by code: templates/_scenes/wild-places/src/index.tsx draws every shape as SVG paths, gradients and filters with the scene kit in templates/_scenes/scene-kit, and places every scattered detail from a fixed seed. No photograph, stock image or other third-party image was used as an input or as a tracing reference.",
+      "depicts": "Its kind prop picks one of these pictures, the first when it's given none. aurora-ridge: A snowy ridge under northern lights, with a small cabin below it among pines, its windows lit. mountain-lake: Snow-topped peaks over a still lake that mirrors them, with a line of pines along the far shore and stones in the shallows. sea-stacks: Tall sea stacks standing off a cliff, with light on the water between them and foam round their feet. dunes: Layers of dunes with curving crests and ripples drawn by the wind, and tufts of grass on the nearest. pine-forest: A forest of tall pines standing in layers of mist, with soft light spreading between them.",
+      "license": "MIT, under the LICENSE of the bestax repository"
+    }
+  ]
+}

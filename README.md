@@ -430,6 +430,14 @@ A photographer's site: a wall of pictures that open large, a page for each serie
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](photographer/LICENSE)
 
+### Plumber
+
+A plumber's site that draws its price as a run of copper pipe: pick what's wrong, see what it costs, and book a time.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/plumber?file=src/App.tsx)
+- By [Alex Smith](https://github.com/allxsmith)
+- License: MIT in [LICENSE](plumber/LICENSE)
+
 ### Podcast
 
 A podcast's site: a player that keeps playing from page to page, episodes with chapters, notes and a transcript, supporter plans and a pitch form.

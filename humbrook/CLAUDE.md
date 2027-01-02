@@ -23,6 +23,7 @@ npm run dev
 - `/app/c/paint`: A channel
 - `/app/c/haywain/wiring`: Replies
 - `/app/d/mabry`: A direct message
+- `/app/call/label-proof`: A call
 - `/app/new`: New message
 - `/app/you`: You
 - `/app/account/security`: Security
@@ -35,6 +36,7 @@ npm run dev
 - `src/blocks/color-scheme/`: Light, dark or the system's scheme, kept between visits and tabs: a store, a navbar toggle and a footer switch for bestax's Theme.
 - `src/blocks/file-save/`: Hands the visitor a file the app made, such as an export, a calendar file or a set of recovery codes, through a link in the page.
 - `src/blocks/humbrook-mark/`: The mark of Humbrook, an invented team app: a small letter h whose arch runs on into a ripple, on its own or on a rounded tile.
+- `src/blocks/live-call/`: A call's stage, lobby and knocks: tiles for drawn people, captions, a shared screen and three ways to be in it, with no camera or microphone.
 - `src/blocks/lost-focus/`: Gives the keyboard's focus a place to go when a change takes away the button that had it, and leaves it alone when the visitor has moved on.
 - `src/blocks/message-feed/`: A team chat's messages by day and person, with reactions, replies, files and what was said in a call, and a writing box with people and emoji pickers.
 - `src/blocks/page-viewer/`: A button on the right edge that opens every page of the template, its demo accounts and the messages it would have sent.
@@ -183,6 +185,43 @@ file or a set of recovery codes: `data`, text or a `Blob`, as a file named `name
   link there, and keeps the file's address a minute after, since some read the file only once the
   click has returned.
 
+## Live call
+
+In `src/blocks/live-call/`.
+
+### A call, drawn: live-call
+
+`src/blocks/live-call/` draws a call between people: the room before it, the stage, the row of
+controls, and the knock that opens it. It knows nothing of who they are or where the words come
+from. The app hands it a `Call` as it stands and draws each person.
+
+```tsx
+<div className="live-call">
+  <CallHead call={call} place="Haywain launch" readers="Everyone in Haywain launch can read it" />
+  <CallStage call={call} people={people} you="casey" said={said} renderPerson={draw} hasCaptions />
+  <CallControls call={call} part={part} onPartChange={setPart} … />
+</div>
+```
+
+- **No camera, no microphone.** A person's tile is whatever `renderPerson` returns, and what
+  someone talking types is what they say. Keep it so, or say on the page that it asks.
+- **`CallLobby`** comes first: your own tile, three ways in and who can read along. `aside` is the
+  place for anything else about getting in, and leaves no gap when it's left out.
+- **Three parts:** `reading`, `listening` and `talking`. Every count is counted from `people`, so
+  a number and the names beside it can't disagree.
+- **The captions are silent** to a screen reader, which would read every line over the page's own
+  words. `ReadOut` is a switch, in view once the keyboard gets to it, that reads each line out as
+  it ends. Give `said` only lines that are over, and keep it on the page as long as the call is:
+  put it beside the stage, not in something a small screen swaps for it.
+- **A phone** passes `isCompact`, and gets four tiles at most, whoever speaks and you among them,
+  with the rest as names.
+- **Draw people with `memo`.** A call renders several times a second, and a person changes only
+  with `doing` and their backdrop.
+- **`KnockCard`** takes no focus and makes no sound. Say that it came in a live region of the
+  app's own, and move the focus only if the card held it. `KnockSlip` is where a knock has got to.
+- `--live-call-voice` is the typeface of what is said. Fill the height of the window or a column
+  with `.live-call`.
+
 ## Lost focus
 
 In `src/blocks/lost-focus/`.
@@ -198,6 +237,25 @@ button that had it. It does nothing when the visitor is in a field, on a button 
 - For the same reason `document.activeElement` isn't the button that was just clicked. To go back to
   it later, keep the click's `event.currentTarget`.
 - `place` needs a `tabIndex={-1}` when it's no control, as a heading or a list isn't.
+
+## Message feed
+
+In `src/blocks/message-feed/`.
+
+### A channel's feed: message-feed
+
+`src/blocks/message-feed/` draws a channel as one feed: its days, messages, replies, files and
+reactions, and the calls it held, with what was said and what was typed in the order it came.
+
+- **`calls`** are drawn where they opened, and hold whatever was typed while they ran. `call` is
+  the same for a channel with one. `callActions` is what stands on a call's card, or a function of
+  the call that returns it.
+- **A private call** the reader isn't in has `canRead: false`. Its place in the feed says who and
+  for how long. Leave its title, its lines and its shares out of what you hand over, since the feed
+  can't hide what the page already holds.
+- **`isCallOnly`** draws the words of the calls with no card, day or other message, for a column
+  beside a call. Hand it only that call and its messages.
+- A spoken line is silent to a screen reader until it asks for them, and is read once it's over.
 
 ## Page viewer
 
@@ -285,8 +343,29 @@ const team = createTeam({ script: marrowby, me: 'casey' });
   `people`. It renders several times a second, so read it only in the parts that show the call, and
   keep a line out of a `role="log"` until its `isOver`, or a screen reader reads it again at each
   word.
+- **`useCalls()`** gives every call of the visit so far: the script's own, those a knock opened and
+  private ones. One the visitor isn't in and can't read has `canRead: false`, and comes with its
+  `members` and its length but no title and no lines. Never look those up in the script for a page,
+  a notification or anything another window reads.
 - **`useTeamTime()`** is the time in the visit, for a clock on the page. `timeIn` writes a time as a
   place's clock shows it.
+
+#### Taking part in a call
+
+`useTeam()` has the rest of what a visitor can do there:
+
+- **`setPart(callId, part, who?)`** puts someone in a call as `reading`, `listening` or `talking`,
+  and `null` takes them out. `who` is the visitor unless it's given. A call a knock opened ends as
+  either of the two leaves.
+- **`say(callId, text)`** says a line aloud, as someone talking. A question `post`ed in the call's
+  channel while it runs is answered aloud by someone in it, at the next quiet moment: what has been
+  said stays where it was, and the lines to come wait.
+- **`setHand(isUp, callId)`** raises a hand. Each person carries `handAt`, when theirs went up, apart
+  from their part. Whoever the script's `callsOn` names calls on the visitor's first.
+- **`knock(ask)`** asks someone for a call, with a reason and a length. They answer as the script's
+  `doors` and what they're doing have it: now, in ten minutes, when they knock back, or in writing.
+  `answerKnock`, `stopKnock`, and `holdKnock` with `releaseKnocks` for quiet hours, are the
+  visitor's own. `useTeamView().knocks` has each with its `state`. A held one doesn't ring and doesn't run out.
 
 #### The clock
 
@@ -326,7 +405,8 @@ which it does in every window.
 #### A script of your own
 
 A `TeamScript` (`types.ts`) is plain data, and `marrowby.ts` is one: its people, channels, earlier
-messages, what happens during the visit, each channel's replies, and the call. A channel's replies
+messages, what happens during the visit, each channel's replies, its calls, the knocks that come to
+the visitor's door, and how each teammate answers one (`doors`). A channel's replies
 are topics, with the words each listens for, then lines for a question or a remark no topic hears.
 Give every channel some of each, in its own voice.
 

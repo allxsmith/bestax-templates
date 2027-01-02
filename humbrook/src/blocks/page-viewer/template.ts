@@ -36,6 +36,10 @@ export const template: TemplateInfo = {
       "title": "A direct message"
     },
     {
+      "path": "/app/call/label-proof",
+      "title": "A call"
+    },
+    {
       "path": "/app/new",
       "title": "New message"
     },

@@ -30,6 +30,14 @@ A design studio's site, with its work filtered by kind, a case study with charts
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](agency/LICENSE)
 
+### AI agent control room
+
+A control room for a shop's AI agents, each one a train on its own track: who waits for your answer, what each run did and how far each may go alone.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/agent-control-room?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](agent-control-room/LICENSE)
+
 ### AI Assistant
 
 A launch site for an AI assistant, with a live chat demo that streams answers with their sources and asks before it acts, plus how it works and pricing.
@@ -430,6 +438,14 @@ A podcast's site: a player that keeps playing from page to page, episodes with c
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](podcast/LICENSE)
 
+### Programmer's resume
+
+A resume that prints itself: say who it's for with a command or a button, watch the page count, and read it as paper, a manual page, a log or JSON.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/programmer-resume?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](programmer-resume/LICENSE)
+
 ### Rent
 
 A rental listings landing page with a search box, listing cards, and rentals by state and neighborhood.
@@ -509,6 +525,14 @@ A one-product furniture store: a sofa drawn in the size, fabric and legs you pic
 - [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/settlewood?file=src/App.tsx)
 - By [Alex Smith](https://github.com/allxsmith)
 - License: MIT in [LICENSE](settlewood/LICENSE)
+
+### Shop till and kitchen screen
+
+A lunch room's till and the kitchen screen it sends orders to, in step, with a dial that shows when each thing goes on so an order comes up together.
+
+- [Open in StackBlitz](https://stackblitz.com/github/allxsmith/bestax-templates/tree/main/passbell?file=src/App.tsx)
+- By bestax
+- License: MIT in [LICENSE](passbell/LICENSE)
 
 ### Tallypost
 
